@@ -1,0 +1,263 @@
+/* Builds the page from data/site.js and data/projects.js.
+   You should not need to edit this file to change content. */
+{
+  const S = window.SITE || {};
+  const AREAS = window.AREAS || {};
+  const P = (window.PROJECTS || []).filter(p => p && p.id && !p.hidden && (S.showDrafts || !p.draft));
+  const J = (window.JOURNEY || []).filter(j => j && !j.hidden && (S.showDrafts || !j.draft));
+  const SK = window.SKILLS || [];
+  const draft = !!S.showDrafts;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const url = u => { const s = String(u || "").trim(); return /^javascript:/i.test(s) ? "#" : s; };
+  const area = k => AREAS[k] || { name: "", color: "#888" };
+  const todo = (items, title) => draft && items && items.length
+    ? `<div class="todo"><b>${esc(title || "To add (visible in draft mode only)")}</b><ul>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const label = p => `<span class="label"><span class="dot" style="--c:${esc(area(p.area).color)}"></span>${esc(p.label || area(p.area).name)}</span>`;
+
+  /* ---------- links ---------- */
+  const links = [];
+  if (S.linkedin) links.push(`<a class="pill" href="${esc(url(S.linkedin))}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+  if (S.github) links.push(`<a class="pill" href="${esc(url(S.github))}" target="_blank" rel="noopener">GitHub ↗</a>`);
+  if (S.email) links.push(`<a class="pill" href="mailto:${esc(S.email)}">${esc(S.email)}</a>`);
+  if (S.resume) links.push(`<a class="pill solid" href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>`);
+  if (S.resume) $("nav-resume").innerHTML = `<a href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>`;
+
+  /* ---------- about ---------- */
+  document.title = S.name || "Portfolio";
+  $("brand").textContent = S.name || "";
+  $("name").textContent = S.name || "";
+  $("tagline").textContent = S.tagline || "";
+  const ICONS = {
+    racecar: `<g class="a-car" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 15.5h2.7M9.8 15.5h4.9M19.3 15.5h2.2v-2l-4-1.5-2-2.6h-3l-1.5 2.6H6.5l-2-2.2H2.5v3.7"/><circle cx="7.5" cy="16" r="2.3"/><circle cx="17" cy="16" r="2.3"/><path d="M1.5 8.5h3.5"/></g>`,
+    soccer: `<g class="a-spin" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 7.6V3.2M15.4 10.1l4.2-1.5M14.1 14.1l2.6 3.6M9.9 14.1l-2.6 3.6M8.6 10.1L4.4 8.6"/></g>`,
+    football: `<g class="a-throw" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.8 20.2c-.9-4.6.9-9.7 4.6-12.9 3.6-3.2 8.6-4.3 11.8-3.5.9 4.6-.9 9.7-4.6 12.9-3.6 3.2-8.6 4.3-11.8 3.5z"/><path d="M8.6 15.4l6.8-6.8M9.6 12.6l1.8 1.8M11.4 10.8l1.8 1.8M13.2 9l1.8 1.8"/></g>`,
+    plane: `<g class="a-fly" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3.5L2.8 10.6l6.7 2.6L12.2 20l3-6.6L21 3.5z"/><path d="M9.5 13.2L21 3.5"/></g>`,
+    mountain: `<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20l6.6-10.6 4 6.1 2.2-3.2L22 20z"/><circle class="a-sun" cx="17.5" cy="5.8" r="2.2"/></g>`
+  };
+  const ICON_COL = { racecar: "#ff5a4f", soccer: "#2ec4a6", football: "#d98a4a", plane: "#4d8dff", mountain: "#f5a524" };
+  const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
+  $("about-body").innerHTML = (S.about || []).map(t => `<p>${esc(t)}</p>`).join("")
+    + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}">${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}</li>`).join("")}</ul></div>` : "");
+  $("links").innerHTML = links.join("");
+  if (S.headshot) $("photo").src = S.headshot; else $("photo").closest("figure").remove();
+
+  /* ---------- journey timeline ---------- */
+  $("timeline").innerHTML = J.map((j, i) => {
+    const proj = j.project && P.find(p => p.id === j.project);
+    const hasMore = (j.details && j.details.length) || j.image || j.roles || proj;
+    const logo = j.logo
+      ? `<span class="logo-tile${j.logoDark ? " dark" : ""}"><img src="${esc(j.logo)}" alt="${esc(j.org)} logo" loading="lazy"></span>`
+      : `<span class="logo-tile mono" aria-hidden="true">${esc((j.org || "?").trim()[0])}</span>`;
+    return `<li class="stop" style="--c:${esc(j.color || "#9aa3af")}"><article class="stop-card">
+      <div class="stop-head">${logo}
+        <div><span class="when">${esc(j.when)}</span><h3>${esc(j.title)}</h3><p class="org">${esc(j.org)}</p>
+          ${j.brief ? `<p class="brief">${esc(j.brief)}</p>` : ""}
+          ${j.tags && j.tags.length ? `<ul class="mini-tags">${j.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>
+        ${hasMore ? `<button class="toggle" type="button" aria-expanded="false" aria-controls="stop-${i}">Read more <i aria-hidden="true"></i></button>` : ""}
+      </div>
+      ${hasMore ? `<div class="stop-body" id="stop-${i}" inert><div><div class="stop-inner">
+        <div>
+          ${j.roles ? `<div class="roles">${j.roles.map(r => `<div>${esc(r)}</div>`).join("")}</div>` : ""}
+          ${j.details && j.details.length ? `<ul>${j.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+          ${proj ? `<a class="t-link" href="#${esc(proj.id)}">View project: ${esc(proj.title)} →</a>` : ""}
+        </div>
+        ${j.image ? `<figure class="t-fig"><button type="button" data-src="${esc(j.image)}" data-cap="${esc(j.imageCaption || "")}" aria-label="Enlarge photo: ${esc(j.imageAlt || "")}"><img src="${esc(j.image)}" alt="${esc(j.imageAlt || "")}" loading="lazy"></button>${j.imageCaption ? `<figcaption>${esc(j.imageCaption)}</figcaption>` : ""}</figure>` : ""}
+      </div></div></div>` : ""}
+    </article></li>`;
+  }).join("");
+  document.querySelectorAll(".t-fig img").forEach(im => {
+    const drop = () => {
+      const f = im.closest(".t-fig");
+      if (draft) f.outerHTML = `<p class="todo-note">To add: photo at ${esc(im.getAttribute("src"))}</p>`; else f.remove();
+    };
+    if (im.complete && !im.naturalWidth) drop(); else im.addEventListener("error", drop);
+  });
+  $("timeline").addEventListener("click", e => {
+    const b = e.target.closest(".toggle"); if (!b) return;
+    const open = b.getAttribute("aria-expanded") !== "true", body = $(b.getAttribute("aria-controls"));
+    b.setAttribute("aria-expanded", String(open)); body.classList.toggle("open", open); body.inert = !open;
+    b.firstChild.textContent = open ? "Show less " : "Read more ";
+    requestAnimationFrame(road);
+  });
+
+  /* ---------- beyond the lab photos ---------- */
+  const life = S.life || [];
+  if (life.length) {
+    $("life-grid").innerHTML = life.map(l => `<figure class="life-item"><button type="button" class="zoom" data-src="${esc(l.src)}" data-cap="${esc(l.caption || "")}" aria-label="Enlarge photo: ${esc(l.caption || l.alt || "")}"><img src="${esc(l.src)}" alt="${esc(l.alt || "")}" loading="lazy"></button>${l.caption ? `<figcaption>${esc(l.caption)}</figcaption>` : ""}</figure>`).join("");
+  } else $("life").remove();
+
+  /* the car drives down the road as you scroll; stops light up as it passes */
+  const fill = $("road-fill"), car = $("road-car"), stops = [...document.querySelectorAll(".stop")];
+  let ticking = false;
+  function road() {
+    ticking = false;
+    const rd = fill.parentElement, r = rd.getBoundingClientRect(), mid = innerHeight * 0.55;
+    const p = Math.max(0, Math.min(1, (mid - r.top) / Math.max(1, r.height)));
+    fill.style.height = (p * 100) + "%";
+    car.style.top = (p * r.height) + "px";
+    for (const s of stops) s.classList.toggle("lit", s.getBoundingClientRect().top + 30 < mid);
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(road); } }, { passive: true });
+  addEventListener("resize", road);
+  road();
+
+  /* missing logo files: show a placeholder in draft mode, otherwise hide */
+  for (const img of document.querySelectorAll(".logo-tile img")) {
+    const fail = () => { const t = img.parentElement; t.classList.remove("dark"); if (draft) { t.classList.add("missing"); t.textContent = "Add logo"; t.title = img.getAttribute("src"); } else { t.classList.add("mono"); t.textContent = (img.alt || "?")[0]; } };
+    if (img.complete && !img.naturalWidth) fail(); else img.addEventListener("error", fail);
+  }
+
+  /* ---------- project list ---------- */
+  const frame = (m, extra) => {
+    if (!m) return `<div class="frame text"><b>—</b></div>`;
+    if (m.type === "text") return `<div class="frame text"><b>${esc(m.text)}</b>${m.sub ? `<span>${esc(m.sub)}</span>` : ""}</div>`;
+    if (m.type === "video") return `<div class="frame cover ${extra || ""}"><video class="loop" muted loop playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.alt || "")}" src="${esc(m.src)}"></video></div>`;
+    const cover = m.fit === "cover" || m.type === "gif";
+    return `<div class="frame ${cover ? "cover" : "plot"} ${extra || ""}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`;
+  };
+  const tags = p => p.tags && p.tags.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+  const row = p => `<div class="row" id="row-${esc(p.id)}">
+      <a class="row-media" href="#${esc(p.id)}" aria-label="${esc(p.title)}" tabindex="-1" style="--glow:${esc(area(p.area).color)}">${frame(p.preview)}</a>
+      <div>${label(p)}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p)}
+        <a class="pill" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more →</a></div>
+    </div>`;
+  const card = p => `<a class="card" href="#${esc(p.id)}" id="card-${esc(p.id)}">
+      ${frame(p.preview)}${label(p)}<h4>${esc(p.title)}</h4><p>${esc(p.summary)}</p><span class="more">Read more →</span></a>`;
+  let filter = "all";
+  const usedAreas = Object.keys(AREAS).filter(k => P.some(p => p.area === k));
+  $("filters").innerHTML = [`<button type="button" class="chip" data-a="all">All</button>`]
+    .concat(usedAreas.map(k => `<button type="button" class="chip" data-a="${esc(k)}"><span class="dot" style="--c:${esc(AREAS[k].color)}"></span>${esc(AREAS[k].name)}</button>`)).join("");
+  const renderList = () => {
+    const show = P.filter(p => filter === "all" || p.area === filter);
+    const f = show.filter(p => p.featured), m = show.filter(p => !p.featured);
+    $("featured").innerHTML = f.map(row).join("");
+    $("more").innerHTML = m.length ? m.map(card).join("") : "";
+    $("more-h").hidden = !m.length || !f.length;
+    if (!show.length) $("featured").innerHTML = `<p class="empty">No projects in this area yet.</p>`;
+    for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(b.dataset.a === filter));
+    watchLoops();
+  };
+  $("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.a; renderList(); } });
+
+  /* looping previews play only while on screen, never with reduced motion */
+  const loopIO = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+    for (const e of es) { const v = e.target; if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }
+  }, { threshold: 0.25 }) : null;
+  function watchLoops() { for (const v of document.querySelectorAll("video.loop")) { if (loopIO) loopIO.observe(v); } }
+  renderList();
+
+  /* ---------- skills & contact ---------- */
+  $("skill-list").innerHTML = SK.map(g => `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+  const IC = {
+    mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.5l1.7 4.3-2.2 1.5a11 11 0 0 0 6.7 6.7l1.5-2.2 4.3 1.7V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>`,
+    link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`,
+    pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`
+  };
+  const cards = [];
+  const emails = S.emails && S.emails.length ? S.emails : (S.email ? [{ label: "", value: S.email }] : []);
+  if (emails.length) cards.push(`<div class="c-card" style="--cc:#f56600"><h3>${IC.mail}Email</h3>${emails.map(e => `<a href="mailto:${esc(e.value)}">${e.label ? `<small>${esc(e.label)}</small>` : ""}${esc(e.value)}</a>`).join("")}</div>`);
+  if (S.phones && S.phones.length) cards.push(`<div class="c-card" style="--cc:#2ec4a6"><h3>${IC.phone}Phone</h3>${S.phones.map(ph => `<a href="tel:${esc(ph.tel || ph.value)}">${ph.label ? `<small>${esc(ph.label)}</small>` : ""}${esc(ph.value)}</a>`).join("")}</div>`);
+  const socials = [["LinkedIn", S.linkedin], ["GitHub", S.github], ["Instagram", S.instagram], ["Facebook", S.facebook]].filter(x => x[1]);
+  if (socials.length) cards.push(`<div class="c-card" style="--cc:#4d8dff"><h3>${IC.link}Social</h3><div class="pills">${socials.map(x => `<a class="pill" style="display:inline-flex;margin:0" href="${esc(url(x[1]))}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join("")}</div></div>`);
+  if (S.location || S.resume) cards.push(`<div class="c-card" style="--cc:#f5a524"><h3>${IC.pin}Based in</h3>${S.location ? `<span class="v">${esc(S.location)}</span>` : ""}${S.resume ? `<a class="pill solid" style="display:inline-flex;margin-top:6px" href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>` : ""}</div>`);
+  $("contact-grid").innerHTML = cards.join("");
+  const miss = [];
+  if (!S.resume) miss.push("Résumé: copy the PDF into assets/docs/ and set resume in data/site.js.");
+  if (!S.github) miss.push("GitHub (optional): set github in data/site.js.");
+  $("contact-todo").innerHTML = todo(miss);
+  $("foot").textContent = `© ${new Date().getFullYear()} ${S.name || ""}`;
+
+  /* ---------- project page ---------- */
+  const page = $("page"), body = $("p-body");
+  let cur = -1, back = null;
+  const pageMedia = (m, big) => {
+    if (m.type === "video") return `<figure class="${big ? "hero-media" : ""}"><div class="frame cover" style="aspect-ratio:16/9"><video controls preload="metadata" playsinline ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.alt || m.caption || "Project video")}" src="${esc(m.src)}"></video></div>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`;
+    const inner = m.type === "gif"
+      ? `<div class="frame cover"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`
+      : `<button type="button" class="zoom" data-src="${esc(m.src)}" data-cap="${esc(m.caption || "")}" aria-label="Enlarge: ${esc(m.alt || m.caption || "")}"><div class="frame ${m.fit === "cover" ? "cover" : "plot"}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div></button>`;
+    return `<figure class="${big ? "hero-media" : ""}">${inner}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`;
+  };
+  const render = i => {
+    const p = P[i], media = (p.media || []).slice(0, 4);
+    const prev = P[i - 1], next = P[i + 1];
+    body.innerHTML = `
+      ${label(p)}
+      <h2 id="p-title" tabindex="-1">${esc(p.title)}</h2>
+      ${p.meta && p.meta.length ? `<dl class="meta">${p.meta.map(m => `<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}</dl>` : ""}
+      ${todo(p.todo)}
+      <p class="lede">${esc(p.overview || p.summary)}</p>
+      ${media.length ? pageMedia(media[0], true) : (draft ? `<div class="todo"><b>No figures yet.</b>Add 3–4 images, a GIF or a short video under media.</div>` : "")}
+      ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><div class="ideas">${p.highlights.map((h, k) => `<div><b><span>${k + 1}</span>${esc(h.title)}</b><p>${esc(h.text)}</p></div>`).join("")}</div></section>` : ""}
+      ${(p.figures && p.figures.length) || (p.results && p.results.length) ? `<section class="p-sec"><h3>Results</h3>
+        ${p.figures && p.figures.length ? `<div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}
+        ${p.results && p.results.length ? `<ul>${p.results.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}</section>` : ""}
+      ${p.role ? `<section class="p-sec"><h3>My role</h3><p>${esc(p.role)}</p></section>`
+        : (draft ? `<section class="p-sec"><h3>My role</h3><div class="todo"><b>Not stated in the source material.</b>Add it as role in data/projects.js.</div></section>` : "")}
+      ${p.next ? `<section class="p-sec"><h3>Limitations and next steps</h3><p class="muted">${esc(p.next)}</p></section>` : ""}
+      ${media.length > 1 ? `<section class="p-sec"><h3>Figures</h3><div class="figs">${media.slice(1).map(m => pageMedia(m, false)).join("")}</div></section>` : ""}
+      <nav class="next-nav" aria-label="Other projects">
+        ${prev ? `<a class="pill" href="#${esc(prev.id)}">← ${esc(prev.title)}</a>` : "<span></span>"}
+        ${next ? `<a class="pill" href="#${esc(next.id)}">${esc(next.title)} →</a>` : ""}
+      </nav>`;
+    $("p-name").textContent = p.title;
+  };
+  const open = id => {
+    const i = P.findIndex(p => p.id === id); if (i < 0) return false;
+    if (page.hidden) back = document.activeElement;
+    for (const v of page.querySelectorAll("video")) v.pause();
+    cur = i; render(i);
+    page.hidden = false; document.documentElement.style.overflow = "hidden";
+    page.scrollTop = 0; document.title = `${P[i].title} · ${S.name || ""}`;
+    $("p-title").focus({ preventScroll: true });
+    return true;
+  };
+  const close = () => {
+    if (page.hidden) return;
+    for (const v of page.querySelectorAll("video")) v.pause();
+    page.hidden = true; document.documentElement.style.overflow = ""; document.title = S.name || "Portfolio";
+    const t = cur >= 0 && document.getElementById("card-" + P[cur].id) || back;
+    if (t && t.focus) t.focus({ preventScroll: false });
+    cur = -1;
+  };
+  const route = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!open(id)) close(); };
+  window.addEventListener("hashchange", route);
+  $("p-back").addEventListener("click", () => { location.hash = "projects"; });
+
+  /* ---------- figure enlarger ---------- */
+  const lb = $("lb"); let lbBack = null;
+  const closeLb = () => { lb.hidden = true; if (lbBack) lbBack.focus(); };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".zoom, .t-fig button"); if (!b) return;
+    lbBack = b; $("lb-img").src = b.dataset.src; $("lb-img").alt = (b.querySelector("img") || {}).alt || ""; $("lb-cap").textContent = b.dataset.cap || "";
+    lb.hidden = false; $("lb-x").focus();
+  });
+  $("lb-x").addEventListener("click", closeLb);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+
+  /* ---------- keyboard ---------- */
+  const trap = (root, e) => {
+    const f = [...root.querySelectorAll("a[href],button:not([disabled]),video[controls],summary")].filter(el => el.offsetParent !== null);
+    if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  };
+  document.addEventListener("keydown", e => {
+    if (!lb.hidden) { if (e.key === "Escape") closeLb(); else if (e.key === "Tab") trap(lb, e); return; }
+    if (page.hidden) return;
+    if (e.key === "Escape") location.hash = "projects";
+    else if (e.key === "Tab") trap(page, e);
+  });
+
+  /* ---------- gentle reveal on scroll ---------- */
+  const rs = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) rs.forEach(r => r.classList.add("in"));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
+    rs.forEach(r => io.observe(r));
+  }
+
+  route();
+}

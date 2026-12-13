@@ -1,0 +1,167 @@
+/* ==========================================================================
+   SITE SETTINGS — your name, about text, links and contact details.
+   Leave a value as "" to hide it on the page.
+   ========================================================================== */
+window.SITE = {
+  name: "Srujan Kulkarni",
+  tagline: "Graduate student in Automotive Engineering at Clemson University (CU-ICAR)",
+  location: "Greenville, South Carolina",
+  headshot: "assets/img/headshot.webp",
+
+  // "Outside work" tiles under the About text. icon: soccer | racecar | football | plane | mountain
+  interests: [
+    { label: "Soccer", icon: "soccer" },
+    { label: "Formula 1", icon: "racecar" },
+    { label: "CFB", icon: "football" },
+    { label: "Travel", icon: "plane" }
+  ],
+
+  // About me: one short paragraph per line. Emojis are fine.
+  about: [
+    "Hey, I'm Srujan 👋 I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) in Greenville, SC, graduating in August 2027. My areas of interest are model-based system design, vehicle controls and optimal control. Most of my work starts with a vehicle model in MATLAB/Simulink and ends with a controller tested on it, often alongside CarSim.",
+    "Before grad school, I spent two years at TATA.ev in Pune working on ECU development and vehicle integration for the Harrier.ev. I joined as a Graduate Engineer Trainee and later worked as Senior Manager in E&E Product Development, debugging ECU faults at End-of-Line across body, chassis and powertrain modules using CAN/LIN bus traces and DTCs.",
+    "I did my undergrad in Mechatronics Engineering at Manipal Institute of Technology, where I was design head of the mechanical team at Project MANAS and wrote my thesis on an electric cargo three-wheeler during my internship at Stiger EV."
+  ],
+
+  // Photos for the "Beyond the lab" section (assets/img/life/). Remove a line to hide it.
+  life: [
+    { src: "assets/img/life/memorial-stadium.webp", caption: "Memorial Stadium, Clemson 🏈", alt: "Srujan at Memorial Stadium in Clemson" },
+    { src: "assets/img/life/greenville.webp", caption: "Downtown Greenville, SC 🌳", alt: "Waterfall and downtown buildings in Greenville" },
+    { src: "assets/img/life/california.webp", caption: "California coast 🌊", alt: "Srujan on a seaside walkway in California" },
+    { src: "assets/img/life/chicago.webp", caption: "Chicago ☀️", alt: "Srujan in front of the Chicago skyline" },
+    { src: "assets/img/life/new-york.webp", caption: "New York City 🗽", alt: "Srujan above the Manhattan skyline" },
+    { src: "assets/img/life/pittsburgh.webp", caption: "Pittsburgh 🌉", alt: "Srujan above downtown Pittsburgh and its rivers" }
+  ],
+
+  // ---- Contact & links (empty = hidden) ----------------------------------
+  email: "srujan@clemson.edu",                  // main email, shown at the top
+  emails: [
+    { label: "Clemson", value: "srujan@clemson.edu" },
+    { label: "Personal", value: "kulkarnisrujan77@gmail.com" }
+  ],
+  phones: [                                       // remove a line to hide that number
+    { label: "US", value: "+1 (821) 203-1238", tel: "+18212031238" },
+    { label: "India", value: "+91 91723 17085", tel: "+919172317085" }
+  ],
+  linkedin: "https://www.linkedin.com/in/srujan-kulkarni-3378351b2/",
+  instagram: "https://www.instagram.com/srujan.kulkarni7/",
+  facebook: "https://www.facebook.com/srujan.kulkarni.7",
+  github: "https://github.com/SrujanKul",
+  resume: "assets/docs/Srujan_Kulkarni_Resume.pdf",   // put the PDF in assets/docs/ and write e.g. "assets/docs/Srujan_Kulkarni_Resume.pdf"
+
+  // ---- Draft mode ----------------------------------------------------------
+  // true  = shows yellow "to add" notes where something is missing.
+  // false = hides them. Set to false before you share the site.
+  showDrafts: false
+};
+
+/* Project areas. The keys are used by `area` in projects.js. */
+window.AREAS = {
+  dynamics:   { name: "Vehicle dynamics & control", color: "#ff5a4f" },
+  powertrain: { name: "Powertrain & energy",        color: "#4d8dff" },
+  autonomy:   { name: "Autonomy & robotics",        color: "#ffb21f" }
+};
+
+/* Experience & education timeline, newest first.
+   Shown briefly; clicking an entry opens the details below it.
+   details: bullet list · image / imageAlt / imageCaption: optional photo
+   project: id of a related project in projects.js (adds a link)
+   logo: organisation logo (assets/img/logos/) · logoDark: true for a logo on black
+   color: accent color of the stop · tags: short skill chips · hidden: true = not shown */
+window.JOURNEY = [
+  {
+    when: "Aug 2025 – Aug 2027 (expected)",
+    title: "M.S. in Automotive Engineering",
+    org: "Clemson University (CU-ICAR)",
+    brief: "Vehicle dynamics, powertrain controls, optimal control and model-based development.",
+    logo: "assets/img/logos/cu-icar.png",
+    color: "#f56600",
+    tags: ["GPA 3.70 / 4.00", "Optimal control", "Vehicle dynamics"],
+    details: [
+      "GPA 3.70 / 4.00.",
+      "Coursework: Applied Optimal Control, Automotive Control Systems, Autonomous Driving Technology, Vehicle Safety and Stability.",
+      "Graduate projects in nonlinear MPC for minimum-lap-time driving, yaw stability control, hybrid supervisory control, SCR dosing control, battery fault diagnosis and vision-based autonomy."
+    ]
+  },
+  {
+    when: "Jul 2023 – Jul 2025",
+    title: "Product Development, E&E",
+    org: "TATA.ev (Tata Passenger Electric Mobility), Pune",
+    brief: "ECU development and vehicle integration for the Harrier.ev.",
+    logo: "assets/img/logos/tata-ev.png",
+    logoDark: true,
+    color: "#2ec4a6",
+    tags: ["CAN / LIN", "CANalyzer", "DTC analysis", "End-of-Line validation"],
+    roles: [
+      "Senior Manager – Product Development · Aug 2024 – Jul 2025",
+      "Graduate Engineer Trainee – Product Development · Jul 2023 – Jul 2024"
+    ],
+    details: [
+      "Managed ECU-development deliverables and vehicle-level integration for the Harrier.ev across supplier development, system integration, diagnostic validation and End-of-Line deployment.",
+      "Led supplier-driven integration of Smart Access Smart Safety and Auto Park Assist with the platform E&E architecture, including CAN/LIN interfaces, feature dependencies and safety-critical integration requirements.",
+      "Validated ECU communication and diagnostics during End-of-Line testing with CANalyzer: signal monitoring, frame analysis and DTC extraction.",
+      "Diagnosed root causes including CAN bus-arbitration errors, missing parameter IDs, interface inconsistencies and calibration mismatches across body, chassis and powertrain ECUs."
+    ],
+    image: "assets/img/tata-harrier-ev-launch.webp",
+    imageAlt: "Srujan standing beside the Tata Harrier.ev at its launch event",
+    imageCaption: "At the launch of the Harrier.ev."
+  },
+  {
+    when: "Jan – Jun 2023",
+    title: "Powertrain Intern",
+    org: "Stiger EV (Speedloop Auto), Pune",
+    brief: "Powertrain model and battery SOC estimation for an electric cargo three-wheeler (my undergraduate thesis).",
+    logo: "assets/img/logos/stiger-ev.png",
+    color: "#f5a524",
+    tags: ["Simulink", "EKF", "VBOX", "HIOKI"],
+    image: "assets/img/croc-ev.webp",
+    imageAlt: "White CROC EV cargo three-wheeler with its front box open and parcels inside",
+    imageCaption: "CROC EV, the electric cargo three-wheeler Speedloop Auto has launched.",
+    details: [
+      "Built a control-oriented powertrain model in Simulink coupling a 3-DOF longitudinal vehicle model with motor, transmission and equivalent-circuit lithium-ion battery models.",
+      "Implemented an extended Kalman filter that fuses terminal voltage, current and temperature to estimate battery state of charge online.",
+      "Correlated model predictions with on-road test data logged with VBOX GPS and HIOKI instruments across custom drive cycles."
+    ],
+    project: "ev-three-wheeler"
+  },
+  {
+    when: "Jun – Jul 2022",
+    title: "EYSIP-2022 Intern",
+    org: "e-Yantra, IIT Bombay",
+    brief: "Bunnybot: a self-balancing robot with height-adjustable legs.",
+    logo: "assets/img/logos/iitb-eyantra.png",
+    color: "#e5383b",
+    tags: ["LQR", "ROS", "Fusion 360"],
+    details: [
+      "Designed and modeled a two-wheeled, legged, self-balancing robot controlled with LQR.",
+      "Worked on the design and mechanics of the five-bar linkage that lets the robot change height while moving."
+    ],
+    image: "assets/img/eyantra-exhibition-team.webp",
+    imageAlt: "Three team members at an exhibition booth with the Bunnybot poster, two laptops and the robot",
+    imageCaption: "Presenting Bunnybot at the EYSIP exhibition, IIT Bombay.",
+    project: "bunnybot"
+  },
+  {
+    when: "Jul 2019 – Aug 2023",
+    title: "B.Tech in Mechatronics Engineering",
+    org: "Manipal Institute of Technology (MAHE)",
+    brief: "Design head of the mechanical team at Project MANAS, the institute's autonomous robotics team.",
+    logo: "assets/img/logos/mit-manipal.png",
+    color: "#c96a2b",
+    tags: ["GPA 8.39 / 10", "Mechatronics", "Mechanical design"],
+    details: [
+      "GPA 8.39 / 10.",
+      "Coursework: Heat Transfer and Thermodynamics, Linear Control Theory, Vehicle Dynamics, Electric and Hybrid Vehicles.",
+      "Project MANAS: design head of the mechanical team for the autonomous hexacopter and ground robot built for AUVSI SUAS 2022."
+    ],
+    project: "project-manas-suas"
+  }
+];
+
+/* Skills, grouped. */
+window.SKILLS = [
+  { group: "Control & estimation", items: ["MPC / NMPC", "LQR", "PID", "Classical control", "Frequency-domain analysis (Bode plots)", "State-space analysis", "Feedback & feedforward control", "Extended Kalman filter (EKF)", "Luenberger observer-based state estimation", "Sensor fusion"] },
+  { group: "Vehicle dynamics & powertrain", items: ["Bicycle & quarter-car models", "Tire model analysis (Pacejka)", "Ride & handling", "Direct yaw-moment control", "Hybrid powertrain modeling", "Engine & battery modeling and analysis", "Supervisory control"] },
+  { group: "Software & simulation", items: ["MATLAB", "Simulink", "Simscape", "Stateflow", "CarSim", "GT-SUITE", "Python", "C/C++", "ROS"] },
+  { group: "Vehicle testing", items: ["DTC analysis", "End-of-Line validation", "CANalyzer", "VBOX", "HIOKI"] }
+];

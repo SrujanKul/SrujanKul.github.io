@@ -1,1 +1,105 @@
-# SrujanKul.github.io
+# Srujan Kulkarni — engineering portfolio
+
+A static website: plain HTML, CSS and JavaScript with no build step.
+Open `index.html` in a browser to preview it. Double-clicking the file works.
+
+## Folder layout
+
+```
+portfolio-website/
+├── index.html          page structure (rarely needs editing)
+├── css/style.css       colours, fonts, layout
+├── js/main.js          builds the page from the data files (no need to edit)
+├── data/
+│   ├── site.js         name, statement, links, contact, timeline, skills, draft mode
+│   └── projects.js     every project: text, numbers, figures, videos
+└── assets/
+    ├── img/            figures and photos (.webp, .jpg or .png all work)
+    ├── video/          videos (.mp4, H.264) and their poster frames
+    └── docs/           create this folder for your résumé PDF
+```
+
+## Change your details
+
+Edit `data/site.js`:
+
+- `tagline` and `about`: the line under your name and the About me paragraphs.
+- `email`, `linkedin`, `github`, `resume`: anything left as `""` is hidden.
+  For the résumé, copy the PDF into `assets/docs/` and set
+  `resume: "assets/docs/your-file.pdf"`. A Résumé button then appears in the
+  header and the About section.
+- `JOURNEY`: the Experience & Education timeline, newest first. Each entry
+  shows `when`, `title`, `org` and a one-line `brief`. Clicking it opens
+  `details` (bullets), an optional photo (`image`, `imageAlt`,
+  `imageCaption`) and a link to a related project (`project`). If the photo
+  file does not exist yet, the live site simply leaves it out (draft mode
+  shows a "To add" note instead).
+- `life`: the photos in the "Beyond the lab" section (`src`, `caption`,
+  `alt`). Photos live in `assets/img/life/`. Delete a line to hide a photo, or
+  empty the list to hide the whole section.
+- `SKILLS`: the skill groups.
+- `interests`: the "Outside work" tiles under the About text. Each has a
+  `label` and an `icon`: `soccer`, `racecar`, `football`, `plane` or `mountain`.
+- `emails`, `phones`, `instagram`, `facebook`: shown in the Contact section.
+  Delete a line to hide it.
+- `JOURNEY` entries can also have `color` (the stop's accent colour), `tags`
+  (small skill chips) and `logoDark: true` for a logo on a black background.
+
+### Logos
+
+Timeline logos live in `assets/img/logos/`. Set `logo` on a `JOURNEY` entry
+to the file's path. If a logo file is missing, draft mode shows an "Add logo" placeholder and the
+live site shows the organisation's first letter instead.
+
+### Hiding something for now
+
+Add `hidden: true` to a project in `projects.js`, or to a `JOURNEY` entry, to
+hide it without deleting its text. Hidden entries are still readable in the
+page source, so delete anything that must stay private. The Deep Orange entries
+were removed from the site and saved in `Portfolio Docs/website-drafts/`.
+
+## Draft mode
+
+`showDrafts: true` in `data/site.js` shows yellow "To add" boxes wherever
+information is missing. **Set it to `false` before you share the site.**
+
+## Add or edit a project
+
+1. Put pictures in `assets/img/` and videos or GIFs in `assets/video/`.
+2. In `data/projects.js`, copy an existing block, from `{` to `},`.
+3. Give it a new `id` (lowercase letters, digits and hyphens).
+4. Fill in the fields. The list at the top of `projects.js` explains each one.
+5. `featured: true` puts the project in the large rows at the top;
+   the others appear as smaller cards under "More projects".
+
+Keep `media` to 3–4 items. The first one is shown large at the top of the
+project page, and the rest appear under "Figures".
+
+- Plot or diagram: `{ type: "image", src: "assets/img/name.webp", caption: "...", alt: "..." }`
+- Photo: add `fit: "cover"` so it fills the frame.
+- GIF: `{ type: "gif", src: "assets/video/name.gif", caption: "..." }`
+- Video with controls: `{ type: "video", src: "assets/video/name.mp4", poster: "assets/video/name.jpg", caption: "..." }`
+
+For movement on the project list, set `preview` to a short silent clip:
+`{ type: "video", src: "assets/video/name-preview.mp4", poster: "..." }`.
+Preview clips loop without sound while they are on screen. They stay still
+for visitors who have reduced motion turned on.
+
+To make a short silent preview clip (8 s, starting at 0:28) with ffmpeg:
+
+```
+ffmpeg -ss 28 -t 8 -i input.mp4 -vf scale=960:-2,fps=24 -c:v libx264 -crf 30 -an -movflags +faststart name-preview.mp4
+```
+
+Keep each full video under about 25 MB:
+
+```
+ffmpeg -i input.mp4 -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 96k -movflags +faststart output.mp4
+```
+
+## Publish
+
+The folder works on any static host as it is:
+
+- **GitHub Pages:** push the folder to a repository and enable Pages.
+- **Netlify:** drag the folder onto app.netlify.com/drop.
