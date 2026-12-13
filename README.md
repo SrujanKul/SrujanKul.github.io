@@ -56,7 +56,8 @@ live site shows the organisation's first letter instead.
 Add `hidden: true` to a project in `projects.js`, or to a `JOURNEY` entry, to
 hide it without deleting its text. Hidden entries are still readable in the
 page source, so delete anything that must stay private. The Deep Orange entries
-were removed from the site and saved in `Portfolio Docs/website-drafts/`.
+were removed from the site; a copy is saved in the Claude project
+"Portfolio website" (claude/website-drafts/deep-orange-entries.md).
 
 ## Draft mode
 
@@ -99,7 +100,6 @@ ffmpeg -i input.mp4 -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 28 -c:a
 
 ## Publish
 
-The folder works on any static host as it is:
-
-- **GitHub Pages:** push the folder to a repository and enable Pages.
-- **Netlify:** drag the folder onto app.netlify.com/drop.
+The live site is https://srujankul.github.io, served by GitHub Pages from the
+`main` branch of the SrujanKul.github.io repository. Commit and push a change
+to `main` and the site updates within a minute or two.
