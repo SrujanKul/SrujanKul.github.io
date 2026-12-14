@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srujan Kulkarni</title>
 <meta name="description" content="Srujan Kulkarni: M.S. Automotive Engineering student at Clemson University (CU-ICAR) working on vehicle controls, optimal control and model-based system design.">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://srujankul.github.io/">
 <meta property="og:type" content="website">
@@ -16,14 +16,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/diagrams.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bg-fx" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -49,25 +47,12 @@
       <div id="about-body" class="about-body"></div>
       <div class="pills" id="links"></div>
     </div>
-    <figure class="portrait"><span class="ring" aria-hidden="true"></span><img id="photo" alt="Portrait of Srujan Kulkarni" width="600" height="720"></figure>
+    <figure class="portrait"><img id="photo" alt="Portrait of Srujan Kulkarni" width="600" height="720"></figure>
   </section>
 
-  <section class="wrap sec reveal" id="experience" aria-labelledby="exp-h">
+  <section class="wrap sec alt reveal" id="experience" aria-labelledby="exp-h">
     <h2 id="exp-h">Experience &amp; Education</h2>
-    <p class="muted sec-intro">Scroll to drive through it and open any stop to read more.</p>
-    <div class="journey">
-      <div class="road" aria-hidden="true">
-        <div class="road-fill" id="road-fill"></div>
-        <svg class="road-car" id="road-car" viewBox="0 0 40 70" width="30" height="52">
-          <rect x="1" y="10" width="8" height="15" rx="3" fill="#0d0e10"/><rect x="31" y="10" width="8" height="15" rx="3" fill="#0d0e10"/>
-          <rect x="1" y="46" width="8" height="16" rx="3" fill="#0d0e10"/><rect x="31" y="46" width="8" height="16" rx="3" fill="#0d0e10"/>
-          <path d="M14 3h12l3 10v38l-3 14H14l-3-14V13z" fill="#f3f4f6"/><rect x="18.5" y="3" width="3" height="62" fill="#ff5a4f"/>
-          <rect x="5" y="62" width="30" height="5" rx="2" fill="#ff5a4f"/><rect x="7" y="2" width="26" height="4" rx="2" fill="#f3f4f6"/>
-          <ellipse cx="20" cy="36" rx="5" ry="8" fill="#15171a"/><path d="M15 22h10l-1 6h-8z" fill="#ffd4d1" opacity=".85"/>
-        </svg>
-      </div>
-      <ol class="stops" id="timeline"></ol>
-    </div>
+    <ol class="tl-list" id="timeline"></ol>
   </section>
 
   <section class="wrap sec reveal" id="projects" aria-labelledby="proj-h">
@@ -80,18 +65,18 @@
     <div class="cards" id="more"></div>
   </section>
 
-  <section class="wrap sec reveal" id="skills" aria-labelledby="skills-h">
+  <section class="wrap sec alt reveal" id="skills" aria-labelledby="skills-h">
     <h2 id="skills-h">Skills</h2>
     <div class="skills" id="skill-list"></div>
   </section>
 
   <section class="wrap sec reveal" id="life" aria-labelledby="life-h">
     <h2 id="life-h">Beyond the lab</h2>
-    <p class="muted sec-intro">Game days, city trips and long walks 📸</p>
+    <p class="muted sec-intro">Game days and city trips.</p>
     <div class="life-grid" id="life-grid"></div>
   </section>
 
-  <section class="wrap sec contact reveal" id="contact" aria-labelledby="contact-h">
+  <section class="wrap sec alt contact reveal" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Contact</h2>
     <p class="muted sec-intro">Feel free to reach out.</p>
     <div class="contact-grid" id="contact-grid"></div>

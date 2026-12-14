@@ -116,7 +116,19 @@ window.PROJECTS = [
     label: "Course project · AuE 6610 · Clemson University · Fall 2026",
     title: "Supervisory Control for a Plug-in Hybrid Vehicle",
     summary: "A Simulink model of a P2 plug-in hybrid based on the BMW 330e, with a rule-based supervisory controller for engine start/stop, clutch, torque split, gear selection and regenerative braking, benchmarked against a battery-electric BMW i4.",
-    preview: { type: "image", src: "assets/img/bmw-operating-points.webp", alt: "Drive-cycle operating points on the motor and engine efficiency maps" },
+    preview: {
+      type: "diagram", src: "assets/diagrams/phev-supervisor.svg",
+      alt: "P2 hybrid powertrain with the supervisory controller; power flow shown for each operating mode",
+      caption: "P2 powertrain layout of the modeled 330e. Pick a mode to see which components carry power and how the K0 clutch is set; the rules come from the supervisory controller.",
+      modesLabel: "Supervisor mode",
+      modes: [
+        { id: "ev", label: "Electric only", color: "#1c7ed6" },
+        { id: "chg", label: "Engine + charging", color: "#2f9e44" },
+        { id: "eng", label: "Engine only", color: "#e8590c" },
+        { id: "boost", label: "Boost", color: "#e03131" },
+        { id: "brake", label: "Braking", color: "#9c36b5" }
+      ]
+    },
     tags: ["Hybrid supervisory control", "P2 plug-in hybrid", "Simulink"],
     meta: [
       ["Type", "Simulation"],
@@ -159,7 +171,11 @@ window.PROJECTS = [
     label: "Course project · Clemson University",
     title: "Urea Dosing Control for SCR Aftertreatment",
     summary: "A temperature-scheduled LPV model predictive controller for urea dosing, with a Kalman filter estimating ammonia storage on the catalyst, benchmarked in simulation against published controllers.",
-    preview: { type: "image", src: "assets/img/scr-nox.webp", alt: "NOx entering and leaving the catalyst" },
+    preview: {
+      type: "diagram", src: "assets/diagrams/scr-system.svg",
+      alt: "Urea-SCR aftertreatment system with the LPV-MPC dosing controller and the extended Kalman filter",
+      caption: "System and control architecture (simplified from the project's Simulink model). Engine-out NOx, exhaust temperature and flow come from GT-SUITE engine data; the EKF estimates the ammonia coverage θ that no sensor measures."
+    },
     tags: ["LPV-MPC", "Kalman filter", "Aftertreatment"],
     meta: [
       ["Type", "Simulation"],
@@ -220,82 +236,6 @@ window.PROJECTS = [
       { type: "image", src: "assets/img/adt-architecture.webp", caption: "System architecture.", alt: "Block diagram of the autonomy stack" }
     ],
     todo: ["Add your part of the team work.", "Confirm the video is from this project."]
-  },
-
-  /* ---------------------------------------------------------------------- */
-  {
-    id: "battery-fault-diagnosis",
-    area: "powertrain",
-    label: "Course project · AuE 8260 · Clemson University",
-    title: "Observer-Based Battery Fault Diagnosis",
-    summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
-    preview: { type: "image", src: "assets/img/battery-faultfree-residuals.webp", alt: "Fault-free residuals with thresholds" },
-    tags: ["Fault diagnosis", "Observer", "BMS"],
-    meta: [
-      ["Type", "Simulation"],
-      ["Team", "Abhay Harinarayanan, Srujan Kulkarni, Grant C. Harley, Abdalrazeq Abu Al Kas"],
-      ["Tools", "MATLAB, Simulink"]
-    ],
-    overview: "A battery management system depends on current, voltage and temperature sensors. Faults must be caught quickly without false alarms from normal load swings and model error.",
-    highlights: [
-      { title: "Observer residuals", text: "A copy of the electro-thermal model runs beside the plant; residuals compare measured and estimated voltage and temperatures." },
-      { title: "Quantile thresholds", text: "Thresholds are the 99.8–99.9% quantiles of residuals from a long fault-free run, which absorbs a known SOC disturbance." },
-      { title: "Fault isolation", text: "A small logic block maps the alarm pattern to a fault, tested across current levels from 0.5× to 2× nominal." }
-    ],
-    figures: [
-      { value: "0–7 s", label: "detection, voltage and temperature sensor faults" },
-      { value: "53–95 s", label: "detection, cooling-fan fault" }
-    ],
-    results: [
-      "All three observable faults were detected and correctly isolated, with no misses.",
-      "The current-sensor fault is effectively unobservable with this sensor set (signal-to-noise below 0.7), so the scheme does not claim to detect it."
-    ],
-    role: "",
-    next: "Next steps in the report: a Kalman-filter observer, scheduled thresholds and persistence logic to cut isolated false alarms.",
-    media: [
-      { type: "image", src: "assets/img/battery-faultfree-residuals.webp", caption: "Fault-free residuals with quantile thresholds.", alt: "Residual time series with thresholds" },
-      { type: "image", src: "assets/img/battery-fan-fault-logic.webp", caption: "Fault logic during the fan fault (grey band: true fault window).", alt: "Fault ID over time" },
-      { type: "image", src: "assets/img/battery-detection-vs-current.webp", caption: "Detection time against current scaling.", alt: "Detection time versus current scale" }
-    ],
-    todo: ["Add your part of this team project."]
-  },
-
-  /* ---------------------------------------------------------------------- */
-  {
-    id: "ev-three-wheeler",
-    area: "powertrain",
-    label: "Powertrain internship · Stiger EV · 2023",
-    title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
-    summary: "A control-oriented Simulink powertrain model with EKF-based battery state-of-charge estimation, driven by a real Pune drive cycle and checked against on-road test data.",
-    preview: { type: "image", src: "assets/img/ev3w-current-correlation.webp", alt: "Simulated and measured motor current" },
-    tags: ["Simulink", "EKF", "Field correlation"],
-    meta: [
-      ["Type", "Simulation and field-test correlation"],
-      ["Context", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
-      ["Tools", "MATLAB, Simulink, VBOX, HIOKI"]
-    ],
-    overview: "Drivers of electric delivery three-wheelers need to know how far they can go on a charge, and engineers need a model they can trust before building prototypes.",
-    highlights: [
-      { title: "Powertrain model", text: "A 3-DOF longitudinal vehicle model coupled with a mapped PMSM motor, transmission and an equivalent-circuit 48 V lithium-ion battery, with drag, rolling and grade resistance." },
-      { title: "SOC estimation", text: "An extended Kalman filter fuses terminal voltage, current and temperature to estimate battery state of charge online." },
-      { title: "Real-world correlation", text: "A 2455 s Pune city drive cycle and road gradient recorded with VBOX GPS, battery data logged with HIOKI instruments, payload drops and ECO/BOOST modes." }
-    ],
-    figures: [
-      { value: "≈130 km", label: "predicted range at full load" },
-      { value: "8.15%", label: "range error against field test" }
-    ],
-    results: [
-      "Predicted range of about 159 km unladen and 130 km at full gross weight on this drive cycle.",
-      "Correlation errors: range 8.15%, speed 8.62%, voltage drop 10.12%, motor current 22.76%."
-    ],
-    role: "My undergraduate thesis, done during my powertrain internship at Stiger EV: I built the model, implemented the EKF and correlated the results with test data.",
-    next: "Current correlation was limited by instrument noise and the lack of a regenerative-braking model.",
-    media: [
-      { type: "image", src: "assets/img/ev3w-model-layout.webp", caption: "Model layout.", alt: "Block layout of the vehicle model" },
-      { type: "image", src: "assets/img/ev3w-current-correlation.webp", caption: "Simulated (yellow) and measured (blue) motor current.", alt: "Overlaid current traces" },
-      { type: "image", src: "assets/img/ev3w-gradient.webp", caption: "Road gradient from the VBOX recording.", alt: "Gradient over time" }
-    ],
-    todo: []
   },
 
   /* ---------------------------------------------------------------------- */
@@ -365,6 +305,82 @@ window.PROJECTS = [
       { type: "image", src: "assets/img/manas-gimbal.webp", caption: "Two-axis camera gimbal.", alt: "Rendering of the camera gimbal" }
     ],
     todo: ["The images come from low-resolution screenshots of the report; replace them with originals if you have them."]
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "ev-three-wheeler",
+    area: "powertrain",
+    label: "Powertrain internship · Stiger EV · 2023",
+    title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
+    summary: "A control-oriented Simulink powertrain model with EKF-based battery state-of-charge estimation, driven by a real Pune drive cycle and checked against on-road test data.",
+    preview: { type: "image", src: "assets/img/ev3w-current-correlation.webp", alt: "Simulated and measured motor current" },
+    tags: ["Simulink", "EKF", "Field correlation"],
+    meta: [
+      ["Type", "Simulation and field-test correlation"],
+      ["Context", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
+      ["Tools", "MATLAB, Simulink, VBOX, HIOKI"]
+    ],
+    overview: "Drivers of electric delivery three-wheelers need to know how far they can go on a charge, and engineers need a model they can trust before building prototypes.",
+    highlights: [
+      { title: "Powertrain model", text: "A 3-DOF longitudinal vehicle model coupled with a mapped PMSM motor, transmission and an equivalent-circuit 48 V lithium-ion battery, with drag, rolling and grade resistance." },
+      { title: "SOC estimation", text: "An extended Kalman filter fuses terminal voltage, current and temperature to estimate battery state of charge online." },
+      { title: "Real-world correlation", text: "A 2455 s Pune city drive cycle and road gradient recorded with VBOX GPS, battery data logged with HIOKI instruments, payload drops and ECO/BOOST modes." }
+    ],
+    figures: [
+      { value: "≈130 km", label: "predicted range at full load" },
+      { value: "8.15%", label: "range error against field test" }
+    ],
+    results: [
+      "Predicted range of about 159 km unladen and 130 km at full gross weight on this drive cycle.",
+      "Correlation errors: range 8.15%, speed 8.62%, voltage drop 10.12%, motor current 22.76%."
+    ],
+    role: "My undergraduate thesis, done during my powertrain internship at Stiger EV: I built the model, implemented the EKF and correlated the results with test data.",
+    next: "Current correlation was limited by instrument noise and the lack of a regenerative-braking model.",
+    media: [
+      { type: "image", src: "assets/img/ev3w-model-layout.webp", caption: "Model layout.", alt: "Block layout of the vehicle model" },
+      { type: "image", src: "assets/img/ev3w-current-correlation.webp", caption: "Simulated (yellow) and measured (blue) motor current.", alt: "Overlaid current traces" },
+      { type: "image", src: "assets/img/ev3w-gradient.webp", caption: "Road gradient from the VBOX recording.", alt: "Gradient over time" }
+    ],
+    todo: []
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "battery-fault-diagnosis",
+    area: "powertrain",
+    label: "Course project · AuE 8260 · Clemson University",
+    title: "Observer-Based Battery Fault Diagnosis",
+    summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
+    preview: { type: "image", src: "assets/img/battery-faultfree-residuals.webp", alt: "Fault-free residuals with thresholds" },
+    tags: ["Fault diagnosis", "Observer", "BMS"],
+    meta: [
+      ["Type", "Simulation"],
+      ["Team", "Abhay Harinarayanan, Srujan Kulkarni, Grant C. Harley, Abdalrazeq Abu Al Kas"],
+      ["Tools", "MATLAB, Simulink"]
+    ],
+    overview: "A battery management system depends on current, voltage and temperature sensors. Faults must be caught quickly without false alarms from normal load swings and model error.",
+    highlights: [
+      { title: "Observer residuals", text: "A copy of the electro-thermal model runs beside the plant; residuals compare measured and estimated voltage and temperatures." },
+      { title: "Quantile thresholds", text: "Thresholds are the 99.8–99.9% quantiles of residuals from a long fault-free run, which absorbs a known SOC disturbance." },
+      { title: "Fault isolation", text: "A small logic block maps the alarm pattern to a fault, tested across current levels from 0.5× to 2× nominal." }
+    ],
+    figures: [
+      { value: "0–7 s", label: "detection, voltage and temperature sensor faults" },
+      { value: "53–95 s", label: "detection, cooling-fan fault" }
+    ],
+    results: [
+      "All three observable faults were detected and correctly isolated, with no misses.",
+      "The current-sensor fault is effectively unobservable with this sensor set (signal-to-noise below 0.7), so the scheme does not claim to detect it."
+    ],
+    role: "",
+    next: "Next steps in the report: a Kalman-filter observer, scheduled thresholds and persistence logic to cut isolated false alarms.",
+    media: [
+      { type: "image", src: "assets/img/battery-faultfree-residuals.webp", caption: "Fault-free residuals with quantile thresholds.", alt: "Residual time series with thresholds" },
+      { type: "image", src: "assets/img/battery-fan-fault-logic.webp", caption: "Fault logic during the fan fault (grey band: true fault window).", alt: "Fault ID over time" },
+      { type: "image", src: "assets/img/battery-detection-vs-current.webp", caption: "Detection time against current scaling.", alt: "Detection time versus current scale" }
+    ],
+    todo: ["Add your part of this team project."]
   }
 
 ];

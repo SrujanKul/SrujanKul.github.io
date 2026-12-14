@@ -18,9 +18,7 @@ window.SITE = {
 
   // About me: one short paragraph per line. Emojis are fine.
   about: [
-    "Hey, I'm Srujan 👋 I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) in Greenville, SC, graduating in August 2027. My areas of interest are model-based system design, vehicle controls and optimal control. Most of my work starts with a vehicle model in MATLAB/Simulink and ends with a controller tested on it, often alongside CarSim.",
-    "Before grad school, I spent two years at TATA.ev in Pune working on ECU development and vehicle integration for the Harrier.ev. I joined as a Graduate Engineer Trainee and later worked as Senior Manager in E&E Product Development, debugging ECU faults at End-of-Line across body, chassis and powertrain modules using CAN/LIN bus traces and DTCs.",
-    "I did my undergrad in Mechatronics Engineering at Manipal Institute of Technology, where I was design head of the mechanical team at Project MANAS and wrote my thesis on an electric cargo three-wheeler during my internship at Stiger EV."
+    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR). My research interests are vehicle controls, optimal control and model-based system design. Before Clemson, I spent two years in E&E product development at TATA.ev, working on ECU development and vehicle integration for the Harrier.ev."
   ],
 
   // Photos for the "Beyond the lab" section (assets/img/life/). Remove a line to hide it.
@@ -76,9 +74,9 @@ window.JOURNEY = [
     brief: "Vehicle dynamics, powertrain controls, optimal control and model-based development.",
     logo: "assets/img/logos/cu-icar.png",
     color: "#f56600",
-    tags: ["GPA 3.70 / 4.00", "Optimal control", "Vehicle dynamics"],
+    tags: ["GPA 3.94 / 4.00", "Optimal control", "Vehicle dynamics"],
     details: [
-      "GPA 3.70 / 4.00.",
+      "GPA 3.94 / 4.00.",
       "Coursework: Applied Optimal Control, Automotive Control Systems, Autonomous Driving Technology, Vehicle Safety and Stability.",
       "Graduate projects in nonlinear MPC for minimum-lap-time driving, yaw stability control, hybrid supervisory control, SCR dosing control, battery fault diagnosis and vision-based autonomy."
     ]
@@ -90,7 +88,7 @@ window.JOURNEY = [
     brief: "ECU development and vehicle integration for the Harrier.ev.",
     logo: "assets/img/logos/tata-ev.png",
     logoDark: true,
-    color: "#2ec4a6",
+    color: "#0e8a7d",
     tags: ["CAN / LIN", "CANalyzer", "DTC analysis", "End-of-Line validation"],
     roles: [
       "Senior Manager – Product Development · Aug 2024 – Jul 2025",
@@ -112,7 +110,7 @@ window.JOURNEY = [
     org: "Stiger EV (Speedloop Auto), Pune",
     brief: "Powertrain model and battery SOC estimation for an electric cargo three-wheeler (my undergraduate thesis).",
     logo: "assets/img/logos/stiger-ev.png",
-    color: "#f5a524",
+    color: "#f08c00",
     tags: ["Simulink", "EKF", "VBOX", "HIOKI"],
     image: "assets/img/croc-ev.webp",
     imageAlt: "White CROC EV cargo three-wheeler with its front box open and parcels inside",
@@ -160,8 +158,12 @@ window.JOURNEY = [
 
 /* Skills, grouped. */
 window.SKILLS = [
-  { group: "Control & estimation", items: ["MPC / NMPC", "LQR", "PID", "Classical control", "Frequency-domain analysis (Bode plots)", "State-space analysis", "Feedback & feedforward control", "Extended Kalman filter (EKF)", "Luenberger observer-based state estimation", "Sensor fusion"] },
-  { group: "Vehicle dynamics & powertrain", items: ["Bicycle & quarter-car models", "Tire model analysis (Pacejka)", "Ride & handling", "Direct yaw-moment control", "Hybrid powertrain modeling", "Engine & battery modeling and analysis", "Supervisory control"] },
-  { group: "Software & simulation", items: ["MATLAB", "Simulink", "Simscape", "Stateflow", "CarSim", "GT-SUITE", "Python", "C/C++", "ROS"] },
-  { group: "Vehicle testing", items: ["DTC analysis", "End-of-Line validation", "CANalyzer", "VBOX", "HIOKI"] }
+  { group: "Control & estimation", color: "#1c7ed6", img: "assets/skills/control.svg", caption: "fig. MPC prediction horizon",
+    items: ["MPC / NMPC", "LQR", "PID", "Classical control", "Frequency-domain analysis (Bode plots)", "State-space analysis", "Feedback & feedforward control", "Extended Kalman filter (EKF)", "Luenberger observer-based state estimation", "Sensor fusion"] },
+  { group: "Vehicle dynamics & powertrain", color: "#e8590c", img: "assets/skills/dynamics.svg", caption: "fig. bicycle model",
+    items: ["Bicycle & quarter-car models", "Tire model analysis (Pacejka)", "Ride & handling", "Direct yaw-moment control", "Hybrid powertrain modeling", "Engine & battery modeling and analysis", "Supervisory control"] },
+  { group: "Software & simulation", color: "#0e8a7d", img: "assets/skills/software.svg", caption: "fig. closed-loop simulation",
+    items: ["MATLAB", "Simulink", "Simscape", "Stateflow", "CarSim", "GT-SUITE", "Python", "C/C++", "ROS"] },
+  { group: "Vehicle testing", color: "#7048e8", img: "assets/skills/testing.svg", caption: "fig. CAN bus signal",
+    items: ["DTC analysis", "End-of-Line validation", "CANalyzer", "VBOX", "HIOKI"] }
 ];

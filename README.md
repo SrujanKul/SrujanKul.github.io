@@ -1,7 +1,16 @@
 # Srujan Kulkarni — engineering portfolio
 
 A static website: plain HTML, CSS and JavaScript with no build step.
-Open `index.html` in a browser to preview it. Double-clicking the file works.
+
+To preview it on your computer, run a small local server in this folder and
+open http://localhost:8000:
+
+```
+python3 -m http.server 8000
+```
+
+Double-clicking `index.html` also opens the page, but browsers block the
+diagrams and skill illustrations when a page is opened straight from a file.
 
 ## Folder layout
 
@@ -9,6 +18,7 @@ Open `index.html` in a browser to preview it. Double-clicking the file works.
 portfolio-website/
 ├── index.html          page structure (rarely needs editing)
 ├── css/style.css       colours, fonts, layout
+├── css/diagrams.css    styles for the SVG diagrams (hybrid modes, compact view)
 ├── js/main.js          builds the page from the data files (no need to edit)
 ├── data/
 │   ├── site.js         name, statement, links, contact, timeline, skills, draft mode
@@ -16,7 +26,10 @@ portfolio-website/
 └── assets/
     ├── img/            figures and photos (.webp, .jpg or .png all work)
     ├── video/          videos (.mp4, H.264) and their poster frames
-    └── docs/           create this folder for your résumé PDF
+    ├── diagrams/       project diagrams drawn as SVG (SCR system, hybrid powertrain)
+    ├── skills/         the four Skills illustrations (SVG)
+    ├── fonts/          Source Sans 3 and IBM Plex Mono (open-source, OFL)
+    └── docs/           résumé PDF
 ```
 
 ## Change your details
@@ -37,13 +50,15 @@ Edit `data/site.js`:
 - `life`: the photos in the "Beyond the lab" section (`src`, `caption`,
   `alt`). Photos live in `assets/img/life/`. Delete a line to hide a photo, or
   empty the list to hide the whole section.
-- `SKILLS`: the skill groups.
+- `SKILLS`: the skill cards. Each has `group` (title), `items` (chips),
+  `color`, `img` (an SVG in `assets/skills/`) and a short `caption`.
 - `interests`: the "Outside work" tiles under the About text. Each has a
   `label` and an `icon`: `soccer`, `racecar`, `football`, `plane` or `mountain`.
 - `emails`, `phones`, `instagram`, `facebook`: shown in the Contact section.
   Delete a line to hide it.
-- `JOURNEY` entries can also have `color` (the stop's accent colour), `tags`
-  (small skill chips) and `logoDark: true` for a logo on a black background.
+- `JOURNEY` entries can also have `color` (the entry's accent colour), `tags`
+  (small chips) and `logoDark: true` for a logo on a black background. An
+  entry whose `when` contains "Present" or "expected" gets a filled dot.
 
 ### Logos
 
@@ -80,6 +95,13 @@ project page, and the rest appear under "Figures".
 - Photo: add `fit: "cover"` so it fills the frame.
 - GIF: `{ type: "gif", src: "assets/video/name.gif", caption: "..." }`
 - Video with controls: `{ type: "video", src: "assets/video/name.mp4", poster: "assets/video/name.jpg", caption: "..." }`
+
+A project can use an SVG diagram as its picture instead:
+`preview: { type: "diagram", src: "assets/diagrams/name.svg", alt: "...", caption: "..." }`.
+The diagram then appears in the project list and at the top of the project
+page, and all `media` items go under "Figures". With a `modes` list (as on
+the hybrid project) the home page cycles through the modes and the project
+page shows a button for each one.
 
 For movement on the project list, set `preview` to a short silent clip:
 `{ type: "video", src: "assets/video/name-preview.mp4", poster: "..." }`.

@@ -1,0 +1,22 @@
+/* Engineering diagrams (inline SVG): assets/diagrams/*.svg */
+.dg{display:block;width:100%;height:auto;font-family:inherit}
+.dg text{font-family:inherit}
+.compact .dg .detail{display:none}
+.dg .brief{display:none}.compact .dg .brief{display:inline}
+/* hybrid powertrain: one mode at a time, set by data-mode on the svg */
+.dg-hx .fl{opacity:0;stroke-dasharray:14 10;transition:opacity .35s}
+@keyframes dgflow{to{stroke-dashoffset:-24}}
+.dg-hx[data-mode=ev] .f-ev,.dg-hx[data-mode=chg] .f-chg,.dg-hx[data-mode=eng] .f-eng,.dg-hx[data-mode=boost] .f-boost,.dg-hx[data-mode=brake] .f-brake{opacity:1;animation:dgflow .7s linear infinite}
+.dg-hx .mtxt{display:none}
+.dg-hx[data-mode=ev] .mt-ev,.dg-hx[data-mode=chg] .mt-chg,.dg-hx[data-mode=eng] .mt-eng,.dg-hx[data-mode=boost] .mt-boost,.dg-hx[data-mode=brake] .mt-brake{display:inline}
+.dg-hx .k0-closed,.dg-hx .tag-mot,.dg-hx .tag-gen{display:none}
+.dg-hx[data-mode=chg] .k0-closed,.dg-hx[data-mode=eng] .k0-closed,.dg-hx[data-mode=boost] .k0-closed{display:inline}
+.dg-hx[data-mode=chg] .k0-open,.dg-hx[data-mode=eng] .k0-open,.dg-hx[data-mode=boost] .k0-open{display:none}
+.dg-hx[data-mode=ev] .tag-mot,.dg-hx[data-mode=boost] .tag-mot,.dg-hx[data-mode=chg] .tag-gen,.dg-hx[data-mode=brake] .tag-gen{display:inline}
+.dg-hx .c-eng{transition:opacity .35s}.dg-hx[data-mode=ev] .c-eng,.dg-hx[data-mode=brake] .c-eng{opacity:.38}
+.dg-hx .cal{transition:stroke .35s}.dg-hx[data-mode=brake] .cal{stroke:#e03131}
+@media(prefers-reduced-motion:reduce){.dg-hx .fl{animation:none!important;stroke-dasharray:none}}
+.dg-hx .ml circle{fill:#fff;stroke:#cbd2d9;stroke-width:2;transition:fill .3s,stroke .3s}
+.dg-hx .ml text{fill:#7b8794;transition:fill .3s}
+.dg-hx[data-mode=ev] .ml-ev circle,.dg-hx[data-mode=chg] .ml-chg circle,.dg-hx[data-mode=eng] .ml-eng circle,.dg-hx[data-mode=boost] .ml-boost circle,.dg-hx[data-mode=brake] .ml-brake circle{fill:var(--c);stroke:var(--c)}
+.dg-hx[data-mode=ev] .ml-ev text,.dg-hx[data-mode=chg] .ml-chg text,.dg-hx[data-mode=eng] .ml-eng text,.dg-hx[data-mode=boost] .ml-boost text,.dg-hx[data-mode=brake] .ml-brake text{fill:#1f2933;font-weight:700}
