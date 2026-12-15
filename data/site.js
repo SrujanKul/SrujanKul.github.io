@@ -35,12 +35,13 @@ window.SITE = {
     { id: "sim", name: "Software simulation", sub: "Controllers and models developed and tested in simulation." },
     { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware, or checked against real measurements." }
   ],
-  // "Selected results" under the photo: one number and one sentence each (each links to its project)
+  // "Engineering achievements" under the photo: one number and one sentence per project (each links to it)
+  highlightsTitle: "Engineering achievements",
   highlights: [
-    { value: "91.2 s", label: "Simulated lap of Monza by a nonlinear MPC that generates its own racing line.", color: "#e03131", project: "nmpc-monza" },
-    { value: "75%", label: "Reduction in peak sideslip at 100 km/h, achieved with MPC-based torque allocation.", color: "#f08c00", project: "yaw-stability-control" },
-    { value: "848 km", label: "Plug-in hybrid range on repeated FTP-75 cycles under rule-based supervisory control.", color: "#1c7ed6", project: "hybrid-supervisory-control" },
-    { value: "40–70%", label: "NOx conversion from LPV-MPC urea dosing, with ammonia slip held at 10 ppm.", color: "#0e8a7d", project: "urea-scr-dosing" }
+    { value: "< 0.5 m", label: "Racing line generated online by a nonlinear MPC, within 0.5 m of the optimal line at every Monza apex.", color: "#4263eb", project: "nmpc-monza" },
+    { value: "75%", label: "Lower peak sideslip in a 100 km/h sine steer, through MPC torque allocation across four in-wheel motors.", color: "#7048e8", project: "yaw-stability-control" },
+    { value: "10%", label: "Simulated hybrid fuel economy under rule-based supervisory control came within about 10% of the EPA rating.", color: "#0c8599", project: "hybrid-supervisory-control" },
+    { value: "40–70%", label: "Real-time NOx conversion from urea dosing with a temperature-scheduled LPV\u2011MPC.", color: "#2f9e44", project: "urea-scr-dosing" }
   ],
   openTo: "Open to full-time opportunities in the US",
 
@@ -78,9 +79,9 @@ window.SITE = {
 
 /* Project areas. The keys are used by `area` in projects.js. */
 window.AREAS = {
-  dynamics:   { name: "Vehicle dynamics & control", color: "#ff5a4f" },
-  powertrain: { name: "Powertrain & energy",        color: "#4d8dff" },
-  autonomy:   { name: "Autonomy & robotics",        color: "#ffb21f" }
+  dynamics:   { name: "Vehicle Dynamics and Controls", color: "#4263eb" },
+  powertrain: { name: "Powertrain and Energy",         color: "#0c8599" },
+  autonomy:   { name: "Autonomy and Robotics",         color: "#e8890c" }
 };
 
 /* Experience & education timeline, newest first.

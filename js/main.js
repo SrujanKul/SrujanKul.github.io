@@ -45,7 +45,7 @@
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
   const TIGERS = `<img class="paw-inline" src="assets/img/clemson-paw.png" alt="Clemson paw" width="22" height="21">`;
   const HL = S.highlights || [];
-  $("highlights").innerHTML = HL.length ? `<p class="rs-h">Selected results</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}" style="--rc:${esc(x.color || "var(--accent)")}"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></a>`).join("")}` : "";
+  $("highlights").innerHTML = HL.length ? `<p class="rs-h">${esc(S.highlightsTitle || "Selected results")}</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}" style="--rc:${esc(x.color || "var(--accent)")}"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></a>`).join("")}` : "";
   if (!HL.length) $("highlights").hidden = true;
   $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
@@ -325,7 +325,7 @@
   const table = t => t && t.rows ? `<div class="tbl"><table>${t.head ? `<thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>` : ""}<tbody>${t.rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${t.note ? `<p class="tbl-note">${rich(t.note)}</p>` : ""}</div>` : "";
   const fig = m => m ? `<div class="sec-fig">${pageMedia(m, false)}</div>` : "";
   const heroOf = p => p.hero || (p.preview && (p.preview.type === "diagram" || p.preview.type === "anim") ? p.preview : null);
-  const heroHtml = h => h.type === "anim"
+  const heroHtml = h => h.type !== "anim" && h.type !== "diagram" ? pageMedia(h, true) : h.type === "anim"
     ? `<figure class="hero-media anim-hero"><div class="frame anim" data-anim="${esc(h.name)}" role="img" aria-label="${esc(h.alt || "")}"></div>${h.caption ? `<figcaption>${esc(h.caption)}</figcaption>` : ""}</figure>`
     : `<figure class="hero-media dg-hero">${h.modes ? `<div class="dg-modes" role="group" aria-label="${esc(h.modesLabel || "Mode")}">${h.modes.map(x => `<button type="button" data-m="${esc(x.id)}" style="--c:${esc(x.color)}" aria-pressed="false"><span class="dot"></span>${esc(x.label)}</button>`).join("")}</div>` : ""}
           <div class="frame diagram" data-dg="${esc(h.src)}"${h.modes ? ` data-modes="${esc(modeList(h))}"` : ""} role="img" aria-label="${esc(h.alt || "")}"></div>
@@ -334,7 +334,7 @@
     const p = P[i], media = p.media || [];
     const h = heroOf(p);
     // figures placed inside sections are not repeated in the gallery
-    const placed = new Set([p.howMedia, p.resultMedia, ...(p.sections || []).map(s => s.media)].filter(Boolean).map(x => x.src));
+    const placed = new Set([p.hero, p.howMedia, p.resultMedia, ...(p.sections || []).map(s => s.media)].filter(Boolean).map(x => x.src));
     const pool = media.filter(x => !placed.has(x.src));
     const figs = h ? pool : pool.slice(1);
     const hero = h ? heroHtml(h)
@@ -350,9 +350,8 @@
         ${p.report ? `<a class="pill report-btn" href="${esc(p.report)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)</a>` : ""}</div>` : ""}
       ${todo(p.todo)}
       <div class="lede">${paras(p.overview || p.summary)}</div>
-      ${(p.figures && p.figures.length) || p.roleShort ? `<section class="glance" aria-label="At a glance"><h3>At a glance</h3>
-        ${p.figures && p.figures.length ? `<div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}
-        ${p.roleShort ? `<p class="g-role"><b>My part</b>${rich(p.roleShort)}</p>` : ""}</section>` : ""}
+      ${p.figures && p.figures.length ? `<section class="glance" aria-label="At a glance"><h3>At a glance</h3>
+        <div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div></section>` : ""}
       ${hero}
       ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><ol class="ideas" style="--a:${esc(area(p.area).color)}">${p.highlights.map((x, k) => `<li><span class="step-ic">${STEP[x.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP[x.icon]}</svg>` : ""}<i>${k + 1}</i></span><b>${esc(x.title)}</b><p>${rich(x.text)}</p></li>`).join("")}</ol>${fig(p.howMedia)}</section>` : ""}
       ${(p.sections || []).map(s => `<section class="p-sec">${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<div class="sec-body${s.media && s.side ? " side" : ""}"><div class="sec-text">${paras(s.text)}${eqs(s.eq)}${bullets(s.bullets)}${table(s.table)}</div>${fig(s.media)}</div></section>`).join("")}

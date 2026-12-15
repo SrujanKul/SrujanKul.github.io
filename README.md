@@ -39,8 +39,10 @@ Edit `data/site.js`:
 
 - `tagline` and `about`: the headline under your name and the About me
   paragraphs. `siteTitle` is the browser-tab title.
-- `highlights`: the "Selected results" rows under the photo: one number
-  (`value`), a short one-line `label`, a `color`, and the `project` id it opens.
+- `highlights`: the "Engineering achievements" box under the photo
+  (`highlightsTitle`): one number (`value`), one sentence (`label`), a `color`
+  for the number, and the `project` id it opens.
+- `AREAS`: the three project areas, their names and colours.
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.
 - `facts`: the "current info" box under About me, shown as three cells side by
   side (`icon`, `k` label, `v` value, optional `sub` small grey line).
@@ -118,11 +120,8 @@ information is missing. **Set it to `false` before you share the site.**
    animate in under the title on the project page and appear as the card tags.
 7. `report: "assets/docs/name.pdf"` adds a "Full report (PDF)" button.
 
-`roleShort` is a one-line "My part" shown in the "At a glance" box with the
-`figures` number tiles, right under the opening text.
-
 The project page shows, in order: keywords, the facts (`meta`), the opening
-text (`overview`), "At a glance" (`figures` and `roleShort`), the top figure, "How it works" (`highlights`, with an
+text (`overview`), "At a glance" (the `figures` number tiles), the top figure, "How it works" (`highlights`, with an
 optional `howMedia` figure under it), any extra `sections`, "Under the hood"
 (`tech`), Results (`table`, `resultMedia` and
 `results` bullets; `resultSide: true` puts the figure beside the bullets),
