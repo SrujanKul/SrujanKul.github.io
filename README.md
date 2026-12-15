@@ -198,6 +198,9 @@ to `main` and the site updates within a minute or two.
 
 ## After an update
 
-Browsers keep a saved copy of the CSS and JS files. When you change one, bump
-the `?v=` number on the matching `<link>` / `<script>` lines in `index.html`
-(for example `?v=20261214c` → `?v=20261215a`) so visitors get the new file.
+Browsers keep saved copies of the page and its files. After any change, put a
+new number in `version.txt` (for example `20261215d` → `20261216a`). The page
+always reads that file fresh and loads every CSS and JS file with that number,
+so visitors see the update straight away. You can also change the same number
+in `index.html` (the `?v=` on the two stylesheet links and `baked` in the
+loader), but that is optional.
