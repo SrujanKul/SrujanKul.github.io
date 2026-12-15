@@ -45,7 +45,7 @@
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
   const TIGERS = `<img class="paw-inline" src="assets/img/clemson-paw.png" alt="Clemson paw" width="22" height="21">`;
   const HL = S.highlights || [];
-  $("highlights").innerHTML = HL.length ? `<p class="rs-h">${esc(S.highlightsTitle || "Selected results")}</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}" style="--rc:${esc(x.color || "var(--accent)")}"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></a>`).join("")}` : "";
+  $("highlights").innerHTML = HL.length ? `<p class="rs-h">${esc(S.highlightsTitle || "Selected results")}</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}" style="--rc:${esc(x.color || "var(--accent)")}"><b>${esc(x.value)}</b><span>${rich(x.label)}</span></a>`).join("")}` : "";
   if (!HL.length) $("highlights").hidden = true;
   $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
@@ -265,16 +265,17 @@
   };
   const cards = [];
   const emails = S.emails && S.emails.length ? S.emails : (S.email ? [{ label: "", value: S.email }] : []);
-  if (emails.length) cards.push(`<div class="c-card" style="--cc:#f56600"><h3>${IC.mail}Email</h3>${emails.map(e => `<a href="mailto:${esc(e.value)}">${e.label ? `<small>${esc(e.label)}</small>` : ""}${esc(e.value)}</a>`).join("")}</div>`);
-  if (S.phones && S.phones.length) cards.push(`<div class="c-card" style="--cc:#0e8a7d"><h3>${IC.phone}Phone</h3>${S.phones.map(ph => `<a href="tel:${esc(ph.tel || ph.value)}">${ph.label ? `<small>${esc(ph.label)}</small>` : ""}${esc(ph.value)}</a>`).join("")}</div>`);
+  if (emails.length) cards.push(`<div class="c-card" style="--cc:#e8590c"><h3>${IC.mail}Email</h3>${emails.map(e => `<a href="mailto:${esc(e.value)}">${e.label ? `<small>${esc(e.label)}</small>` : ""}${esc(e.value)}</a>`).join("")}</div>`);
+  if (S.phones && S.phones.length) cards.push(`<div class="c-card" style="--cc:#0c8599"><h3>${IC.phone}Phone</h3>${S.phones.map(ph => `<a href="tel:${esc(ph.tel || ph.value)}">${ph.label ? `<small>${esc(ph.label)}</small>` : ""}${esc(ph.value)}</a>`).join("")}</div>`);
   const socials = [["LinkedIn", S.linkedin], ["GitHub", S.github], ["Instagram", S.instagram], ["Facebook", S.facebook]].filter(x => x[1]);
-  if (socials.length) cards.push(`<div class="c-card" style="--cc:#1c7ed6"><h3>${IC.link}Social</h3><div class="pills">${socials.map(x => `<a class="pill" style="display:inline-flex;margin:0" href="${esc(url(x[1]))}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join("")}</div></div>`);
-  if (S.location || S.resume) cards.push(`<div class="c-card" style="--cc:#f08c00"><h3>${IC.pin}Based in</h3>${S.location ? `<span class="v">${esc(S.location)}</span>` : ""}${S.resume ? `<a class="pill solid" style="display:inline-flex;margin-top:6px" href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>` : ""}</div>`);
+  if (socials.length) cards.push(`<div class="c-card" style="--cc:#4263eb"><h3>${IC.link}Social</h3><div class="pills">${socials.map(x => `<a class="pill" style="display:inline-flex;margin:0" href="${esc(url(x[1]))}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join("")}</div></div>`);
+  if (S.location || S.resume) cards.push(`<div class="c-card" style="--cc:#7048e8"><h3>${IC.pin}Based in</h3>${S.location ? `<span class="v">${esc(S.location)}</span>` : ""}${S.resume ? `<a class="pill solid" style="display:inline-flex;margin-top:6px" href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>` : ""}</div>`);
   $("contact-grid").innerHTML = cards.join("");
   const miss = [];
   if (!S.resume) miss.push("Résumé: copy the PDF into assets/docs/ and set resume in data/site.js.");
   if (!S.github) miss.push("GitHub (optional): set github in data/site.js.");
   $("contact-todo").innerHTML = todo(miss);
+  if (S.closing) $("closing").innerHTML = rich(S.closing); else $("closing").hidden = true;
   $("foot").textContent = `© ${new Date().getFullYear()} ${S.name || ""}`;
 
   /* ---------- step icons for "How it works" (24 × 24, stroke = currentColor) ---------- */

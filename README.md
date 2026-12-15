@@ -43,6 +43,8 @@ Edit `data/site.js`:
   (`highlightsTitle`): one number (`value`), one sentence (`label`), a `color`
   for the number, and the `project` id it opens.
 - `AREAS`: the three project areas, their names and colours.
+- `closing`: the thank-you line at the very end of the page (leave it out to hide it).
+- `highlights` labels and `about` text accept `**bold**`.
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.
 - `facts`: the "current info" box under About me, shown as three cells side by
   side (`icon`, `k` label, `v` value, optional `sub` small grey line).

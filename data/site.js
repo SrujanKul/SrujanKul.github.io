@@ -20,8 +20,8 @@ window.SITE = {
   // About me: one short paragraph per line. Emojis are fine.
   // **text** = bold, !!text!! = bold in Clemson orange, {go-tigers} = the paw
   about: [
-    "I'm a Master's student in Automotive Engineering at !!Clemson University (CU\u2011ICAR)!!\u00a0{go-tigers}. I build vehicle and powertrain models and design the controllers and estimators that run on them. My research areas are **Vehicle Controls and Model-Based Analysis** and **Vehicle Dynamics and Powertrain Control Methods**.",
-    "Before Clemson, I spent **two years at Tata Motors** (TATA.ev, Pune) in E&E product development, integrating and validating ECUs for the **Harrier.ev**: CAN/LIN communication, diagnostics and End-of-Line testing. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology, India."
+    "I'm a Master's student in **Automotive Engineering** at !!Clemson University (CU\u2011ICAR)!!\u00a0{go-tigers}. I build vehicle and powertrain models and design the controllers and estimators that run on them. My research areas are **Vehicle Controls and Model-Based Analysis** and **Vehicle Dynamics and Powertrain Control Methods**.",
+    "Before Clemson, I spent two years at **Tata Motors** in E&E product development, working on ECU development for Auto Park Assist (APA) and Smart Access Smart Safety (SASS) on the Harrier.ev. During End-of-Line testing, I traced ECU integration problems through Diagnostic Trouble Codes (DTCs) in CANalyzer and CANoe, found the root causes and worked with suppliers to fix them. I did my undergraduate degree in **Mechatronics Engineering** at Manipal Institute of Technology, India."
   ],
 
   // Current-info box under the About text (three cells side by side). Delete a line to hide it.
@@ -38,11 +38,13 @@ window.SITE = {
   // "Engineering achievements" under the photo: one number and one sentence per project (each links to it)
   highlightsTitle: "Engineering achievements",
   highlights: [
-    { value: "< 0.5 m", label: "Racing line generated online by a nonlinear MPC, within 0.5 m of the optimal line at every Monza apex.", color: "#4263eb", project: "nmpc-monza" },
-    { value: "75%", label: "Lower peak sideslip in a 100 km/h sine steer, through MPC torque allocation across four in-wheel motors.", color: "#7048e8", project: "yaw-stability-control" },
-    { value: "10%", label: "Simulated hybrid fuel economy under rule-based supervisory control came within about 10% of the EPA rating.", color: "#0c8599", project: "hybrid-supervisory-control" },
-    { value: "40–70%", label: "Real-time NOx conversion from urea dosing with a temperature-scheduled LPV\u2011MPC.", color: "#2f9e44", project: "urea-scr-dosing" }
+    { value: "< 0.5 m", label: "Racing line generated online by a **nonlinear MPC**, within 0.5 m of the optimal line at every Monza apex.", color: "#4263eb", project: "nmpc-monza" },
+    { value: "75%", label: "Reduced peak sideslip by 75% in a 100\u00a0km/h sine steer, using **differential torque allocation** to improve vehicle stability.", color: "#7048e8", project: "yaw-stability-control" },
+    { value: "10%", label: "Simulated hybrid fuel economy under **rule-based supervisory control** came within about 10% of the EPA rating.", color: "#0c8599", project: "hybrid-supervisory-control" },
+    { value: "40–70%", label: "Real-time NOx conversion from urea dosing with a **temperature-scheduled LPV\u2011MPC** controller.", color: "#2f9e44", project: "urea-scr-dosing" }
   ],
+  // Closing line at the end of the page
+  closing: "**Thank you for visiting my website!** If you would like to talk about vehicle dynamics, controls or a role on your team, I would be glad to hear from you.",
   openTo: "Open to full-time opportunities in the US",
 
   // Photos for the "Beyond the lab" section (assets/img/life/). Remove a line to hide it.

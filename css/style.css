@@ -226,10 +226,16 @@ h2{font-size:clamp(28px,3.2vw,36px);font-weight:700;letter-spacing:-.015em;margi
 
 /* contact & footer */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
-.c-card{border:1px solid var(--rule);border-radius:16px;padding:22px 24px;background:var(--card);position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.c-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--cc,#888)}
-.c-card h3{font:700 16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:9px}
-.c-card h3 svg{width:20px;height:20px;color:var(--cc)}
+.c-card{border:1px solid color-mix(in srgb,var(--cc,#888) 30%,var(--rule));border-radius:16px;padding:22px 24px;background:linear-gradient(180deg,color-mix(in srgb,var(--cc,#888) 8%,var(--card)),var(--card) 70%);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.c-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cc,#888)}
+.c-card h3{font:700 16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--cc) 78%,var(--ink));margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.c-card h3 svg{width:34px;height:34px;padding:7px;border-radius:10px;color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--card));flex:none}
+.c-card a:not(.pill):hover{color:var(--cc)}
+.c-card .pill:not(.solid){border-color:color-mix(in srgb,var(--cc) 35%,var(--rule))}
+.c-card .pill:not(.solid):hover{background:color-mix(in srgb,var(--cc) 10%,var(--card))}
+[data-theme=dark] .c-card h3{color:color-mix(in srgb,var(--cc) 60%,#fff)}
+.closing{max-width:62ch;margin:40px auto 0;padding-top:26px;border-top:1px solid var(--rule);text-align:center;font-size:18px;line-height:1.6;color:var(--ink2);text-wrap:balance}
+.closing strong{color:var(--ink)}
 .c-card a,.c-card span.v{display:block;font-weight:600;font-size:20px;text-decoration:none;overflow-wrap:anywhere;margin-bottom:8px}
 .c-card a:hover{text-decoration:underline;text-underline-offset:3px}
 .c-card small{display:block;color:var(--ink);font-weight:700;font-size:16.5px;margin-bottom:2px}
@@ -496,6 +502,7 @@ figcaption sub,figcaption sup{font-size:.75em}
 .rs:hover,.rs:focus-visible{background:var(--bg2)}
 .rs b{font-size:19px;line-height:1.25;letter-spacing:-.01em;color:var(--rc);white-space:nowrap}
 .rs span{font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.rs span strong{color:var(--ink);font-weight:700}
 .rs:hover span{color:var(--ink)}
 [data-theme=dark] .rs b{color:color-mix(in srgb,var(--rc) 65%,#fff)}
 .nw{white-space:nowrap}
