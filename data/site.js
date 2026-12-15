@@ -44,7 +44,7 @@ window.SITE = {
     { value: "40–70%", label: "Real-time NOx conversion from urea dosing with a **temperature-scheduled LPV\u2011MPC** controller.", color: "#2f9e44", project: "urea-scr-dosing" }
   ],
   // Closing line at the end of the page
-  closing: "**Thank you for visiting my website!** If you would like to talk about vehicle dynamics, controls or a role on your team, I would be glad to hear from you.",
+  closing: "**Thank you for visiting my website!**",
   openTo: "Open to full-time opportunities in the US",
 
   // Photos for the "Beyond the lab" section (assets/img/life/). Remove a line to hide it.
