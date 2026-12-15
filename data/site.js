@@ -116,15 +116,11 @@ window.JOURNEY = [
     logoDark: true,
     color: "#0e8a7d",
     tags: ["CAN / LIN", "CANalyzer", "DTC analysis", "End-of-Line validation"],
-    // always visible (no "Read more" needed), with the photo beside them
-    pinned: [
+    details: [
+      "Managed ECU-development deliverables and vehicle-level integration for the Harrier.ev across supplier development, system integration, diagnostic validation and End-of-Line deployment.",
       "Led supplier-driven integration of Smart Access Smart Safety and Auto Park Assist with the platform E&E architecture, including CAN/LIN interfaces, feature dependencies and safety-critical integration requirements.",
       "Validated ECU communication and diagnostics during End-of-Line testing with CANalyzer: signal monitoring, frame analysis and DTC extraction.",
       "Diagnosed root causes including CAN bus-arbitration errors, missing parameter IDs, interface inconsistencies and calibration mismatches across body, chassis and powertrain ECUs."
-    ],
-    pinImage: true,
-    details: [
-      "Managed ECU-development deliverables and vehicle-level integration for the Harrier.ev across supplier development, system integration, diagnostic validation and End-of-Line deployment."
     ],
     image: "assets/img/tata-harrier-ev-launch.webp",
     imageAlt: "Srujan standing beside the Tata Harrier.ev at its launch event",

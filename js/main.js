@@ -235,6 +235,7 @@
     if (typeof v === "string" && v.startsWith("exp:")) {
       const li = document.getElementById("exp-" + v.slice(4)); if (!li) return;
       li.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      const t = li.querySelector(".toggle"); if (t && t.getAttribute("aria-expanded") !== "true") t.click();
       li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
       return;
     }
