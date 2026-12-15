@@ -225,7 +225,8 @@ h2{font-size:clamp(28px,3.2vw,36px);font-weight:700;letter-spacing:-.015em;margi
 @media(max-width:820px){.skills{grid-template-columns:1fr}}
 
 /* contact & footer */
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:620px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .c-card{border:1px solid color-mix(in srgb,var(--cc,#888) 30%,var(--rule));border-radius:16px;padding:22px 24px;background:linear-gradient(180deg,color-mix(in srgb,var(--cc,#888) 8%,var(--card)),var(--card) 70%);position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .c-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cc,#888)}
 .c-card h3{font:700 16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--cc) 78%,var(--ink));margin-bottom:14px;display:flex;align-items:center;gap:9px}
@@ -240,7 +241,7 @@ h2{font-size:clamp(28px,3.2vw,36px);font-weight:700;letter-spacing:-.015em;margi
 .c-card a:hover{text-decoration:underline;text-underline-offset:3px}
 .c-card small{display:block;color:var(--ink);font-weight:700;font-size:16.5px;margin-bottom:2px}
 .c-card > a + a{margin-top:10px}
-@media(min-width:900px){.contact-grid{grid-template-columns:1.45fr 1fr 1fr 1fr}}
+@media(min-width:1180px){.contact-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .c-card .pills{gap:8px}
 .c-card .pill{min-height:42px;padding:0 16px;font-size:17px;font-weight:700}
 .foot{padding-block:28px 40px;color:var(--muted);font-size:14.5px}
