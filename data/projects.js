@@ -455,6 +455,89 @@ window.PROJECTS = [
     todo: []
   },
 
+  /* ---------------------------------------------------------------------- */
+  {
+    id: "ev-three-wheeler",
+    group: "sim",
+    area: "powertrain",
+    label: "2023",
+    title: "Powertrain Model and Field-Test Correlation for an Electric Three\u2011Wheeler",
+    summary: "Range predicted within 8.15% of on-road test data. A Simulink powertrain model of an electric cargo three-wheeler, correlated against a field-test program on the prototype logged with a VBOX GNSS/IMU unit and a HIOKI battery logger.",
+    keywords: ["Field-test correlation", "VBOX and HIOKI data logging", "Simulink powertrain model", "EKF SOC estimation"],
+    preview: { type: "slides", alt: "Measured and simulated motor current, the VBOX drive cycle and road gradient", items: [
+      { src: "assets/img/ev3w-current-correlation.webp" },
+      { src: "assets/img/ev3w-drive-cycle.webp" },
+      { src: "assets/img/ev3w-gradient.webp" }
+    ] },
+    meta: [
+      ["Type", "Simulation correlated with field-test data"],
+      ["Where", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
+      ["Tools", "MATLAB, Simulink, VBOX, HIOKI logger"]
+    ],
+    overview: "A delivery driver needs to know how far an electric three-wheeler can go on a charge, and engineers need a model they can trust before building more prototypes. I built a Simulink powertrain model of the vehicle and checked it against a field-test program on the prototype, comparing **vehicle speed, motor current, voltage drop and range** for the same drive.",
+    highlights: [
+      { icon: "gps", title: "Data logging on the road", text: "The prototype was driven on a 45-minute Pune city route. A **VBOX** GNSS-aided inertial unit recorded speed and road gradient, and a **HIOKI** logger recorded battery voltage and current." },
+      { icon: "car", title: "Powertrain model", text: "A PI driver follows the logged speed, a mapped 6 kW PMSM drives the wheels through an 8:1 reduction, and a 48 V LiFePO₄ pack supplies the current. An EKF estimates the battery state of charge." },
+      { icon: "battery", title: "Correlation", text: "The logged speed and gradient are replayed through the model, and the simulated outputs are compared with the logged data for the same run." }
+    ],
+    sections: [
+      {
+        title: "Testing and data logging",
+        text: [
+          "The model is only as good as the data it is checked against, so the prototype went through a **field-testing program** on a real delivery-style route in Pune (2455 s, about 45 minutes of city driving, 19 km/h average speed).",
+          "Two instruments were on the vehicle:"
+        ],
+        bullets: [
+          "**VBOX**: a GNSS-aided inertial navigation system with a high-grade IMU. Its speed trace became the model's drive cycle, and its gyroscope gave the vehicle pitch, from which the road gradient was taken.",
+          "**HIOKI logger**: an electrical logger on the battery, recording voltage and current through the same drive, which gave the measured side of the current and voltage comparison.",
+          "**Signal processing**: the gyroscope pitch comes out in radians and is noisy, so it was filtered and smoothed into a gradient signal in degrees (up to about 7.5°) before it went into the model. Logger noise also had to be filtered before comparing currents."
+        ],
+        media: { type: "image", src: "assets/img/ev3w-drive-cycle.webp", caption: "Drive cycle recorded with the VBOX on the Pune test route (speed in mph).", alt: "Speed against time over the 2455 s test drive" },
+        side: true
+      },
+      {
+        title: "How the correlation was done",
+        text: [
+          "The logged drive cycle and gradient were fed into the model as inputs, so the simulation saw the same route as the prototype. The simulated outputs were then compared with the logged data.",
+          "For motor current, the error was measured at **1000 randomly chosen time points** and averaged. Speed, battery voltage drop and range were compared the same way against the test results:"
+        ],
+        table: {
+          head: ["Output", "Error against field test", "What it shows"],
+          rows: [
+            ["Range", "8.15%", "The model is usable for range prediction"],
+            ["Vehicle speed", "8.62%", "The PI driver (Kp = 20, Ki = 1) follows the logged speed closely"],
+            ["Voltage drop", "10.12%", "The battery model captures the voltage sag under load, including on steep sections"],
+            ["Motor current", "22.76%", "Same trend as the logger, but noisy instruments and no regenerative-braking model limit the match"]
+          ]
+        },
+        media: { type: "image", src: "assets/img/ev3w-current-correlation.webp", caption: "Simulated (yellow) and logged (blue) motor current over the same drive.", alt: "Overlaid simulated and measured current traces" }
+      },
+      {
+        title: "Delivery scenarios and drive modes",
+        text: "With the model correlated, it was used to predict range for delivery work. Payload drops were modeled as the vehicle mass falling from 400 kg to 300 kg, 20 kg every 25 minutes, and the drive cycle was repeated until the battery reached 5% SOC. An ECO/BOOST mode block switches to ECO (35 km/h, 30 Nm, 175 A limits instead of 65 km/h, 75 Nm, 250 A) when the SOC falls below 30% or the road gradient falls below −10°.",
+        media: { type: "image", src: "assets/img/ev3w-speed-tracking.webp", caption: "Reference speed from the VBOX (yellow) and simulated vehicle speed (blue).", alt: "Reference and simulated speed over the drive cycle" },
+        side: true
+      }
+    ],
+    figures: [
+      { value: "8.15%", label: "range error against the field test" },
+      { value: "8.62%", label: "vehicle speed error" },
+      { value: "10.12%", label: "battery voltage-drop error" }
+    ],
+    results: [
+      "Range within 8.15%, speed within 8.62% and voltage drop within 10.12% of the field-test data.",
+      "Motor current followed the logged trend with a 22.76% average error; the gap comes mainly from instrument noise and the missing regenerative-braking model.",
+      "Predicted range on this drive cycle: about 159 km unladen, 145 km with a 70 kg load and 130 km at full gross vehicle weight."
+    ],
+    role: "My undergraduate thesis, done during my powertrain internship at Stiger EV: I built the model, implemented the EKF, prepared the VBOX and logger data for the model and correlated the results with the field tests.",
+    next: "Better correlation needs cleaner current logging and calibrated sensors, a regenerative-braking model (expected to add about 4–5% range), and more test runs to correlate against.",
+    media: [
+      { type: "image", src: "assets/img/ev3w-model-layout.webp", caption: "Model layout.", alt: "Block layout of the vehicle model" },
+      { type: "image", src: "assets/img/ev3w-gradient.webp", caption: "Road gradient from the VBOX gyroscope, after filtering.", alt: "Gradient over time" }
+    ],
+    todo: ["The thesis PDF is not linked because it holds Stiger EV test data; add report: 'assets/docs/...' if the company is fine with it."]
+  },
+
   /* ====================================================================== */
   /* HARDWARE VALIDATION                                                     */
   /* ====================================================================== */
@@ -665,49 +748,6 @@ window.PROJECTS = [
       { type: "image", src: "assets/img/manas-gimbal.webp", caption: "Two-axis camera gimbal.", alt: "Rendering of the camera gimbal" }
     ],
     todo: ["Check the role bullets.", "The images come from low-resolution screenshots of the report; replace them with originals if you have them."]
-  },
-
-  /* ---------------------------------------------------------------------- */
-  {
-    id: "ev-three-wheeler",
-    group: "hw",
-    area: "powertrain",
-    label: "2023",
-    title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
-    summary: "Range predicted within 8.15% of on-road test data. A Simulink powertrain model of an electric cargo three-wheeler with EKF-based battery SOC estimation, driven by a real Pune drive cycle recorded with VBOX and HIOKI loggers.",
-    keywords: ["Simulink powertrain model", "EKF SOC estimation", "Range estimation", "Field-test correlation"],
-    preview: { type: "slides", alt: "Model layout, measured and simulated motor current, and road gradient", items: [
-      { src: "assets/img/ev3w-model-layout.webp" },
-      { src: "assets/img/ev3w-current-correlation.webp" },
-      { src: "assets/img/ev3w-gradient.webp" }
-    ] },
-    meta: [
-      ["Type", "Simulation and field-test correlation"],
-      ["Where", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
-      ["Tools", "MATLAB, Simulink, VBOX, HIOKI"]
-    ],
-    overview: "Drivers of electric delivery three-wheelers need to know how far they can go on a charge, and engineers need a model they can trust before building prototypes.",
-    highlights: [
-      { icon: "car", title: "Powertrain model", text: "A 3-DOF longitudinal vehicle model coupled with a mapped PMSM motor, transmission and an equivalent-circuit 48 V lithium-ion battery, with drag, rolling and grade resistance." },
-      { icon: "battery", title: "SOC estimation", text: "An extended Kalman filter fuses terminal voltage, current and temperature to estimate battery state of charge online." },
-      { icon: "gps", title: "Real-world correlation", text: "A 2455 s Pune city drive cycle and road gradient recorded with VBOX GPS, battery data logged with HIOKI instruments, payload drops and ECO/BOOST modes." }
-    ],
-    figures: [
-      { value: "≈130 km", label: "predicted range at full load" },
-      { value: "8.15%", label: "range error against field test" }
-    ],
-    results: [
-      "Predicted range of about 159 km unladen and 130 km at full gross weight on this drive cycle.",
-      "Correlation errors: range 8.15%, speed 8.62%, voltage drop 10.12%, motor current 22.76%."
-    ],
-    role: "My undergraduate thesis, done during my powertrain internship at Stiger EV: I built the model, implemented the EKF and correlated the results with test data.",
-    next: "Current correlation was limited by instrument noise and the lack of a regenerative-braking model; adding regeneration and cleaner current logging are the next steps.",
-    media: [
-      { type: "image", src: "assets/img/ev3w-model-layout.webp", caption: "Model layout.", alt: "Block layout of the vehicle model" },
-      { type: "image", src: "assets/img/ev3w-current-correlation.webp", caption: "Simulated (yellow) and measured (blue) motor current.", alt: "Overlaid current traces" },
-      { type: "image", src: "assets/img/ev3w-gradient.webp", caption: "Road gradient from the VBOX recording.", alt: "Gradient over time" }
-    ],
-    todo: ["The thesis PDF is not linked because it holds Stiger EV test data; add report: 'assets/docs/...' if the company is fine with it."]
   }
 
 ];

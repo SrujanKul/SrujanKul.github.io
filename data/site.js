@@ -32,8 +32,8 @@ window.SITE = {
   ],
   // The two groups in the Projects section (projects pick one with group: "sim" | "hw")
   projectGroups: [
-    { id: "sim", name: "Software simulation", sub: "Controllers and models developed and tested in simulation." },
-    { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware, or checked against real measurements." }
+    { id: "sim", name: "Software simulation", sub: "Controllers and models developed in simulation, some correlated with measured data." },
+    { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware." }
   ],
   // "Engineering achievements" under the photo: one number and one sentence per project (each links to it)
   highlightsTitle: "Engineering achievements",
@@ -91,10 +91,12 @@ window.AREAS = {
    details: bullet list · image / imageAlt / imageCaption: optional photo
    project: id of a related project in projects.js (adds a link)
    logo: organisation logo (assets/img/logos/) · logoDark: true for a logo on black
-   color: accent color of the stop · tags: short skill chips · hidden: true = not shown */
+   color: accent color of the stop · tags: short skill chips · hidden: true = not shown
+   kind: "edu" puts the entry in the Education column (right); everything else goes under Experience (left) */
 window.JOURNEY = [
   {
     when: "Aug 2025 – Aug 2027 (expected)",
+    kind: "edu",
     title: "M.S. in Automotive Engineering",
     org: "Clemson University (CU-ICAR)",
     location: "Greenville, SC, USA",
@@ -134,7 +136,7 @@ window.JOURNEY = [
     title: "Powertrain Intern",
     org: "Stiger EV (Speedloop Auto)",
     location: "Pune, India",
-    brief: "Powertrain model and battery SOC estimation for an electric cargo three-wheeler (my undergraduate thesis).",
+    brief: "Powertrain model of an electric cargo three-wheeler, correlated with field-test data (my undergraduate thesis).",
     logo: "assets/img/logos/stiger-ev.png",
     color: "#f08c00",
     tags: ["Simulink", "EKF", "VBOX", "HIOKI"],
@@ -142,9 +144,9 @@ window.JOURNEY = [
     imageAlt: "White CROC EV cargo three-wheeler with its front box open and parcels inside",
     imageCaption: "CROC EV, the electric cargo three-wheeler Speedloop Auto has launched.",
     details: [
-      "Built a control-oriented powertrain model in Simulink coupling a 3-DOF longitudinal vehicle model with motor, transmission and equivalent-circuit lithium-ion battery models.",
-      "Implemented an extended Kalman filter that fuses terminal voltage, current and temperature to estimate battery state of charge online.",
-      "Correlated model predictions with on-road test data logged with VBOX GPS and HIOKI instruments across custom drive cycles."
+      "Built a Simulink powertrain model: PI driver, mapped 6 kW PMSM motor, 8:1 reduction, 48 V LiFePO₄ battery and a 1-DOF longitudinal vehicle model.",
+      "Implemented an extended Kalman filter to estimate battery state of charge online.",
+      "Correlated the model with a field-test program logged with a VBOX GNSS/IMU unit and a HIOKI battery logger: range within 8.15%, speed within 8.62% and voltage drop within 10.12%."
     ],
     project: "ev-three-wheeler"
   },
@@ -168,6 +170,7 @@ window.JOURNEY = [
   },
   {
     when: "Jul 2019 – Aug 2023",
+    kind: "edu",
     title: "B.Tech in Mechatronics Engineering",
     org: "Manipal Institute of Technology (MAHE)",
     location: "Manipal, India",

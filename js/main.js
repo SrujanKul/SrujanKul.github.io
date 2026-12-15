@@ -56,7 +56,7 @@
   if (S.headshot) $("photo").src = S.headshot; else $("photo").closest("figure").remove();
 
   /* ---------- experience timeline ---------- */
-  $("timeline").innerHTML = J.map((j, i) => {
+  const stopHtml = (j, i) => {
     const proj = j.project && P.find(p => p.id === j.project);
     const hasMore = (j.details && j.details.length) || (j.extras && j.extras.length) || (j.image && !j.pinImage) || j.roles || proj;
     const tfig = () => `<figure class="t-fig"><button type="button" data-src="${esc(j.image)}" data-cap="${esc(j.imageCaption || "")}" aria-label="Enlarge photo: ${esc(j.imageAlt || "")}"><img src="${esc(j.image)}" alt="${esc(j.imageAlt || "")}" loading="lazy"></button>${j.imageCaption ? `<figcaption>${esc(j.imageCaption)}</figcaption>` : ""}</figure>`;
@@ -86,7 +86,15 @@
         ${j.image && !j.pinImage ? tfig() : ""}
       </div></div></div>` : ""}
     </article></li>`;
-  }).join("");
+  };
+  // Experience on the left, education on the right (kind: "edu" in site.js)
+  const tlCol = (kind, name, icon) => {
+    const items = J.map((j, i) => [j, i]).filter(([j]) => (j.kind === "edu") === (kind === "edu"));
+    return items.length ? `<div class="tl-col"><h3 class="tl-col-h"><span class="tl-col-i" aria-hidden="true">${icon}</span>${name}</h3>
+      <ol class="tl-list">${items.map(([j, i]) => stopHtml(j, i)).join("")}</ol></div>` : "";
+  };
+  $("timeline").innerHTML = tlCol("exp", "Experience", '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>')
+    + tlCol("edu", "Education", '<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></svg>');
   document.querySelectorAll(".t-fig img").forEach(im => {
     const drop = () => {
       const f = im.closest(".t-fig");
