@@ -1,128 +1,257 @@
 /* ==========================================================================
-   PROJECTS — one block per project, shown in this order.
+   PROJECTS — one block per project, shown in this order inside its group.
 
    To add a project: copy a block, give it a new `id` (letters, digits,
-   hyphens), put pictures in assets/img/ and videos/GIFs in assets/video/.
+   hyphens), put pictures in assets/img/ and videos in assets/video/.
 
+   group       "sim" (Software simulation) | "hw" (Hardware validation)
    area        "dynamics" | "powertrain" | "autonomy"  (named in site.js)
-   featured    true = large row at the top; false = smaller card below
-   label       short line above the title (course, internship, team…)
-   summary     2–3 sentences for the project list
-   preview     picture on the project list. Use a short silent .mp4 or a .gif
-               for movement: { type: "video" | "image" | "gif", src, poster, alt, fit }
-   meta        facts under the title on the project page
-   overview    first paragraph on the project page
-   highlights  three short cards: [{ title, text }]
-   figures     key numbers: [{ value, label }]
-   results     bullet list
-   role        what you did
-   next        limitations / next steps (one paragraph)
-   media       pick 3–4; the first is shown large at the top of the project page.
-               [{ type: "image" | "video" | "gif", src, poster, caption, alt, fit }]
-               fit: "cover" for photos (fills the frame); leave out for plots
+   label       time of the project, e.g. "Fall 2026"
+   title       project name
+   summary     2–3 sentences for the project card
+   keywords    4 short topics: animated under the title, and the card tags
+   preview     picture on the card: { type: "video" | "image" | "slides" | "diagram" | "anim", ... }
+   meta        facts under the title: [["Type", "..."], ["Team", "..."], ...]
+   report      link to the full report (PDF in assets/docs/)
+   overview    opening paragraph(s) on the project page (string or list)
+   hero        optional big figure at the top of the page (default: a diagram
+               or anim preview, otherwise the first entry of media)
+   highlights  "How it works": three steps [{ icon, title, text }]
+   howMedia    optional figure under "How it works"
+   sections    extra sections: [{ title, text, eq, bullets, table, media, side }]
+                 text    paragraph or list of paragraphs
+                 eq      equations: "..." or ["label", "..."]
+                 table   { head: [...], rows: [[...], ...], note }
+                 media   one figure; side: true puts it beside the text
+   tech        "Under the hood": [["title", "text"], ...]
+   figures     key numbers in Results: [{ value, label }]
+   table       results table(s): one table or a list of tables
+   resultMedia figure in Results (resultSide: true puts it beside the bullets)
+   results     bullet list in Results
+   role        "My role": paragraph(s); roleBullets: list
+   next        "Next steps" (paragraph or list)
+   media       videos and figures; those not used above go to "Figures"
    todo        notes shown only in draft mode
-   hidden      true = not shown anywhere (keeps the text for later)
+   hidden      true = not shown anywhere
+
+   Text formatting: **bold**, !!bold in accent colour!!, x_{sub}, x^{sup}
    ========================================================================== */
 window.PROJECTS = [
 
-  /* ---------------------------------------------------------------------- */
+  /* ====================================================================== */
+  /* SOFTWARE SIMULATION                                                     */
+  /* ====================================================================== */
   {
     id: "nmpc-monza",
-    featured: true,
+    group: "sim",
     area: "dynamics",
-    label: "Clemson University · Fall 2026",
+    label: "Fall 2026",
     title: "Minimum-Lap-Time Racing with Nonlinear MPC",
-    summary: "A nonlinear model predictive controller that plans the racing line and speed profile online. In closed loop with a separate Simulink vehicle model, it drove a full lap of Monza in 91.2 s.",
-    result: "91.2 s lap of Monza in closed loop, with a racing line that emerged from the optimization",
-    preview: { type: "video", src: "assets/video/nmpc-preview.mp4", poster: "assets/video/nmpc-monza-lap-poster.jpg", alt: "Chase-camera animation of the simulated car at Monza" },
-    tags: ["Nonlinear MPC", "CasADi + IPOPT", "Simulink"],
+    summary: "An onboard nonlinear MPC that builds its own racing line every 0.1 s instead of tracking a fixed one. In closed loop with a Simulink car model, it lapped Monza in 91.2 s, within 1.8% of the offline optimum.",
+    keywords: ["Nonlinear MPC", "CasADi + IPOPT", "3-DOF vehicle model", "MATLAB/Simulink"],
+    preview: { type: "anim", name: "racing-lines", alt: "Animation: a race car weighs several possible lines through two corners, keeps the one with the most progress, and leaves its driven line behind, colored by speed",
+      caption: "The idea in motion: at every update the controller looks ahead, compares possible plans and keeps the one that covers the most track within the limits. Schematic track, slowed down." },
     meta: [
-      ["Type", "Simulation study, co-authored paper"],
+      ["Type", "Simulation and solver study"],
       ["Team", "Srujan Kulkarni, Shaleen Jayraj"],
       ["Tools", "MATLAB, Simulink, CasADi, IPOPT"]
     ],
-    overview: "Lap time depends on the line a car takes through each corner and how it brakes and accelerates along that line. Instead of fixing a racing line offline and tracking it, this controller chooses the line itself by maximizing progress along the track, re-planning every 0.1 s.",
+    report: "assets/docs/nmpc-minimum-lap-time-report.pdf",
+    overview: [
+      "Lap time is won or lost on the racing line: where the car brakes, how it turns in and how much of the track it uses. The usual approach plans a line offline and tracks it onboard, so the line can't adapt to the car's real state.",
+      "Here the controller builds the line itself while it drives. Every 0.1 s it plans 4 s ahead and chooses the steering and drive/brake force that cover the **most distance along the track** without breaking a grip, engine or track limit."
+    ],
     highlights: [
-      { icon: "track", title: "Track-aware vehicle model", text: "Six-state dynamic bicycle model in Frenet–Serret coordinates, with Pacejka tires, a friction circle, downforce and an engine force map. Track limits become simple bounds on lateral offset." },
-      { icon: "flag", title: "Progress as the objective", text: "The cost rewards distance covered along the track over a 4 s horizon. There is no penalty on lateral offset, so the racing line comes out of the optimization." },
-      { icon: "horizon", title: "Looking past the horizon", text: "A braking-feasible terminal speed limit and a distance-to-go terminal cost account for the track ahead. A non-uniform 25-interval grid keeps the problem small." }
+      { icon: "track", title: "Describe the car on the track", text: "Frenet–Serret coordinates: distance along the track, lateral offset and heading error. Progress becomes a state and the track edge a simple bound." },
+      { icon: "flag", title: "Maximize progress", text: "The cost rewards distance covered over the horizon. There is no penalty on lateral position, so the racing line comes out of the optimization." },
+      { icon: "horizon", title: "Look past the horizon", text: "A braking-feasible speed limit and a distance-to-go terminal cost tell the controller about the corners beyond its 4 s horizon." }
+    ],
+    howMedia: { type: "image", src: "assets/img/nmpc-architecture.webp", caption: "Closed loop: the NMPC plans every 0.1 s and the Simulink plant feeds the measured state back.", alt: "Block diagram of the NMPC and the Simulink plant" },
+    sections: [
+      {
+        title: "Frenet–Serret coordinates",
+        side: true,
+        text: [
+          "The Monza centre line and track widths come from the TUM racetrack database and are parameterized by arc length s (5.79 km, resampled every 1 m). The car is then described by three track states: **s**, the distance travelled along the centre line; **e_{y}**, the lateral offset from it; and **e_{ψ}**, the heading error relative to the track direction.",
+          "Progress is now simply the state s, and the track limit is the bound |e_{y}| ≤ w(s). The factor 1/(1 − κe_{y}) also shows why the inside of a corner pays: at equal speed it covers centre-line distance faster.",
+          "These equations are combined with a **3-DOF dynamic bicycle model** (longitudinal and lateral velocity v_{x}, v_{y} and yaw rate r) with simplified Pacejka tires, a friction circle, aerodynamic drag and downforce, and an engine force map. That gives six states, with steering angle δ and drive/brake force F_{x} as inputs."
+        ],
+        eq: [
+          ["Progress", "ṡ = (v_{x} cos e_{ψ} − v_{y} sin e_{ψ}) / (1 − κ(s) e_{y})"],
+          ["Lateral offset", "ė_{y} = v_{x} sin e_{ψ} + v_{y} cos e_{ψ}"],
+          ["Heading error", "ė_{ψ} = r − κ(s) ṡ"]
+        ],
+        media: { type: "image", src: "assets/img/nmpc-frenet.webp", caption: "Track states: distance s along the reference line, lateral offset e_{y} and heading error e_{ψ}.", alt: "Track segment with the car, its distance along the reference line, lateral offset and heading error" }
+      },
+      {
+        title: "Cost function",
+        side: true,
+        text: "Lap time can't be evaluated over a 4 s horizon, so the controller maximizes the progress along the track instead and adds a terminal cost for the progress that remains possible after the horizon.",
+        eq: ["J = − (s_{N} − s_{0}) − D_{tail}(s_{N}, v_{x,N}) + Σ ‖u_{k} − u_{k−1}‖²_{R} + q_{σ}(σ + 10σ²)"],
+        bullets: [
+          "**s_{N} − s_{0}**: distance covered along the centre line over the horizon, to be maximized.",
+          "**D_{tail}**: terminal cost, the distance the car could still cover in 2 s after the horizon. Precomputed as a table over position and speed, it rewards terminal speed on a straight but not in a braking zone.",
+          "**‖u_{k} − u_{k−1}‖²_{R}**: penalty on input changes, R = diag(400, 0.04), which keeps the plan smooth.",
+          "**q_{σ}(σ + 10σ²)**: price on the slack of the soft track limit, so it is used only when no plan exists without it.",
+          "No term on the lateral position e_{y}: the controller may use the full width of the track."
+        ],
+        media: { type: "image", src: "assets/img/nmpc-terminal.webp", caption: "Precomputed speed limit along the lap (top) and terminal cost against final speed (bottom).", alt: "Speed limit along Monza and terminal cost curves" }
+      },
+      {
+        title: "Constraints",
+        text: "The vehicle model enters as an equality constraint between consecutive nodes. On top of it, the plan has to respect these limits at every node:",
+        table: {
+          head: ["Limit", "Expression", "Why"],
+          rows: [
+            ["Track (soft)", "|e_{y,k}| ≤ (1 + σ) w(s_{k}) − 0.5 m", "Keeps 0.5 m from the edge; the slack σ keeps every problem solvable"],
+            ["Tire slip", "|α_{i,k}| ≤ 0.9 α_{peak,i}", "Below 90% of the peak-force slip angle, where the tire model holds and the car stays controllable"],
+            ["Engine force", "F_{x,k} ≤ F_{eng}(v_{x,k})", "From the engine torque curve, gear ratios and driveline efficiency"],
+            ["Axle grip", "|F_{xi,k}| ≤ F_{max,i}(v_{x,k})", "Longitudinal force within the grip of each axle at the predicted speed"],
+            ["Steering", "|δ_{k}| ≤ δ_{max}", "Road-wheel angle limit"],
+            ["Terminal speed", "v_{x,N} ≤ v_{safe}(s_{N})", "At the end of the horizon the car must still be able to brake for the corners ahead (70% of braking grip)"],
+            ["Slack", "0 ≤ σ ≤ 1", "Bounds the softened track limit"]
+          ]
+        },
+        media: { type: "image", max: 680, src: "assets/img/nmpc-horizon-grid.webp", caption: "Non-uniform 4 s horizon: ten 0.1 s steps, then fifteen 0.2 s steps with mid-interval checks.", alt: "Time grid of the prediction horizon" }
+      },
+      {
+        title: "Solver: CasADi + IPOPT",
+        side: true,
+        text: [
+          "The problem is written with the CasADi Opti interface and solved by the interior-point solver **IPOPT** with exact derivatives. It is transcribed by **multiple shooting** (the states at all nodes are decision variables), integrated with 4 ms Euler steps, and warm-started from the previous plan. Non-smooth parts of the model are smoothed, and the track, engine map and speed limit enter as B-splines, so the solver sees continuous derivatives.",
+          "In the final set-up, **98.4% of the 912 updates** in the lap converged, with a median of 10 iterations and a median solve time of 1.33 s. One iteration (0.135 s) already takes longer than the 0.1 s control period, so the controller is not yet real time.",
+          "Getting here took three solvers. During development, with an earlier 2 s horizon, the same model and cost gave very different outcomes:"
+        ],
+        table: {
+          head: ["Solver", "Formulation", "Outcome"],
+          rows: [
+            ["quadprog", "Linear MPC, model linearized every step", "QP became infeasible near the grip limit; stopped at 2155 m"],
+            ["fmincon", "Nonlinear MPC, single shooting", "About 7 h for 60% of the lap; no feasible plan at Ascari"],
+            ["CasADi + IPOPT", "Nonlinear MPC, multiple shooting", "Full lap, every update solved"]
+          ]
+        },
+        media: { type: "image", src: "assets/img/nmpc-solve-time.webp", caption: "Solve time per update (top) and IPOPT iterations per update (bottom).", alt: "Solve time over the lap and histogram of iterations" }
+      }
     ],
     figures: [
-      { value: "91.2 s", label: "Monza lap in closed loop" },
-      { value: "3.6 g", label: "peak lateral acceleration" },
-      { value: "98.4%", label: "solver updates converged" }
+      { value: "91.2 s", label: "closed-loop lap of Monza" },
+      { value: "1.8%", label: "slower than the offline minimum-time lap (89.6 s)" },
+      { value: "< 0.5 m", label: "from the optimal line at every apex" }
     ],
+    resultMedia: { type: "image", src: "assets/img/nmpc-monza-trajectory.webp", caption: "Driven line over one lap, colored by speed, with six corners enlarged.", alt: "Monza trajectory colored by speed with corner insets" },
     results: [
-      "An outside–inside–outside line emerged at every major corner without a reference line; the driven path was 32 m shorter than the center line.",
-      "Average speed 229 km/h, top speed 285 km/h; the car never came closer than 0.28 m to the track edge.",
-      "Median solve time 1.33 s per update, so the controller does not yet run in real time."
+      "**The racing line emerged on its own.** At Rettifilo the car moves to the left edge under braking from 285 km/h, clips the right-hand apex at 73 km/h, then the left-hand one, and runs out to the edge on exit.",
+      "**Close to the optimum.** Against a whole-lap minimum-time solution of the same car model, computed offline, the lines differ by less than 0.5 m at every apex and the corner speeds by at most 4 km/h. About 0.7 s of the 1.6 s gap comes from starting at 60 m/s instead of a flying lap; the rest is more cautious braking.",
+      "**Inside the limits.** The car stayed on track for the whole lap and never came closer than 0.28 m to the edge."
     ],
-    role: "I developed the NMPC formulation and controller: the prediction model, cost and constraints, terminal speed limit and terminal cost, the non-uniform horizon, the CasADi/IPOPT implementation and its link to the Simulink plant, and the closed-loop analysis. Shaleen Jayraj built the Simulink vehicle plant.",
-    next: "Next steps: code generation and real-time iteration for real-time execution, a higher-fidelity plant with model mismatch and noisy measurements, and a comparison with a whole-lap minimum-time solution.",
+    role: "I developed the NMPC formulation and the controller, and ran the closed-loop study.",
+    roleBullets: [
+      "**3-DOF vehicle model** for prediction: a dynamic bicycle model in Frenet–Serret coordinates with Pacejka tires, a friction circle, downforce and load transfer in the axle loads, and an engine force map.",
+      "**Cost function and constraints**: progress maximization, input-rate weights, the soft track limit, and the tire-slip, engine and axle-grip limits.",
+      "**Terminal ingredients**: the braking-feasible speed limit v_{safe}(s) and the distance-to-go terminal cost D_{tail}, both precomputed over the lap.",
+      "**Non-uniform horizon** of 25 intervals with mid-interval constraint checks.",
+      "**Solver work**: the CasADi + IPOPT implementation with multiple shooting and warm starts, after the quadprog and fmincon attempts.",
+      "**Integration with the Simulink plant**: the solver runs inside a MATLAB Function block every 0.1 s on the measured state; then the closed-loop simulations and their analysis."
+    ],
+    next: "Make it real time: C code generation for the model and its derivatives, a real-time iteration scheme with a structure-exploiting solver such as acados, and running the NMPC as a planner above a fast tracking controller. Then test it against a higher-fidelity plant with model mismatch and noisy measurements.",
     media: [
-      { type: "video", src: "assets/video/nmpc-monza-lap.mp4", poster: "assets/video/nmpc-monza-lap-poster.jpg", caption: "Closed-loop lap, played about 2× faster than real time. The inset map is colored by speed.", alt: "Animation of the simulated lap of Monza" },
-      { type: "image", src: "assets/img/nmpc-monza-trajectory.webp", caption: "Driven line colored by speed, with six corners enlarged.", alt: "Monza trajectory colored by speed with corner insets" },
-      { type: "image", src: "assets/img/nmpc-architecture.webp", caption: "Closed-loop simulation architecture.", alt: "Block diagram of the NMPC and Simulink plant" },
+      { type: "video", src: "assets/video/nmpc-monza-lap.mp4", poster: "assets/video/nmpc-monza-lap-poster.jpg", caption: "Closed-loop lap of Monza, about 2× real time; the inset map is colored by speed.", alt: "Animation of the simulated lap of Monza" },
+      { type: "image", src: "assets/img/nmpc-vs-offline.webp", caption: "NMPC lap against the offline minimum-time solutions: speed, time lost and lateral position.", alt: "Speed, time difference and lateral offset over the lap for the NMPC and offline solutions" },
       { type: "image", src: "assets/img/nmpc-gg-diagram.webp", caption: "g-g diagram: grip grows with speed because of downforce.", alt: "Longitudinal versus lateral acceleration colored by speed" }
     ],
-    todo: ["Confirm the paper's status (manuscript, submitted, accepted) and add a link if it is published."]
+    todo: ["Confirm the paper's status (manuscript, submitted, accepted) before keeping the PDF public."]
   },
 
   /* ---------------------------------------------------------------------- */
   {
     id: "yaw-stability-control",
-    featured: true,
+    group: "sim",
     area: "dynamics",
-    label: "Clemson University · Spring 2026",
+    label: "Spring 2026",
     title: "Yaw Stability Control with MPC Torque Allocation",
-    summary: "A two-layer stability controller for a four-wheel-independent-drive EV: a fuzzy controller sets the corrective yaw moment and a constrained MPC splits it across the four in-wheel motors.",
-    result: "About 75% lower peak sideslip in a 100 km/h sine steer; no spin-out on a low-grip lane change",
+    summary: "An electric car with a motor at each wheel that steadies itself: when it starts to spin, the controller sends different torque to the left and right wheels to create a counter yaw moment.",
+    keywords: ["Direct yaw-moment control", "MPC torque allocation", "Fuzzy logic", "CarSim + Simulink"],
     preview: { type: "video", src: "assets/video/vsc-preview.mp4", poster: "assets/video/vsc-lowmu-dlc-poster.jpg", alt: "CarSim animation of the low-friction double lane change" },
-    tags: ["Yaw-moment control", "MPC", "CarSim"],
     meta: [
-      ["Type", "Simulation (Simulink + CarSim)"],
+      ["Type", "Co-simulation (CarSim + Simulink)"],
       ["Team", "Srujan Kulkarni, Abhishek Kedage, Shantanu More"],
       ["Tools", "MATLAB, Simulink, CarSim"]
     ],
-    overview: "With a motor at each wheel, a car can create a corrective yaw moment directly. The controller has to decide how much moment is needed and split it across four wheels without exceeding motor limits or saturating tire grip.",
+    report: "assets/docs/yaw-stability-control-report.pdf",
+    overview: "We produce a **counter yaw moment** using **differential torque** across the four motors to keep the car stable. When the car starts to rotate more than the driver asked for, in an emergency lane change or on a slippery road, the controller pushes harder on one side and less on the other until the car is back under control.",
     highlights: [
-      { icon: "sliders", title: "Fuzzy yaw-moment layer", text: "A 2-DOF reference model gives the target yaw rate; a Mamdani fuzzy controller maps yaw-rate and sideslip errors to a corrective yaw moment." },
-      { icon: "torque", title: "MPC torque allocation", text: "Wheel slip ratios as states, torque increments as inputs, with motor-torque, torque-rate, yaw-moment and slip limits. Solved with Hildreth's QP method every 25 ms." },
-      { icon: "car", title: "CarSim co-simulation", text: "Tested on a CarSim SUV in a double lane change on dry and low-friction roads and a sine steer, with the controller on and off." }
+      { icon: "car", title: "Compare with what the driver wants", text: "A 2-DOF reference model gives the yaw rate the driver is asking for, with zero sideslip. The gap to the measured yaw rate and sideslip shows how far the car is from stable." },
+      { icon: "sliders", title: "Decide the counter yaw moment", text: "A Mamdani fuzzy controller with a 7 × 7 rule table maps the yaw-rate and sideslip errors to the corrective yaw moment." },
+      { icon: "torque", title: "Split it across four motors", text: "An MPC finds the torque change at each wheel that delivers that moment within the motor and tire limits, solved as a QP every 25 ms." }
+    ],
+    howMedia: { type: "image", src: "assets/img/vsc-block-diagram.webp", caption: "Two-layer control architecture: fuzzy yaw-moment controller above, MPC torque allocation below.", alt: "Block diagram of the stability controller" },
+    sections: [
+      {
+        title: "MPC torque allocation and its constraints",
+        side: true,
+        text: [
+          "The lower layer uses the **wheel slip ratios as states** and the **four torque increments as inputs**. Over the prediction horizon it minimizes the error between the yaw moment it produces and the one the fuzzy layer asks for, plus a small penalty on torque changes (output weight 1000, control weight 0.01). The QP is solved with Hildreth's dual method every 25 ms.",
+          "A torque split is only useful if the motors and tires can deliver it, so the limits sit inside the optimization:"
+        ],
+        bullets: [
+          "**Motor torque**: −500 ≤ T_{i} ≤ 500 N·m at each wheel.",
+          "**Torque rate**: at most 200 N·m change per step, so the motors are not asked for jumps they can't make.",
+          "**Wheel slip**: −0.2 ≤ S_{i} ≤ 0.2, which keeps each tire inside its grip.",
+          "**Yaw moment**: bounded to what the vehicle can safely use."
+        ],
+        media: { type: "image", src: "assets/img/vsc-wheel-torques.webp", caption: "Wheel torques in the tight lane change: left–right differences make the yaw moment, all within ±500 N·m.", alt: "Four wheel-torque time histories" }
+      },
+      {
+        title: "CarSim–Simulink co-simulation",
+        side: true,
+        text: [
+          "CarSim runs the vehicle: a D-class SUV model with its tires, suspension and steering, driven by CarSim's own driver model so that the controlled and uncontrolled runs see the same steering. Simulink runs the controller.",
+          "Every step, Simulink sends the **four wheel torques** to CarSim, and CarSim returns the **yaw rate, sideslip, steering angle, speed, wheel speeds, wheel torques and wheel loads**. Three maneuvers were run with and without the controller: a tight double lane change at 120 km/h on dry asphalt, the same lane change at 80 km/h on a low-friction road (μ = 0.3), and a sine steer at 100 km/h."
+        ],
+        media: { type: "image", src: "assets/img/vsc-cosim-model.webp", caption: "Simulink side of the co-simulation, with the CarSim vehicle block.", alt: "Simulink model connecting the CarSim vehicle, reference model, fuzzy controller and MPC" }
+      }
     ],
     figures: [
       { value: "≈75%", label: "lower peak sideslip in a sine steer at 100 km/h" },
-      { value: "±12°/s", label: "yaw rate held on μ = 0.3, vs ≈70°/s uncontrolled" }
+      { value: "±12°/s", label: "yaw rate held on μ = 0.3, against ≈70°/s uncontrolled" },
+      { value: "30–45%", label: "lower peak yaw rate in the sine steer" }
     ],
+    resultMedia: { type: "image", src: "assets/img/vsc-sine-sideslip.webp", caption: "Sine steer at 100 km/h: sideslip with the controller (blue) and without (red).", alt: "Sideslip versus time, controlled and uncontrolled" },
+    resultSide: true,
     results: [
-      "Sine steer at 100 km/h: peak yaw rate fell from about ±23°/s to ±13–16°/s, and sideslip stayed within about ±1.5°.",
-      "Low-friction lane change: the uncontrolled car neared a spin-out (sideslip about −140°); with control, sideslip stayed close to zero.",
-      "Wheel torques stayed within the 500 N·m motor limit."
+      "**Sine steer, 100 km/h**: peak yaw rate fell from about ±23°/s to ±13–16°/s, and sideslip stayed within about ±1.5° instead of reaching +5.7° and −6.5°.",
+      "**Low-friction lane change**: without control the car neared a spin-out (sideslip about −140°); with control, sideslip stayed close to zero and the car returned to its lane.",
+      "**Tight lane change**: less path overshoot and faster recovery, with wheel torques inside the 500 N·m limit.",
+      "The controller stays mostly passive in normal driving and acts as the car nears its limit, as a stability system should."
     ],
-    role: "Shantanu More and I integrated the Simulink–CarSim co-simulation, the 2-DOF reference model and the fuzzy upper layer, and I led the report. Abhishek Kedage led the MPC allocation layer.",
-    next: "Simulation only; the MPC prediction model assumes linear tire stiffness, which degrades on low friction.",
+    role: "I set up the CarSim–Simulink co-simulation and worked on the stability controller.",
+    roleBullets: [
+      "**Co-simulation**: connected the CarSim vehicle to the Simulink controller, with the four wheel torques going in and the vehicle states coming back every step.",
+      "**Reference model and fuzzy layer**: built the 2-DOF reference model for the desired yaw rate and refined the fuzzy yaw-moment controller.",
+      "**MPC formulation**: worked on the torque-allocation MPC: the wheel-slip prediction model, the yaw-moment tracking cost, and the motor-torque, torque-rate and slip constraints.",
+      "**Report**: led the write-up of the method and results."
+    ],
+    next: "The MPC prediction model assumes linear tire stiffness, which loses accuracy on low friction. The next step is a nonlinear tire model in the prediction, so the allocation stays accurate near the grip limit.",
     media: [
-      { type: "video", src: "assets/video/vsc-lowmu-dlc.mp4", poster: "assets/video/vsc-lowmu-dlc-poster.jpg", caption: "CarSim: double lane change at 80 km/h on a low-friction road (μ = 0.3), runs with and without the controller overlaid. The car that spins out is the run without the controller.", alt: "CarSim animation of two cars in a low-friction lane change" },
-      { type: "video", src: "assets/video/vsc-tight-dlc.mp4", poster: "assets/video/vsc-tight-dlc-poster.jpg", caption: "CarSim: tight double lane change at 120 km/h on dry asphalt (μ = 0.85), with and without the controller.", alt: "CarSim animation of two cars in a high-speed lane change" },
-      { type: "image", src: "assets/img/vsc-sine-sideslip.webp", caption: "Sine steer at 100 km/h: sideslip with control (blue) and without (red).", alt: "Sideslip versus time, controlled and uncontrolled" },
-      { type: "image", src: "assets/img/vsc-block-diagram.webp", caption: "Two-layer control architecture.", alt: "Block diagram of the stability controller" }
+      { type: "video", src: "assets/video/vsc-lowmu-dlc.mp4", poster: "assets/video/vsc-lowmu-dlc-poster.jpg", caption: "Low-friction lane change at 80 km/h (μ = 0.3), with and without the controller.", alt: "CarSim animation of two cars in a low-friction lane change" },
+      { type: "video", src: "assets/video/vsc-tight-dlc.mp4", poster: "assets/video/vsc-tight-dlc-poster.jpg", caption: "Tight lane change at 120 km/h on dry asphalt, with and without the controller.", alt: "CarSim animation of two cars in a high-speed lane change" }
     ],
-    todo: ["Confirm which car is which in the CarSim videos (the captions assume the car that leaves the path is the run without the controller)."]
+    todo: ["Confirm which car is which in the CarSim videos."]
   },
 
   /* ---------------------------------------------------------------------- */
   {
     id: "hybrid-supervisory-control",
-    featured: true,
+    group: "sim",
     area: "powertrain",
-    label: "Clemson University · Fall 2026",
+    label: "Fall 2026",
     title: "Supervisory Control for a Plug-in Hybrid Vehicle",
-    summary: "A Simulink model of a P2 plug-in hybrid based on the BMW 330e, with a rule-based supervisory controller for engine start/stop, clutch, torque split, gear selection and regenerative braking, benchmarked against a battery-electric BMW i4.",
-    result: "848 km range on a full battery and tank and 42 mpg when charge-sustaining (FTP-75, simulated)",
+    summary: "A rule-based supervisory controller for a P2 plug-in hybrid that decides, every 10 ms, which power source drives the car, when the engine runs, how hard it works and how much braking energy goes back to the battery.",
+    keywords: ["Supervisory control", "Rule-based energy management", "P2 plug-in hybrid", "MATLAB/Simulink"],
     preview: {
       type: "diagram", src: "assets/diagrams/phev-supervisor.svg",
       alt: "P2 hybrid powertrain with the supervisory controller; power flow shown for each operating mode",
-      caption: "P2 powertrain layout of the modeled 330e. Pick a mode to see which components carry power and how the K0 clutch is set; the rules come from the supervisory controller.",
+      caption: "Pick a mode to see which components carry power and how the K0 clutch is set.",
       modesLabel: "Supervisor mode",
       modes: [
         { id: "ev", label: "Electric only", color: "#1c7ed6" },
@@ -132,36 +261,85 @@ window.PROJECTS = [
         { id: "brake", label: "Braking", color: "#9c36b5" }
       ]
     },
-    tags: ["Hybrid supervisory control", "P2 plug-in hybrid", "Simulink"],
     meta: [
-      ["Type", "Simulation"],
+      ["Type", "Simulation study"],
       ["Team", "Srujan Kulkarni, Rathin Jaikol, Andrei Ambalov, Anoop Kumar"],
       ["Tools", "MATLAB, Simulink"]
     ],
-    overview: "A plug-in hybrid has two power sources and a clutch between them, so a supervisory controller has to decide, every 10 ms, which source drives the car, when the engine runs, how hard it works and which gear to use. This project modeled a P2 plug-in hybrid based on the BMW 330e, designed that control logic, and compared the result with a battery-electric BMW i4 on the same daily commute.",
+    report: "assets/docs/phev-supervisory-control-report.pdf",
+    overview: "A plug-in hybrid has two power sources and a clutch between them. Every 10 ms, a **supervisory controller** has to decide which one drives the car, when the engine starts, how hard it works and where the braking energy goes. This project built that controller as a small set of explainable rules and tested it in a forward-facing Simulink model on repeated FTP-75 drive cycles.",
     highlights: [
-      { icon: "engine", title: "P2 hybrid powertrain model", text: "2.0 L turbo engine fuel map, an 80 kW motor between the K0 clutch and an 8-speed gearbox, a 22.7 kWh battery model, and forward-facing driver and vehicle models." },
-      { icon: "branch", title: "Rule-based supervisor", text: "Electric driving by default. The engine starts above 15 kW of demand or 70 km/h, runs on its best-efficiency line and charges the battery, with motor boost near full load. Hysteresis on every threshold stops the engine cycling." },
-      { icon: "gear", title: "Gears and charge sustaining", text: "An offline shift map picks the gear with the least battery power in EV mode or the least fuel per kWh with the engine on. Below 20% SOC the controller holds the battery near 22%." }
+      { icon: "branch", title: "Electric first", text: "The car drives on the motor alone unless the 5 s average power request is above 15 kW or the speed is above 70 km/h." },
+      { icon: "engine", title: "Engine at its efficient load", text: "When the engine runs, it is raised to its best-efficiency line and the spare power charges the battery. The motor adds boost above 90% of engine torque." },
+      { icon: "gear", title: "Regenerate, then sustain", text: "Braking goes to the motor first. Below 20% SOC the engine starts earlier (10 kW) and holds the battery near 22%." }
+    ],
+    howMedia: { type: "image", src: "assets/img/hybrid-supervisor-logic.webp", caption: "Supervisory control logic, evaluated every 10 ms.", alt: "Flowchart of the hybrid supervisory controller" },
+    sections: [
+      {
+        title: "How the rules were chosen",
+        text: "Each rule comes from the component maps, not from tuning by feel. The table gives the reason for each:",
+        table: {
+          head: ["Rule", "Why"],
+          rows: [
+            ["Engine starts above 15 kW (5 s average)", "At low power the engine is inefficient: 334 g/kWh (24.5%) at 2000 rpm and 50 Nm, while the motor is about 85% efficient there."],
+            ["Engine starts above 70 km/h", "Road load is high and steady at speed; driving on the motor alone would drain the battery quickly."],
+            ["Different start and stop limits (15/8 kW, 70/60 km/h, 15/17% SOC)", "The gap stops the engine from switching on and off every few seconds."],
+            ["K0 closes only above 1200 rpm and opens when braking", "The engine can't run below idle, and with K0 open the braking energy goes to the motor instead of engine friction."],
+            ["Regenerative braking before friction brakes", "Braking energy is stored for free; regen below 2 kW is skipped because the motor's ~1 kW fixed loss would use most of it."],
+            ["Engine raised to its best-efficiency line", "Efficiency rises with load: 260 g/kWh (31.5%) at 2000 rpm and 170 Nm. The extra energy is stored and used later in electric mode."],
+            ["Engine charging only below 95% SOC", "Leaves room in the battery for regenerative braking."],
+            ["Charging fades out between 20% and 24% SOC", "Holds the battery near 22–23% without pushing extra energy through it; a round trip loses about 30%."],
+            ["Boost above 90% of engine max torque", "The engine alone can't meet the request, so the motor adds the rest."]
+          ]
+        }
+      }
     ],
     figures: [
-      { value: "42 mpg", label: "charge-sustaining fuel economy on FTP-75 (simulated)" },
-      { value: "41%", label: "of the time on electricity alone above 20% SOC" },
-      { value: "22.7%", label: "SOC returned to at the end of every charge-sustaining cycle" }
+      { value: "848 km", label: "range on a full battery and a 40 L tank (FTP-75 repeated)" },
+      { value: "42 mpg", label: "charge-sustaining fuel economy" },
+      { value: "92%", label: "of braking energy recovered" }
     ],
+    table: [
+      {
+        head: ["Range test", "Battery + engine (above 20% SOC)", "Engine (below 20% SOC)", "Total"],
+        rows: [
+          ["Distance", "475 km", "373 km", "**848 km**"],
+          ["Fuel used", "19.2 L", "20.8 L", "40.0 L"],
+          ["Energy use", "39.7 kWh/100 km", "49.5 kWh/100 km", "43.9 kWh/100 km"],
+          ["Fuel economy", "53 MPGe", "42 mpg", "**48 MPGe**"],
+          ["Engine efficiency", "30.6%", "29.5%", "30.0%"]
+        ]
+      },
+      {
+        head: ["Correlation", "Model", "Published", "Difference"],
+        rows: [
+          ["Fuel economy on gasoline", "42.3 mpg raw, ≈ 30 mpg after the EPA label adjustment", "27 mpg (EPA label, combined)", "**about +10%**"],
+          ["0–100 km/h", "6.1 s", "5.9 s (BMW)", "**3% slower**"],
+          ["Energy-use ratio, battery-electric vs hybrid on gas", "4.5", "4.3 (EPA labels)", "**+5%**"]
+        ],
+        note: "Published values are for the BMW 330e the model is based on. EPA label values are about 30% lower than a raw city test, so the model is compared after that adjustment."
+      }
+    ],
+    resultMedia: { type: "image", src: "assets/img/hybrid-bsfc-points.webp", caption: "Engine operating points over the FTP-75 on the BSFC map, with the best-efficiency line (dashed).", alt: "Engine BSFC map with operating points along the best-efficiency line" },
+    resultSide: true,
     results: [
-      "On FTP-75 repeated until empty, the hybrid covered 848 km on a full battery and a 40 L tank (48 MPGe overall), against 660 km and 192 MPGe for the battery-electric i4.",
-      "The engine ran on or just above its best-efficiency line but still averaged 30% efficiency, the main reason the hybrid used about four times the energy per kilometre of the i4.",
-      "Regenerative braking recovered 92% of braking energy; disabling it raised fuel use by 7.2% in an extra FTP-75 run.",
-      "0–100 km/h in 6.1 s, against BMW's published 5.9 s."
+      "**Operating points on the BSFC map**: the engine runs on or just above its best-efficiency line, between about 1500 and 3000 rpm and 100–200 Nm, because the supervisor raises engine torque to that line and stores the extra energy in the battery.",
+      "Even so, the engine averaged about 30% efficiency over the range test, just under the best point of its map (255 g/kWh, 32%). This is the main reason the hybrid uses about four times the energy per kilometre of a battery-electric car.",
+      "Above 20% SOC the motor drove the car alone 41% of the time and the engine ran only for the faster parts of the cycle. Below 20% the battery returned to the same SOC (22.7%) at the end of every cycle, so the 42 mpg needs no SOC correction.",
+      "Speed tracking stayed within 1.5 mph of the FTP-75 trace."
     ],
-    role: "I built the plug-in hybrid powertrain model and designed its supervisory control logic. The battery-electric i4 model was the team's comparison case.",
-    next: "Engine charging above 20% SOC moves fuel energy into the battery at about 25% efficiency; turning it off, or replacing the rules with an optimized strategy such as dynamic programming, is the next step. Engine start losses, clutch slip and shift transients are not modeled yet.",
+    role: "I built the plug-in hybrid powertrain model and defined its rule-based supervisory control.",
+    roleBullets: [
+      "**Hybrid powertrain model**: a forward-facing Simulink model of the P2 layout, with a 2.0 L turbo engine fuel map, an 80 kW motor with a torque–speed loss model, the K0 clutch, an 8-speed gearbox and a 110-cell battery built from cell voltage and resistance maps, driven by a speed-tracking driver model.",
+      "**Supervisory logic**: a MATLAB Function block running every 10 ms that sets engine on/off, the K0 clutch, and engine, motor and friction-brake torques from the driver's request, its 5 s power average, speed, SOC and its own previous decisions.",
+      "**Choosing the rules**: every threshold was set from the engine and motor maps (start the engine only where it is efficient, run it on its best-efficiency line, regenerate first) with hysteresis on each on/off limit.",
+      "**Gear selection**: an offline shift map that picks the gear needing the least battery power in electric mode, or the least fuel per kWh with the engine on, with offset up/down maps and a 1 s minimum hold."
+    ],
+    next: "Turn off engine charging above 20% SOC (it moves fuel energy into the battery at about 25% efficiency, against 92% from the grid), then compare the rules with an optimized strategy such as dynamic programming. Engine start losses, clutch slip and shift transients are not modeled yet.",
     media: [
-      { type: "image", src: "assets/img/hybrid-supervisor-logic.webp", caption: "Supervisory control logic, evaluated every 10 ms.", alt: "Flowchart of the hybrid supervisory controller" },
-      { type: "image", src: "assets/img/hybrid-supervisor-modes.webp", caption: "Mode chosen by the supervisor at each point of the FTP-75, above and below 20% SOC.", alt: "Scatter plots of supervisor modes against speed and wheel power" },
+      { type: "image", src: "assets/img/hybrid-supervisor-modes.webp", caption: "Mode chosen at each point of the FTP-75, above and below 20% SOC.", alt: "Scatter plots of supervisor modes against speed and wheel power" },
       { type: "image", src: "assets/img/hybrid-330e-torque.webp", caption: "Engine and motor torque over one FTP-75, above and below 20% SOC.", alt: "Speed, engine torque and motor torque over the drive cycle" },
-      { type: "image", src: "assets/img/bmw-operating-points.webp", caption: "FTP-75 operating points on the i4 motor map, the hybrid's motor map and its engine fuel map; the engine runs on its best-efficiency line.", alt: "Efficiency maps with operating points" }
+      { type: "image", src: "assets/img/bmw-operating-points.webp", caption: "Operating points on both motor maps and the engine BSFC map.", alt: "Efficiency maps with operating points" }
     ],
     todo: []
   },
@@ -169,45 +347,60 @@ window.PROJECTS = [
   /* ---------------------------------------------------------------------- */
   {
     id: "urea-scr-dosing",
-    featured: true,
+    group: "sim",
     area: "powertrain",
-    label: "Clemson University",
+    label: "Fall 2025",
     title: "Urea Dosing Control for SCR Aftertreatment",
-    summary: "A temperature-scheduled LPV model predictive controller for urea dosing, with a Kalman filter estimating ammonia storage on the catalyst, benchmarked in simulation against published controllers.",
-    result: "NOx conversion mostly 40–70%, with ammonia slip held near the 10 ppm limit",
+    summary: "Model predictive urea dosing for a diesel SCR catalyst: a temperature-scheduled LPV-MPC decides how much urea to inject, and a Kalman filter estimates the ammonia stored on the catalyst, which no sensor can measure.",
+    keywords: ["LPV-MPC", "Extended Kalman filter", "Diesel SCR aftertreatment", "MATLAB/Simulink"],
     preview: {
       type: "diagram", src: "assets/diagrams/scr-system.svg",
       alt: "Urea-SCR aftertreatment system with the LPV-MPC dosing controller and the extended Kalman filter",
-      caption: "How the system fits together. Engine-out NOx, exhaust temperature and flow come from GT-SUITE engine data. The Kalman filter estimates how much ammonia is stored on the catalyst, which no sensor can measure."
+      caption: "The Kalman filter estimates the ammonia stored on the catalyst, and the MPC doses urea against that estimate."
     },
-    tags: ["LPV-MPC", "Kalman filter", "Aftertreatment"],
     meta: [
-      ["Type", "Simulation"],
+      ["Type", "Simulation study"],
       ["Team", "Srujan Kulkarni, Ricardo Vaz, Ram Shankar, Scotty Silver"],
-      ["Tools", "MATLAB, Simulink"]
+      ["Tools", "MATLAB, Simulink, GT-POWER"]
     ],
-    overview: "Too little urea lets NOx through; too much lets ammonia slip out of the tailpipe. The key state, ammonia stored on the catalyst, can't be measured on board and its best value changes with temperature.",
+    report: "assets/docs/urea-scr-dosing-report.pdf",
+    overview: [
+      "Urea dosing in a diesel SCR catalyst is a balance: **too little lets NOx through, too much lets ammonia slip out of the tailpipe**. The right dose depends on how much ammonia is already stored on the catalyst, which no sensor measures and whose ideal level changes with exhaust temperature.",
+      "This project doses urea with a temperature-scheduled model predictive controller that works from a Kalman-filter estimate of that stored ammonia."
+    ],
     highlights: [
-      { icon: "thermo", title: "Temperature-scheduled model", text: "Three-state catalyst model with Arrhenius kinetics, linearized at 180, 300 and 500 °C and scheduled as an LPV model." },
-      { icon: "horizon", title: "Predictive dosing", text: "MPC balances storage tracking, dosing effort and an asymmetric penalty above 10 ppm ammonia slip." },
-      { icon: "target", title: "Estimation and benchmark", text: "An EKF estimates ammonia storage; the controller is compared with three published designs under noise, delay and parameter uncertainty." }
-    ],
-    results: [
-      "NOx conversion stayed mostly between 40% and 70% over the test profile, with ammonia slip regulated around the 10 ppm limit.",
-      "Similar NOx conversion to the published controllers in hot, low-storage conditions, with the fastest recovery of ammonia storage."
+      { icon: "thermo", title: "Temperature-scheduled model", text: "A three-state catalyst model with Arrhenius kinetics, linearized at 180, 300 and 500 °C and scheduled on exhaust temperature as an LPV model." },
+      { icon: "target", title: "Estimate the hidden state", text: "An extended Kalman filter estimates the ammonia coverage from the downstream sensors, including the NOx sensor's cross-sensitivity to ammonia." },
+      { icon: "horizon", title: "Predictive dosing", text: "The MPC tracks a temperature-dependent storage target, penalizes dosing effort, and strongly penalizes ammonia slip above 10 ppm." }
     ],
     tech: [
-      ["Catalyst model", "Three states: x = [C_NOx, θ, C_NH3], where θ is the fraction of catalyst sites holding ammonia. Arrhenius rate terms for ammonia adsorption and desorption, the SCR reaction and ammonia oxidation."],
+      ["Catalyst model", "Three states x = [C_{NOx}, θ, C_{NH3}], where θ is the fraction of catalyst sites holding ammonia. Arrhenius rate terms for ammonia adsorption and desorption, the SCR reaction and ammonia oxidation."],
       ["LPV prediction model", "θ(k+1) = A(T) θ(k) + B(T) u(k), linearized at 180, 300 and 500 °C and scheduled on exhaust temperature T."],
-      ["MPC cost and limits", "Tracks the temperature-dependent target θ_ref(T), penalizes dosing effort, and adds an asymmetric penalty when ammonia slip exceeds 10 ppm. Dose limited to 0.03 ≤ u ≤ 0.07."],
+      ["MPC cost and limits", "Tracks the temperature-dependent target θ_{ref}(T), penalizes dosing effort, and adds an asymmetric penalty when ammonia slip exceeds 10 ppm. Dose limited to 0.03 ≤ u ≤ 0.07."],
       ["Measurements", "y = C x + v with C = [1 0 0.05; 0 0 1]: the downstream NOx sensor also reads 5% of the ammonia, and a second sensor reads ammonia."],
       ["Estimator", "An extended Kalman filter propagates the nonlinear model and corrects it with y, giving the coverage estimate θ̂ used by the MPC."]
     ],
-    role: "I did the control modeling: derived the state equations of the catalyst model, and formulated the LPV-MPC and the extended Kalman filter.",
-    next: "Simulation only; storage tracking against the reference still shows an offset, and the weights are fixed.",
+    figures: [
+      { value: "40–70%", label: "real-time NOx conversion over the test profile" },
+      { value: "≈10 ppm", label: "ammonia slip held at the safety limit" },
+      { value: "0.025–0.055 g/s", label: "urea dosing range during the test" }
+    ],
+    resultMedia: { type: "image", src: "assets/img/scr-nox-conversion.webp", caption: "NOx entering and leaving the catalyst (left) and the resulting real-time conversion (right).", alt: "NOx concentration in and out of the catalyst, and NOx conversion over time" },
+    results: [
+      "**NOx conversion** stayed mostly between 40% and 70% with engine-out NOx peaking near 450 ppm; when conversion dipped below that range, the controller adjusted the dose and it recovered.",
+      "**Ammonia slip** was regulated at the 10 ppm limit, with dosing kept between about 0.025 and 0.055 g/s.",
+      "**Against three published controllers** under noise, delay, temperature steps, ±20% parameter error and a 50-run Monte Carlo study, the LPV-MPC had the highest combined robustness score, the smoothest dosing and the fastest recovery of ammonia storage, with similar conversion (about 48–50%) in hot, low-storage conditions."
+    ],
+    role: "I did the control modeling for the project.",
+    roleBullets: [
+      "**Catalyst model**: derived the nonlinear state equations of the three-state SCR model (gas-phase NOx, ammonia coverage θ and gas-phase ammonia) from mass balances, with Arrhenius rate terms for each reaction.",
+      "**LPV model**: linearized the model at 180, 300 and 500 °C, checked that it is stable at each point, and scheduled the prediction model on exhaust temperature.",
+      "**LPV-MPC**: formulated the dosing problem: storage tracking against a temperature-dependent target, a dosing-effort term, the asymmetric slip penalty above 10 ppm, and the dose limits.",
+      "**Extended Kalman filter**: designed the estimator for the unmeasured ammonia coverage, with the NOx sensor's ammonia cross-sensitivity in the measurement model."
+    ],
+    next: "Storage tracking still shows an offset from the reference, and the weights and slip penalty are fixed. Next: adapt the weights to driving mode and catalyst temperature, and update the reaction-rate and storage parameters online, for example with recursive least squares or a dual EKF.",
     media: [
       { type: "image", src: "assets/img/scr-architecture.webp", caption: "Controller and estimator structure in Simulink.", alt: "Block diagram of the SCR control system" },
-      { type: "image", src: "assets/img/scr-nox.webp", caption: "NOx in and out of the catalyst.", alt: "NOx concentrations over time" },
       { type: "image", src: "assets/img/scr-nh3-slip.webp", caption: "Ammonia slip against the 10 ppm limit.", alt: "Ammonia slip over time" }
     ],
     todo: []
@@ -215,58 +408,157 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------------------- */
   {
-    id: "rc-lane-keeping",
-    featured: true,
-    area: "autonomy",
-    label: "Clemson University",
-    title: "Vision-Based Autonomous RC Car",
-    summary: "A scale RC car that keeps its lane from a roof camera, using Kalman-filtered lane estimates and a tuned Stanley controller, and reacts to STOP and school-zone signs detected by an R-CNN.",
-    result: "Stable laps on the indoor lane; slowed for school zones and held a 3 s stop at STOP signs",
-    preview: { type: "video", src: "assets/video/rc-preview.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", alt: "The RC car following a taped lane" },
-    tags: ["Lane detection", "Stanley control", "Kalman filter"],
+    id: "battery-fault-diagnosis",
+    group: "sim",
+    area: "powertrain",
+    label: "Fall 2025",
+    title: "Observer-Based Battery Fault Diagnosis",
+    summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
+    keywords: ["Fault detection and isolation", "Luenberger observer", "Quantile thresholds", "Battery management"],
+    preview: { type: "slides", alt: "Residuals with thresholds, fault logic and detection time", items: [
+      { src: "assets/img/battery-faultfree-residuals.webp" },
+      { src: "assets/img/battery-fan-fault-logic.webp" },
+      { src: "assets/img/battery-detection-vs-current.webp" }
+    ] },
     meta: [
-      ["Type", "Hardware and software"],
-      ["Team", "Team project"],
-      ["Tools", "MATLAB, Arduino, UDP"]
+      ["Type", "Simulation study"],
+      ["Team", "Srujan Kulkarni, Abhay Harinarayanan, Grant C. Harley, Abdalrazeq Abu Al Kas"],
+      ["Tools", "MATLAB, Simulink"]
     ],
-    overview: "The goal was a scale car that follows a marked indoor lane in real time and responds to road signs, using webcams, two laptops and an Arduino.",
+    report: "assets/docs/battery-fault-diagnosis-report.pdf",
+    overview: "A battery management system depends on its current, voltage and temperature sensors. Faults must be caught quickly, without false alarms from normal load swings and model error.",
     highlights: [
-      { icon: "camera", title: "Lane perception", text: "Calibrated 1280 × 720 camera (0.17 px reprojection error), Canny edges in a region of interest and Hough-line lane fits." },
-      { icon: "steer", title: "Filtering and control", text: "Two 1-D Kalman filters smooth the lane center; a Stanley-type law with damping and a recovery boost steers the car." },
-      { icon: "stop", title: "Sign response", text: "An R-CNN on a second laptop sends STOP, SLOW and CLEAR commands over UDP; an Arduino drives the servo and motor controller." }
+      { icon: "waves", title: "Observer residuals", text: "A copy of the electro-thermal model runs beside the plant; residuals compare measured and estimated voltage and temperatures." },
+      { icon: "bell", title: "Quantile thresholds", text: "Thresholds are the 99.8–99.9% quantiles of residuals from a long fault-free run, which absorbs a known SOC disturbance." },
+      { icon: "alert", title: "Fault isolation", text: "A small logic block maps the alarm pattern to a fault, tested across current levels from 0.5× to 2× nominal." }
+    ],
+    figures: [
+      { value: "0–7 s", label: "detection, voltage and temperature sensor faults" },
+      { value: "53–95 s", label: "detection, cooling-fan fault" }
     ],
     results: [
-      "Stable lane keeping on the indoor track with two smooth laps at the chosen speed setting.",
-      "Recalibrating the image center and retuning reduced the straight-line offset by about 68% (team presentation).",
-      "The car slowed for school-zone signs and held a 3 s stop at STOP signs."
+      "All three observable faults were detected and correctly isolated, with no misses.",
+      "The current-sensor fault is effectively unobservable with this sensor set (signal-to-noise below 0.7), so the scheme does not claim to detect it."
     ],
     role: "",
-    next: "Next steps: a larger sign dataset, acknowledged messages for critical commands, and tighter timing between the two computers.",
+    next: "A Kalman-filter observer, scheduled thresholds and persistence logic to cut isolated false alarms.",
+    media: [
+      { type: "image", src: "assets/img/battery-faultfree-residuals.webp", caption: "Fault-free residuals with quantile thresholds.", alt: "Residual time series with thresholds" },
+      { type: "image", src: "assets/img/battery-fan-fault-logic.webp", caption: "Fault logic during the fan fault (grey band: true fault window).", alt: "Fault ID over time" },
+      { type: "image", src: "assets/img/battery-detection-vs-current.webp", caption: "Detection time against current scaling.", alt: "Detection time versus current scale" }
+    ],
+    todo: ["Add your part of this team project."]
+  },
+
+  /* ====================================================================== */
+  /* HARDWARE VALIDATION                                                     */
+  /* ====================================================================== */
+  {
+    id: "rc-lane-keeping",
+    group: "hw",
+    area: "autonomy",
+    label: "Spring 2026",
+    title: "Vision-Based Autonomous RC Car",
+    summary: "A scale RC car that follows a lane from a roof camera with a Kalman-filtered Stanley controller, and stops or slows for signs detected by an R-CNN running on a second laptop.",
+    keywords: ["Stanley controller", "Kalman filter", "Lane detection", "R-CNN sign detection"],
+    preview: { type: "video", src: "assets/video/rc-preview.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", alt: "The RC car following a taped lane" },
+    meta: [
+      ["Type", "Hardware build and track testing"],
+      ["Team", "Srujan Kulkarni, Chaitanya K, Ranjith K"],
+      ["Tools", "MATLAB, Arduino, UDP"]
+    ],
+    report: "assets/docs/autonomous-rc-car-report.pdf",
+    overview: "An RC car that drives itself around a marked indoor lane and reacts to road signs in real time. Steering comes from classical computer vision, a **Kalman filter** and a **Stanley controller**, which keeps every quantity in the loop visible while debugging. A learned **R-CNN detector** handles the rarer sign events and tells the car what to do over UDP.",
+    highlights: [
+      { icon: "camera", title: "See the lane", text: "A calibrated 1280 × 720 roof camera, Canny edges in a region of interest and Hough-line lane fits. If only one line is visible, the other is inferred from the lane width." },
+      { icon: "steer", title: "Filter and steer", text: "Two Kalman filters smooth the lane centre; a Stanley law turns the lateral and heading error into a steering command." },
+      { icon: "stop", title: "Respond to signs", text: "An R-CNN on a second laptop spots STOP and school-zone signs and sends STOP, SLOW or CLEAR over UDP; an Arduino drives the servo and the ESC." }
+    ],
+    howMedia: { type: "image", src: "assets/img/adt-architecture.webp", caption: "Lane perception and control on one laptop, sign detection on another, Arduino actuation.", alt: "Block diagram of the autonomy stack" },
+    sections: [
+      {
+        title: "Lane following: Kalman filter and Stanley control",
+        side: true,
+        text: [
+          "Raw lane geometry jumps from frame to frame, so it never goes straight to the controller. **Two one-dimensional Kalman filters** track the lane centre near the bottom of the frame and near the top of the region of interest. Together they give a smooth lateral offset and heading estimate, even when one line drops out or the lighting changes.",
+          "The **Stanley controller** combines the two errors, with a damping term on the change in heading error to calm oscillation:"
+        ],
+        eq: [
+          ["Lateral error", "e_{fa} = (cx_{bot} − IMG_CX) / IMG_W"],
+          ["Heading error", "θ_{e} = atan2(cx_{top} − cx_{bot}, H − H·mask)"],
+          ["Steering", "δ = k_{1} θ_{e} + k_{2} e_{fa} − k_{damp} Δθ_{e}"]
+        ],
+        bullets: [
+          "When only one line is visible and the offset is large, the lateral gain is boosted to pull the car back to the centre.",
+          "The steering command goes through a measured servo calibration instead of nominal left/centre/right values, because a small neutral error made the car drift to one side."
+        ],
+        media: { type: "image", src: "assets/img/adt-lane-overlay.webp", caption: "Detected lane lines, the filtered lane centre and the calibrated image centre.", alt: "Camera frame with detected lane lines" }
+      },
+      {
+        title: "Tuning on the track",
+        side: true,
+        text: [
+          "The gains were tuned on the car. The heading gain stayed at k_{1} = 0.4, the lateral gain came down from 0.9 to **0.7**, and damping rose from about 0.2 to **0.45**. That removed most of the oscillation without losing recovery from an offset.",
+          "The image-centre reference mattered as much as the gains: a bias in it made the car track to one side. Recalibrating it and retuning cut the straight-line offset by about **68%** (team presentation)."
+        ],
+        media: { type: "image", src: "assets/img/adt-gain-tuning.webp", caption: "Lateral gain, damping and speed command across the tuning stages.", alt: "Bar chart of controller gains across tuning stages" }
+      },
+      {
+        title: "Sign detection and UDP commands",
+        side: true,
+        text: [
+          "Signs are handled by a separate MATLAB process on a second laptop. The **R-CNN detector** was built by transfer learning from a pretrained CIFAR-10 network on about 70–80 labeled photos of STOP and school-zone signs. It runs on side-camera frames resized to 120 × 160 and accepts a detection only above 0.90 confidence.",
+          "Each sign sends one short message over **UDP**: SLOW for a school zone (speed command 0.60 → 0.595), STOP (motor to neutral, wheels centred, 3 s hold) and then CLEAR. The lane loop reads the latest message every tenth iteration, so a lag spike can't replay stale commands, and steering keeps running while the speed changes."
+        ],
+        media: { type: "image", src: "assets/img/adt-sign-pipeline.webp", caption: "Sign detector workflow: pretrained network, custom photos, transfer learning, live detection.", alt: "Flow from pretrained network to live sign detection" }
+      }
+    ],
+    figures: [
+      { value: "0.17 px", label: "mean camera calibration error" },
+      { value: "≈68%", label: "less straight-line offset after recalibration and retuning" },
+      { value: "2 laps", label: "smooth laps at the chosen speed command (0.60)" }
+    ],
+    resultMedia: { type: "image", src: "assets/img/adt-speed-stability.webp", caption: "Stability against ESC speed command: 0.60 gave two smooth laps, 0.61 brought oscillation back.", alt: "Stability score versus speed command" },
+    resultSide: true,
+    results: [
+      "Stable lane keeping on the indoor track with both lines or only one line visible, recovering from small disturbances.",
+      "The car slowed for school-zone signs and held a 3 s stop at STOP signs.",
+      "Speed was a trade-off: 0.55 did not move reliably, 0.57–0.59 did not finish laps cleanly, and 0.61 reintroduced oscillation, so 0.60 was used for the demonstrations.",
+      "Running the lane loop without its GUI made the loop noticeably more responsive."
+    ],
+    role: "I built the lane-keeping side of the car and tuned it on the track.",
+    roleBullets: [
+      "**Kalman filtering**: the two lane-centre filters that give a smooth lateral offset and heading error from noisy detections.",
+      "**Stanley control**: the steering law with damping and the one-lane recovery boost, the servo calibration, and the gain and speed tuning on the car.",
+      "**Lane perception**: camera calibration, the edge and Hough-line pipeline and the one-lane fallback.",
+      "**Integration**: the UDP receiver in the lane loop and the Arduino link to the steering servo and ESC."
+    ],
+    next: "A larger sign dataset, repeated or acknowledged STOP messages so a lost packet can't be missed, message timestamps, and tighter timing between the two computers.",
     media: [
       { type: "video", src: "assets/video/rc-lane-keeping-run.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", caption: "Track run on the indoor lane, played at 2.25× speed (with sound).", alt: "Video of the RC car driving the lane" },
-      { type: "image", src: "assets/img/adt-lane-overlay.webp", caption: "Lane detection with the estimated lane center and image center.", alt: "Camera frame with detected lane lines" },
-      { type: "image", src: "assets/img/adt-architecture.webp", caption: "System architecture.", alt: "Block diagram of the autonomy stack" }
+      { type: "image", src: "assets/img/adt-signs.webp", caption: "The two sign classes used in the demonstrations.", alt: "School-zone sign and STOP sign" }
     ],
-    todo: ["Add your part of the team work.", "Confirm the video is from this project."]
+    todo: ["Check the role split with Chaitanya and Ranjith."]
   },
 
   /* ---------------------------------------------------------------------- */
   {
     id: "bunnybot",
+    group: "hw",
     area: "autonomy",
-    label: "e-Yantra, IIT Bombay · 2022",
+    label: "2022",
     title: "Bunnybot: Self-Balancing Wheel-Legged Robot",
     summary: "A two-wheeled robot with five-bar-linkage legs that balances with LQR while changing its height, taken from CAD and simulation to working hardware.",
-    result: "Balanced on hardware while changing height, and recovered from 10° tilt disturbances",
+    keywords: ["LQR balancing", "Five-bar linkage", "ROS", "Raspberry Pi + Arduino"],
     preview: { type: "slides", alt: "Bunnybot: the fabricated robot, the exhibition and the CAD model", items: [
       { src: "assets/img/bunnybot-hardware.webp", fit: "cover" },
       { src: "assets/img/eyantra-exhibition-demo.webp", fit: "cover" },
       { src: "assets/img/bunnybot-cad.webp" }
     ] },
-    tags: ["LQR", "ROS", "Five-bar linkage"],
     meta: [
       ["Type", "Hardware and simulation"],
-      ["Team", "Team project"],
+      ["Where", "e-Yantra Summer Internship, IIT Bombay"],
+      ["Team", "Srujan Kulkarni, Shreyas S, Ayush K"],
       ["Tools", "Fusion 360, CoppeliaSim, ROS, Raspberry Pi, Arduino"]
     ],
     overview: "Wheeled robots are fast on flat floors but stopped by tall obstacles; legged robots handle obstacles but move slowly. A wheel-legged robot, inspired by ETH Zürich's Ascento, aims for both.",
@@ -274,6 +566,16 @@ window.PROJECTS = [
       { icon: "linkage", title: "Five-bar leg", text: "One motor drives both legs through a custom 1:1 gearbox, giving a height range of 6–22 cm." },
       { icon: "monitor", title: "Simulation first", text: "Modeled in CoppeliaSim with a height-dependent LQR before building the hardware." },
       { icon: "chip", title: "ROS control stack", text: "IMU fusion and the LQR run on a Raspberry Pi; Arduino nodes run the wheel motors and a PID loop on the hips." }
+    ],
+    sections: [
+      {
+        title: "Hardware architecture and connections",
+        text: [
+          "The **Raspberry Pi 3B+** runs ROS. It reads the GY-87 IMU over I²C, fuses the accelerometer and gyro with a complementary filter, and runs the **LQR balance loop at 150 Hz** with gains that change with the robot's height. A second node turns the desired height into a hip-motor angle.",
+          "Two **Arduino Nanos** talk to the Pi over UART with rosserial. One drives the two brushless wheel motors and returns their encoder counts; the other runs a **PID loop on the hip angle** through two Hercules motor drivers and RHINO DC motors. The pin map follows the team's wiring table."
+        ],
+        media: { type: "image", src: "assets/img/bunnybot-architecture.svg", caption: "Hardware architecture, signal flow and Arduino pin connections.", alt: "Diagram of the IMU, Raspberry Pi, two Arduino Nanos, motor drivers and motors, with a pin table" }
+      }
     ],
     results: [
       "The robot held its balance on hardware while changing height and recovered from 10° tilt disturbances.",
@@ -292,24 +594,28 @@ window.PROJECTS = [
   /* ---------------------------------------------------------------------- */
   {
     id: "project-manas-suas",
+    group: "hw",
     area: "autonomy",
-    label: "Project MANAS, MIT Manipal · 2022",
+    label: "2022",
     title: "Mechanical Design of an Autonomous UAV for AUVSI SUAS 2022",
-    summary: "Airframe, structures and mechanisms of a carbon-fiber hexacopter built to fly autonomously, map an area and airdrop a small ground robot. I was design head of the mechanical team.",
-    result: "3D-printed carbon-fiber nylon arm mounts matched milled aluminum at 0.7 lb less weight",
+    summary: "The airframe and mechanisms of a carbon-fiber hexacopter built to fly a mission on its own: follow waypoints, map an area and lower a small ground robot. I led the mechanical team as design head.",
+    keywords: ["Mechanical design", "Carbon-fiber airframe", "Structural analysis", "Mechanisms"],
     preview: { type: "slides", alt: "The team's hexacopter, its frame stress analysis and its camera gimbal", items: [
       { src: "assets/img/manas-uav-wide.webp", fit: "cover" },
       { src: "assets/img/manas-frame-stress.webp" },
       { src: "assets/img/manas-gimbal.webp" },
       { src: "assets/img/manas-drop-mechanism.webp" }
     ] },
-    tags: ["Mechanical design", "Carbon fiber", "Structural analysis", "UAV"],
     meta: [
       ["Type", "Mechanical design and hardware"],
+      ["Where", "Project MANAS, MIT Manipal"],
       ["Role", "Design head, mechanical team"],
       ["Tools", "SimScale, 3D printing, carbon-fiber layup"]
     ],
-    overview: "The SUAS mission asks a team to fly waypoints autonomously, avoid obstacles, find and classify ground targets, map an area and airdrop a ground vehicle that drives itself to a target. This page covers the mechanical side: the airframe, its structures and its mechanisms.",
+    overview: [
+      "The AUVSI SUAS competition asks a student team for a drone that flies a mission on its own: follow waypoints, avoid obstacles, find and classify targets on the ground, map an area, and lower a small ground robot that then drives itself to a target.",
+      "The airframe has to carry all of that hardware, stay light enough for a long flight and survive hard landings. This page covers that mechanical side: the frame, its structures and its mechanisms."
+    ],
     highlights: [
       { icon: "drone", title: "Airframe", text: "A hexacopter, chosen over quad, octo and VTOL layouts, with hand-laid, vacuum-bagged carbon-fiber plates, a thrust-to-weight ratio of 2.2 and about 25 minutes of flight time." },
       { icon: "beam", title: "Structural checks", text: "Static simulation at full lift load (111.3 lbf over six arms) kept the frame within its material limits; arm mounts in carbon-fiber nylon passed load tests at twice the maximum motor thrust." },
@@ -320,33 +626,38 @@ window.PROJECTS = [
       "The landing gear was simulated at 60 lb and impact-tested at several angles.",
       "Summarized from the team's technical design report; competition results are not included."
     ],
-    role: "I was design head of the mechanical team.",
+    role: "As design head of the mechanical team, I supervised the design of the airframe and its mechanisms.",
+    roleBullets: [
+      "**Design supervision**: guided the airframe layout and the design of the arm mounts, landing gear, drop mechanism, camera gimbal and antenna tracker.",
+      "**Design reviews**: checked the structural simulations and the load and impact tests before parts were built.",
+      "**Build**: oversaw the carbon-fiber plates and the 3D-printed carbon-fiber nylon parts."
+    ],
     media: [
       { type: "image", src: "assets/img/manas-uav.webp", caption: "The team's hexacopter.", alt: "Photo of the hexacopter" },
       { type: "image", src: "assets/img/manas-frame-stress.webp", caption: "Static stress analysis of the frame at maximum lift load.", alt: "Frame colored by Tresca stress" },
       { type: "image", src: "assets/img/manas-drop-mechanism.webp", caption: "Winch drop mechanism for the ground robot.", alt: "Rendering of the drop mechanism" },
       { type: "image", src: "assets/img/manas-gimbal.webp", caption: "Two-axis camera gimbal.", alt: "Rendering of the camera gimbal" }
     ],
-    todo: ["The images come from low-resolution screenshots of the report; replace them with originals if you have them."]
+    todo: ["Check the role bullets.", "The images come from low-resolution screenshots of the report; replace them with originals if you have them."]
   },
 
   /* ---------------------------------------------------------------------- */
   {
     id: "ev-three-wheeler",
+    group: "hw",
     area: "powertrain",
-    label: "Stiger EV · 2023",
+    label: "2023",
     title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
     summary: "A control-oriented Simulink powertrain model with EKF-based battery state-of-charge estimation, driven by a real Pune drive cycle and checked against on-road test data.",
-    result: "About 130 km predicted range at full load, within 8.15% of the field test",
+    keywords: ["Simulink powertrain model", "EKF SOC estimation", "Range estimation", "Field-test correlation"],
     preview: { type: "slides", alt: "Model layout, measured and simulated motor current, and road gradient", items: [
       { src: "assets/img/ev3w-model-layout.webp" },
       { src: "assets/img/ev3w-current-correlation.webp" },
       { src: "assets/img/ev3w-gradient.webp" }
     ] },
-    tags: ["Simulink", "EKF", "Field correlation"],
     meta: [
       ["Type", "Simulation and field-test correlation"],
-      ["Context", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
+      ["Where", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
       ["Tools", "MATLAB, Simulink, VBOX, HIOKI"]
     ],
     overview: "Drivers of electric delivery three-wheelers need to know how far they can go on a charge, and engineers need a model they can trust before building prototypes.",
@@ -364,56 +675,13 @@ window.PROJECTS = [
       "Correlation errors: range 8.15%, speed 8.62%, voltage drop 10.12%, motor current 22.76%."
     ],
     role: "My undergraduate thesis, done during my powertrain internship at Stiger EV: I built the model, implemented the EKF and correlated the results with test data.",
-    next: "Current correlation was limited by instrument noise and the lack of a regenerative-braking model.",
+    next: "Current correlation was limited by instrument noise and the lack of a regenerative-braking model; adding regeneration and cleaner current logging are the next steps.",
     media: [
       { type: "image", src: "assets/img/ev3w-model-layout.webp", caption: "Model layout.", alt: "Block layout of the vehicle model" },
       { type: "image", src: "assets/img/ev3w-current-correlation.webp", caption: "Simulated (yellow) and measured (blue) motor current.", alt: "Overlaid current traces" },
       { type: "image", src: "assets/img/ev3w-gradient.webp", caption: "Road gradient from the VBOX recording.", alt: "Gradient over time" }
     ],
-    todo: []
-  },
-
-  /* ---------------------------------------------------------------------- */
-  {
-    id: "battery-fault-diagnosis",
-    area: "powertrain",
-    label: "Clemson University",
-    title: "Observer-Based Battery Fault Diagnosis",
-    summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
-    result: "All three observable faults detected and isolated, with no misses",
-    preview: { type: "slides", alt: "Residuals with thresholds, fault logic and detection time", items: [
-      { src: "assets/img/battery-faultfree-residuals.webp" },
-      { src: "assets/img/battery-fan-fault-logic.webp" },
-      { src: "assets/img/battery-detection-vs-current.webp" }
-    ] },
-    tags: ["Fault diagnosis", "Observer", "BMS"],
-    meta: [
-      ["Type", "Simulation"],
-      ["Team", "Srujan Kulkarni, Abhay Harinarayanan, Grant C. Harley, Abdalrazeq Abu Al Kas"],
-      ["Tools", "MATLAB, Simulink"]
-    ],
-    overview: "A battery management system depends on current, voltage and temperature sensors. Faults must be caught quickly without false alarms from normal load swings and model error.",
-    highlights: [
-      { icon: "waves", title: "Observer residuals", text: "A copy of the electro-thermal model runs beside the plant; residuals compare measured and estimated voltage and temperatures." },
-      { icon: "bell", title: "Quantile thresholds", text: "Thresholds are the 99.8–99.9% quantiles of residuals from a long fault-free run, which absorbs a known SOC disturbance." },
-      { icon: "alert", title: "Fault isolation", text: "A small logic block maps the alarm pattern to a fault, tested across current levels from 0.5× to 2× nominal." }
-    ],
-    figures: [
-      { value: "0–7 s", label: "detection, voltage and temperature sensor faults" },
-      { value: "53–95 s", label: "detection, cooling-fan fault" }
-    ],
-    results: [
-      "All three observable faults were detected and correctly isolated, with no misses.",
-      "The current-sensor fault is effectively unobservable with this sensor set (signal-to-noise below 0.7), so the scheme does not claim to detect it."
-    ],
-    role: "",
-    next: "Next steps in the report: a Kalman-filter observer, scheduled thresholds and persistence logic to cut isolated false alarms.",
-    media: [
-      { type: "image", src: "assets/img/battery-faultfree-residuals.webp", caption: "Fault-free residuals with quantile thresholds.", alt: "Residual time series with thresholds" },
-      { type: "image", src: "assets/img/battery-fan-fault-logic.webp", caption: "Fault logic during the fan fault (grey band: true fault window).", alt: "Fault ID over time" },
-      { type: "image", src: "assets/img/battery-detection-vs-current.webp", caption: "Detection time against current scaling.", alt: "Detection time versus current scale" }
-    ],
-    todo: ["Add your part of this team project."]
+    todo: ["The thesis PDF is not linked because it holds Stiger EV test data; add report: 'assets/docs/...' if the company is fine with it."]
   }
 
 ];

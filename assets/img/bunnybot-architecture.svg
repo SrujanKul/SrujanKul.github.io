@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 938" style="font-family:'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6672"/></marker></defs>
+<rect width="1100" height="938" fill="#ffffff"/>
+<text x="30" y="40" font-size="20" font-weight="800" fill="#1d2633">Hardware architecture</text>
+<rect x="30" y="110" width="170" height="96" rx="12" fill="#e7f5ee" stroke="#2f9e44" stroke-width="2"/>
+<text x="115.0" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">IMU · GY-87</text>
+<text x="115.0" y="160" text-anchor="middle" font-size="14.5" fill="#3d4754">MPU6050 accel + gyro</text>
+<rect x="270" y="70" width="430" height="190" rx="14" fill="#fdecef" stroke="#c2255c" stroke-width="2"/>
+<text x="485" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">Raspberry Pi 3B+ · ROS Noetic</text>
+<rect x="290" y="112" width="185" height="128" rx="12" fill="#fff" stroke="#e3a4b8" stroke-width="2"/>
+<text x="382.5" y="138" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d2633">Balance node</text>
+<text x="382.5" y="162" text-anchor="middle" font-size="14.5" fill="#3d4754">complementary filter</text>
+<text x="382.5" y="182" text-anchor="middle" font-size="14.5" fill="#3d4754">LQR at 150 Hz,</text>
+<text x="382.5" y="202" text-anchor="middle" font-size="14.5" fill="#3d4754">gains scheduled</text>
+<text x="382.5" y="222" text-anchor="middle" font-size="14.5" fill="#3d4754">on height</text>
+<rect x="495" y="112" width="185" height="128" rx="12" fill="#fff" stroke="#e3a4b8" stroke-width="2"/>
+<text x="587.5" y="138" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d2633">Height node</text>
+<text x="587.5" y="162" text-anchor="middle" font-size="14.5" fill="#3d4754">desired height</text>
+<text x="587.5" y="182" text-anchor="middle" font-size="14.5" fill="#3d4754">→ hip-motor angle</text>
+<path d="M200 158 L288 158" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="244" y="150" text-anchor="middle" font-size="13.5" font-weight="600" fill="#5b6672">I²C</text>
+<rect x="270" y="340" width="200" height="96" rx="12" fill="#fff4e0" stroke="#f08c00" stroke-width="2"/>
+<text x="370.0" y="366" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">Arduino Nano 1</text>
+<text x="370.0" y="390" text-anchor="middle" font-size="14.5" fill="#3d4754">wheel node</text>
+<rect x="500" y="340" width="200" height="96" rx="12" fill="#fff4e0" stroke="#f08c00" stroke-width="2"/>
+<text x="600.0" y="366" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">Arduino Nano 2</text>
+<text x="600.0" y="390" text-anchor="middle" font-size="14.5" fill="#3d4754">hip node · PID on angle</text>
+<path d="M370 262 L370 338" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="380" y="305" text-anchor="start" font-size="13.5" font-weight="600" fill="#5b6672">UART · rosserial</text>
+<path d="M600 262 L600 338" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="610" y="305" text-anchor="start" font-size="13.5" font-weight="600" fill="#5b6672">UART · rosserial</text>
+<rect x="240" y="500" width="260" height="96" rx="12" fill="#e8f1fb" stroke="#1c7ed6" stroke-width="2"/>
+<text x="370.0" y="526" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">2 × wheel motors</text>
+<text x="370.0" y="550" text-anchor="middle" font-size="14.5" fill="#3d4754">Nidec 24H brushless,</text>
+<text x="370.0" y="570" text-anchor="middle" font-size="14.5" fill="#3d4754">100 CPR encoder</text>
+<rect x="530" y="500" width="200" height="96" rx="12" fill="#e8f1fb" stroke="#1c7ed6" stroke-width="2"/>
+<text x="630.0" y="526" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">2 × Hercules</text>
+<text x="630.0" y="550" text-anchor="middle" font-size="14.5" fill="#3d4754">motor drivers (30 A)</text>
+<rect x="780" y="500" width="260" height="96" rx="12" fill="#e8f1fb" stroke="#1c7ed6" stroke-width="2"/>
+<text x="910.0" y="526" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">2 × hip motors</text>
+<text x="910.0" y="550" text-anchor="middle" font-size="14.5" fill="#3d4754">RHINO 12 V DC,</text>
+<text x="910.0" y="570" text-anchor="middle" font-size="14.5" fill="#3d4754">quad encoder</text>
+<path d="M320 438 L320 498" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="310" y="474" text-anchor="end" font-size="13.5" font-weight="600" fill="#5b6672">PWM, dir, brake</text>
+<path d="M420 498 L420 440" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="430" y="474" text-anchor="start" font-size="13.5" font-weight="600" fill="#5b6672">encoders</text>
+<path d="M615 438 L615 498" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="625" y="474" text-anchor="start" font-size="13.5" font-weight="600" fill="#5b6672">PWM, IN1/IN2</text>
+<path d="M732 548 L778 548" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M910 498 L910 400 L702 400" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="900" y="392" text-anchor="end" font-size="13.5" font-weight="600" fill="#5b6672">encoders</text>
+<rect x="780" y="110" width="260" height="96" rx="12" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/>
+<text x="910.0" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2633">Battery</text>
+<text x="910.0" y="160" text-anchor="middle" font-size="14.5" fill="#3d4754">powers motors and drivers</text>
+<path d="M910 208 L910 300 L1060 300 L1060 640 L370 640 L370 598" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M1060 640 L630 640 L630 598" stroke="#5b6672" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="1052" y="460" text-anchor="end" font-size="13.5" font-weight="600" fill="#5b6672" transform="rotate(-90 1052 460)">motor power</text>
+<text x="30" y="680" font-size="20" font-weight="800" fill="#1d2633"></text>
+<line x1="30" y1="668" x2="1070" y2="668" stroke="#dfe4ea" stroke-width="2"/>
+<g transform="translate(0 680)"><text x="30" y="28" font-size="20" font-weight="800" fill="#1d2633">Pin connections</text><text x="30" y="66" font-size="16.5" font-weight="700" fill="#1d2633">Arduino Nano 1 → wheel motors</text><rect x="30" y="78" width="370" height="210" rx="8" fill="#fff" stroke="#c9d1da"/><rect x="30" y="78" width="370" height="30" rx="8" fill="#eef2f6"/><text x="42" y="98" font-size="13" font-weight="700" fill="#3d4754" letter-spacing=".04em">SIGNAL</text><text x="192" y="98" font-size="13" font-weight="700" fill="#3d4754" letter-spacing=".04em">LEFT</text><text x="302" y="98" font-size="13" font-weight="700" fill="#3d4754" letter-spacing=".04em">RIGHT</text><line x1="30" y1="108" x2="400" y2="108" stroke="#dfe4ea"/><text x="42" y="128" font-size="15" font-weight="600" fill="#2b3440">Brake</text><text x="192" y="128" font-size="15"  fill="#2b3440">D11</text><text x="302" y="128" font-size="15"  fill="#2b3440">D12</text><line x1="30" y1="138" x2="400" y2="138" stroke="#dfe4ea"/><text x="42" y="158" font-size="15" font-weight="600" fill="#2b3440">PWM</text><text x="192" y="158" font-size="15"  fill="#2b3440">D9</text><text x="302" y="158" font-size="15"  fill="#2b3440">D10</text><line x1="30" y1="168" x2="400" y2="168" stroke="#dfe4ea"/><text x="42" y="188" font-size="15" font-weight="600" fill="#2b3440">Direction</text><text x="192" y="188" font-size="15"  fill="#2b3440">D4</text><text x="302" y="188" font-size="15"  fill="#2b3440">D7</text><line x1="30" y1="198" x2="400" y2="198" stroke="#dfe4ea"/><text x="42" y="218" font-size="15" font-weight="600" fill="#2b3440">Encoder A</text><text x="192" y="218" font-size="15"  fill="#2b3440">D2</text><text x="302" y="218" font-size="15"  fill="#2b3440">D3</text><line x1="30" y1="228" x2="400" y2="228" stroke="#dfe4ea"/><text x="42" y="248" font-size="15" font-weight="600" fill="#2b3440">Encoder B</text><text x="192" y="248" font-size="15"  fill="#2b3440">D5</text><text x="302" y="248" font-size="15"  fill="#2b3440">D6</text><line x1="30" y1="258" x2="400" y2="258" stroke="#dfe4ea"/><text x="42" y="278" font-size="15" font-weight="600" fill="#2b3440">Vcc / GND</text><text x="192" y="278" font-size="15"  fill="#2b3440">battery</text><text x="302" y="278" font-size="15"  fill="#2b3440">battery</text><text x="420" y="66" font-size="16.5" font-weight="700" fill="#1d2633">Arduino Nano 2 → hip motor drivers</text><rect x="420" y="78" width="370" height="210" rx="8" fill="#fff" stroke="#c9d1da"/><rect x="420" y="78" width="370" height="30" rx="8" fill="#eef2f6"/><text x="432" y="98" font-size="13" font-weight="700" fill="#3d4754" letter-spacing=".04em">SIGNAL</text><text x="582" y="98" font-size="13" font-weight="700" fill="#3d4754" letter-spacing=".04em">LEFT</text><text x="692" y="98" font-size="13" font-weight="700" fill="#3d4754" letter-spacing=".04em">RIGHT</text><line x1="420" y1="108" x2="790" y2="108" stroke="#dfe4ea"/><text x="432" y="128" font-size="15" font-weight="600" fill="#2b3440">IN1</text><text x="582" y="128" font-size="15"  fill="#2b3440">D11</text><text x="692" y="128" font-size="15"  fill="#2b3440">D12</text><line x1="420" y1="138" x2="790" y2="138" stroke="#dfe4ea"/><text x="432" y="158" font-size="15" font-weight="600" fill="#2b3440">IN2</text><text x="582" y="158" font-size="15"  fill="#2b3440">D4</text><text x="692" y="158" font-size="15"  fill="#2b3440">D7</text><line x1="420" y1="168" x2="790" y2="168" stroke="#dfe4ea"/><text x="432" y="188" font-size="15" font-weight="600" fill="#2b3440">PWM</text><text x="582" y="188" font-size="15"  fill="#2b3440">D9</text><text x="692" y="188" font-size="15"  fill="#2b3440">D10</text><line x1="420" y1="198" x2="790" y2="198" stroke="#dfe4ea"/><text x="432" y="218" font-size="15" font-weight="600" fill="#2b3440">Encoder A</text><text x="582" y="218" font-size="15"  fill="#2b3440">D2</text><text x="692" y="218" font-size="15"  fill="#2b3440">D3</text><line x1="420" y1="228" x2="790" y2="228" stroke="#dfe4ea"/><text x="432" y="248" font-size="15" font-weight="600" fill="#2b3440">Encoder B</text><text x="582" y="248" font-size="15"  fill="#2b3440">D5</text><text x="692" y="248" font-size="15"  fill="#2b3440">D6</text><line x1="420" y1="258" x2="790" y2="258" stroke="#dfe4ea"/><text x="432" y="278" font-size="15" font-weight="600" fill="#2b3440">Vcc / GND</text><text x="582" y="278" font-size="15"  fill="#2b3440">battery</text><text x="692" y="278" font-size="15"  fill="#2b3440">battery</text></g>
+</svg>

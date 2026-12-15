@@ -12,6 +12,9 @@
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // **bold**, !!bold in accent colour!!  (applied after escaping)
+  const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/!!(.+?)!!/g, '<strong class="hl">$1</strong>')
+    .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
   const url = u => { const s = String(u || "").trim(); return /^javascript:/i.test(s) ? "#" : s; };
   const area = k => AREAS[k] || { name: "", color: "#888" };
   const todo = (items, title) => draft && items && items.length
@@ -30,7 +33,7 @@
   document.title = S.name || "Portfolio";
   $("brand").textContent = S.name || "";
   $("name").textContent = S.name || "";
-  $("tagline").textContent = S.tagline || "";
+  $("tagline").innerHTML = rich(S.tagline || "");
   const ICONS = {
     racecar: `<g class="a-car" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 15.5h2.7M9.8 15.5h4.9M19.3 15.5h2.2v-2l-4-1.5-2-2.6h-3l-1.5 2.6H6.5l-2-2.2H2.5v3.7"/><circle cx="7.5" cy="16" r="2.3"/><circle cx="17" cy="16" r="2.3"/><path d="M1.5 8.5h3.5"/></g>`,
     soccer: `<g class="a-spin" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 7.6V3.2M15.4 10.1l4.2-1.5M14.1 14.1l2.6 3.6M9.9 14.1l-2.6 3.6M8.6 10.1L4.4 8.6"/></g>`,
@@ -41,7 +44,7 @@
   const ICON_COL = { racecar: "#e03131", soccer: "#0e8a7d", football: "#b5651d", plane: "#1c7ed6", mountain: "#f08c00" };
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
   const TIGERS = `<img class="paw-inline" src="assets/img/clemson-paw.png" alt="Clemson paw" width="22" height="21">`;
-  $("about-body").innerHTML = (S.about || []).map(t => `<p>${esc(t).replace("{go-tigers}", TIGERS)}</p>`).join("")
+  $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
     + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");
@@ -136,6 +139,12 @@
       }).catch(() => { el.innerHTML = `<p class="dg-fail">Diagram could not be loaded.</p>`; });
     }
   }
+  function mountAnims(root) {
+    for (const el of root.querySelectorAll("[data-anim]:not([data-ready])")) {
+      const f = (window.ANIMS || {})[el.dataset.anim]; if (!f) continue;
+      el.dataset.ready = "1"; f(el, { compact: el.classList.contains("compact"), reduce });
+    }
+  }
   const modeList = m => (m.modes || []).map(x => x.id).join(",");
 
   /* ---------- project list ---------- */
@@ -143,12 +152,14 @@
     if (!m) return `<div class="frame text"><b>—</b></div>`;
     if (m.type === "diagram") return `<div class="frame diagram compact ${extra || ""}" data-dg="${esc(m.src)}"${m.modes ? ` data-modes="${esc(modeList(m))}"` : ""} role="img" aria-label="${esc(m.alt || "")}"></div>`;
     if (m.type === "slides") return `<div class="frame slides ${extra || ""}" role="img" aria-label="${esc(m.alt || "")}">${m.items.map((x, k) => `<img class="${x.fit === "cover" ? "cover" : "plot"}${k ? "" : " on"}" src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>`;
+    if (m.type === "anim") return `<div class="frame anim compact ${extra || ""}" data-anim="${esc(m.name)}" role="img" aria-label="${esc(m.alt || "")}"></div>`;
     if (m.type === "text") return `<div class="frame text"><b>${esc(m.text)}</b>${m.sub ? `<span>${esc(m.sub)}</span>` : ""}</div>`;
     if (m.type === "video") return `<div class="frame cover ${extra || ""}"><video class="loop" muted loop playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.alt || "")}" src="${esc(m.src)}"></video></div>`;
     const cover = m.fit === "cover" || m.type === "gif";
     return `<div class="frame ${cover ? "cover" : "plot"} ${extra || ""}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`;
   };
-  const tags = p => p.tags && p.tags.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
+  const kws = p => p.keywords || p.tags || [];
+  const tags = p => kws(p).length ? `<ul class="tags">${kws(p).map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
   const card = p => `<article class="pcard" id="pc-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
       <a class="pmedia" href="#${esc(p.id)}" tabindex="-1" aria-hidden="true">${frame(p.preview)}</a>
       <div class="pbody">
@@ -163,12 +174,20 @@
   const usedAreas = Object.keys(AREAS).filter(k => P.some(p => p.area === k));
   $("filters").innerHTML = [`<button type="button" class="chip" data-a="all">All</button>`]
     .concat(usedAreas.map(k => `<button type="button" class="chip" data-a="${esc(k)}"><span class="dot" style="--c:${esc(AREAS[k].color)}"></span>${esc(AREAS[k].name)}</button>`)).join("");
+  const GROUPS = S.projectGroups || [{ id: "sim", name: "Software simulation" }, { id: "hw", name: "Hardware validation" }];
+  const GICON = { sim: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>', hw: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>' };
   const renderList = () => {
     const show = P.filter(p => filter === "all" || p.area === filter);
-    $("featured").innerHTML = show.map(card).join("");
+    $("featured").innerHTML = GROUPS.map(g => {
+      const ps = show.filter(p => (p.group || GROUPS[0].id) === g.id);
+      return ps.length ? `<div class="pgroup" id="grp-${esc(g.id)}">
+          <div class="pgroup-h"><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${GICON[g.id] || ""}</svg></span><h3>${esc(g.name)}</h3><span class="g-n">${ps.length} project${ps.length === 1 ? "" : "s"}</span></div>
+          ${g.sub ? `<p class="g-sub">${esc(g.sub)}</p>` : ""}
+          <div class="pgrid">${ps.map(card).join("")}</div></div>` : "";
+    }).join("");
     if (!show.length) $("featured").innerHTML = `<p class="empty">No projects in this area yet.</p>`;
     for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(b.dataset.a === filter));
-    watchLoops(); mountDiagrams(document); watchSlides(); revealItems();
+    watchLoops(); mountDiagrams(document); mountAnims(document); watchSlides(); revealItems();
   };
   $("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.a; renderList(); } });
 
@@ -187,7 +206,7 @@
   }), { threshold: 0.12 }) : null;
   function revealItems() {
     const items = document.querySelectorAll("#featured .pcard");
-    items.forEach((el, k) => { if (!itemIO) return; el.classList.add("rise"); el.style.setProperty("--i", k % 2); itemIO.observe(el); });
+    items.forEach((el, k) => { if (!itemIO) return; el.classList.add("rise"); el.style.setProperty("--i", [...el.parentElement.children].indexOf(el) % 3); itemIO.observe(el); });
   }
 
   /* looping previews play only while on screen, never with reduced motion */
@@ -269,45 +288,66 @@
   const page = $("page"), body = $("p-body");
   let cur = -1, back = null;
   const pageMedia = (m, big) => {
-    if (m.type === "video") return `<figure class="${big ? "hero-media" : ""}"><div class="frame cover" style="aspect-ratio:16/9"><video controls preload="metadata" playsinline ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.alt || m.caption || "Project video")}" src="${esc(m.src)}"></video></div>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`;
+    if (m.type === "video") return `<figure class="${big ? "hero-media" : ""}"><div class="frame cover" style="aspect-ratio:16/9"><video controls preload="metadata" playsinline ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.alt || m.caption || "Project video")}" src="${esc(m.src)}"></video></div>${m.caption ? `<figcaption>${rich(m.caption)}</figcaption>` : ""}</figure>`;
     const inner = m.type === "gif"
       ? `<div class="frame cover"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`
       : `<button type="button" class="zoom" data-src="${esc(m.src)}" data-cap="${esc(m.caption || "")}" aria-label="Enlarge: ${esc(m.alt || m.caption || "")}"><div class="frame ${m.fit === "cover" ? "cover" : "plot"}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div></button>`;
-    return `<figure class="${big ? "hero-media" : ""}">${inner}${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`;
+    return `<figure class="${big ? "hero-media" : ""}"${m.max ? ` style="max-width:${esc(m.max)}px"` : ""}>${inner}${m.caption ? `<figcaption>${rich(m.caption)}</figcaption>` : ""}</figure>`;
   };
+  // equations: _{..} subscript, ^{..} superscript (after escaping)
+  const math = t => esc(t).replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
+  const paras = t => (Array.isArray(t) ? t : [t]).filter(Boolean).map(x => `<p>${rich(x)}</p>`).join("");
+  const bullets = b => b && b.length ? `<ul>${b.map(x => `<li>${rich(x)}</li>`).join("")}</ul>` : "";
+  const eqs = e => e && e.length ? `<div class="eqs">${e.map(x => Array.isArray(x)
+      ? `<div class="eq"><span class="eq-k">${esc(x[0])}</span><span class="eq-v">${math(x[1])}</span></div>`
+      : `<div class="eq"><span class="eq-v">${math(x)}</span></div>`).join("")}</div>` : "";
+  const table = t => t && t.rows ? `<div class="tbl"><table>${t.head ? `<thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>` : ""}<tbody>${t.rows.map(r => `<tr>${r.map((c, k) => k ? `<td>${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>${t.note ? `<p class="tbl-note">${rich(t.note)}</p>` : ""}</div>` : "";
+  const fig = m => m ? `<div class="sec-fig">${pageMedia(m, false)}</div>` : "";
+  const heroOf = p => p.hero || (p.preview && (p.preview.type === "diagram" || p.preview.type === "anim") ? p.preview : null);
+  const heroHtml = h => h.type === "anim"
+    ? `<figure class="hero-media anim-hero"><div class="frame anim" data-anim="${esc(h.name)}" role="img" aria-label="${esc(h.alt || "")}"></div>${h.caption ? `<figcaption>${esc(h.caption)}</figcaption>` : ""}</figure>`
+    : `<figure class="hero-media dg-hero">${h.modes ? `<div class="dg-modes" role="group" aria-label="${esc(h.modesLabel || "Mode")}">${h.modes.map(x => `<button type="button" data-m="${esc(x.id)}" style="--c:${esc(x.color)}" aria-pressed="false"><span class="dot"></span>${esc(x.label)}</button>`).join("")}</div>` : ""}
+          <div class="frame diagram" data-dg="${esc(h.src)}"${h.modes ? ` data-modes="${esc(modeList(h))}"` : ""} role="img" aria-label="${esc(h.alt || "")}"></div>
+          ${h.caption ? `<figcaption>${esc(h.caption)}</figcaption>` : ""}</figure>`;
   const render = i => {
-    const p = P[i], media = (p.media || []).slice(0, 4);
-    const dg = p.preview && p.preview.type === "diagram" ? p.preview : null;
-    const figs = dg ? media : media.slice(1);
-    const hero = dg
-      ? `<figure class="hero-media dg-hero">${dg.modes ? `<div class="dg-modes" role="group" aria-label="${esc(dg.modesLabel || "Mode")}">${dg.modes.map(x => `<button type="button" data-m="${esc(x.id)}" style="--c:${esc(x.color)}" aria-pressed="false"><span class="dot"></span>${esc(x.label)}</button>`).join("")}</div>` : ""}
-          <div class="frame diagram" data-dg="${esc(dg.src)}"${dg.modes ? ` data-modes="${esc(modeList(dg))}"` : ""} role="img" aria-label="${esc(dg.alt || "")}"></div>
-          ${dg.caption ? `<figcaption>${esc(dg.caption)}</figcaption>` : ""}</figure>`
-      : (media.length ? pageMedia(media[0], true) : (draft ? `<div class="todo"><b>No figures yet.</b>Add 3–4 images, a GIF or a short video under media.</div>` : ""));
+    const p = P[i], media = p.media || [];
+    const h = heroOf(p);
+    // figures placed inside sections are not repeated in the gallery
+    const placed = new Set([p.howMedia, p.resultMedia, ...(p.sections || []).map(s => s.media)].filter(Boolean).map(x => x.src));
+    const pool = media.filter(x => !placed.has(x.src));
+    const figs = h ? pool : pool.slice(1);
+    const hero = h ? heroHtml(h)
+      : (pool.length ? pageMedia(pool[0], true) : (draft ? `<div class="todo"><b>No figures yet.</b>Add 3–4 images, a GIF or a short video under media.</div>` : ""));
     const prev = P[i - 1], next = P[i + 1];
+    const kw = kws(p);
+    const role = p.role || p.roleBullets ? `${paras(p.role)}${bullets(p.roleBullets)}` : "";
     body.innerHTML = `
       ${label(p)}
       <h2 id="p-title" tabindex="-1">${esc(p.title)}</h2>
-      ${p.meta && p.meta.length ? `<dl class="meta">${p.meta.map(m => `<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}</dl>` : ""}
+      ${kw.length ? `<ul class="kw" aria-label="Key topics">${kw.map((k, n) => `<li style="--d:${120 + n * 140}ms">${esc(k)}</li>`).join("")}</ul>` : ""}
+      ${(p.meta && p.meta.length) || p.report ? `<div class="meta-row">${p.meta && p.meta.length ? `<dl class="meta">${p.meta.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>` : ""}
+        ${p.report ? `<a class="pill report-btn" href="${esc(p.report)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)</a>` : ""}</div>` : ""}
       ${todo(p.todo)}
-      <p class="lede">${esc(p.overview || p.summary)}</p>
+      <div class="lede">${paras(p.overview || p.summary)}</div>
       ${hero}
-      ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><ol class="ideas" style="--a:${esc(area(p.area).color)}">${p.highlights.map((h, k) => `<li><span class="step-ic">${STEP[h.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP[h.icon]}</svg>` : ""}<i>${k + 1}</i></span><b>${esc(h.title)}</b><p>${esc(h.text)}</p></li>`).join("")}</ol></section>` : ""}
-      ${p.tech && p.tech.length ? `<section class="p-sec"><h3>Under the hood</h3><dl class="tech">${p.tech.map(t => `<div><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join("")}</dl></section>` : ""}
-      ${(p.figures && p.figures.length) || (p.results && p.results.length) ? `<section class="p-sec"><h3>Results</h3>
+      ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><ol class="ideas" style="--a:${esc(area(p.area).color)}">${p.highlights.map((x, k) => `<li><span class="step-ic">${STEP[x.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP[x.icon]}</svg>` : ""}<i>${k + 1}</i></span><b>${esc(x.title)}</b><p>${rich(x.text)}</p></li>`).join("")}</ol>${fig(p.howMedia)}</section>` : ""}
+      ${(p.sections || []).map(s => `<section class="p-sec">${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<div class="sec-body${s.media && s.side ? " side" : ""}"><div class="sec-text">${paras(s.text)}${eqs(s.eq)}${bullets(s.bullets)}${table(s.table)}</div>${fig(s.media)}</div></section>`).join("")}
+      ${p.tech && p.tech.length ? `<section class="p-sec"><h3>Under the hood</h3><dl class="tech">${p.tech.map((t, k) => `<div style="--t:var(--t${k % 5})"><dt>${esc(t[0])}</dt><dd>${math(t[1])}</dd></div>`).join("")}</dl></section>` : ""}
+      ${(p.figures && p.figures.length) || (p.results && p.results.length) || p.table || p.resultMedia ? `<section class="p-sec"><h3>Results</h3>
         ${p.figures && p.figures.length ? `<div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}
-        ${p.results && p.results.length ? `<ul>${p.results.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}</section>` : ""}
-      ${p.role ? `<section class="p-sec"><h3>My role</h3><p>${esc(p.role)}</p></section>`
+        ${[].concat(p.table || []).map(table).join("")}
+        ${p.resultSide && p.resultMedia ? `<div class="sec-body side"><div class="sec-text">${bullets(p.results)}</div>${fig(p.resultMedia)}</div>` : `${fig(p.resultMedia)}${bullets(p.results)}`}</section>` : ""}
+      ${role ? `<section class="p-sec role"><h3>My role</h3>${role}</section>`
         : (draft ? `<section class="p-sec"><h3>My role</h3><div class="todo"><b>Not stated in the source material.</b>Add it as role in data/projects.js.</div></section>` : "")}
-      ${p.next ? `<section class="p-sec"><h3>Limitations and next steps</h3><p class="muted">${esc(p.next)}</p></section>` : ""}
-      ${figs.length ? `<section class="p-sec"><h3>Figures</h3><div class="figs">${figs.map(m => pageMedia(m, false)).join("")}</div></section>` : ""}
+      ${p.next ? `<section class="p-sec"><h3>Next steps</h3>${paras(p.next)}</section>` : ""}
+      ${figs.length ? `<section class="p-sec"><h3>Figures</h3><div class="figs">${figs.map(x => pageMedia(x, false)).join("")}</div></section>` : ""}
       <nav class="next-nav" aria-label="Other projects">
         ${prev ? `<a class="pill" href="#${esc(prev.id)}">← ${esc(prev.title)}</a>` : "<span></span>"}
         ${next ? `<a class="pill" href="#${esc(next.id)}">${esc(next.title)} →</a>` : ""}
       </nav>`;
     $("p-name").textContent = p.title;
     body.style.setProperty("--a", area(p.area).color);
-    mountDiagrams(body);
+    mountDiagrams(body); mountAnims(body);
   };
   const open = id => {
     const i = P.findIndex(p => p.id === id); if (i < 0) return false;

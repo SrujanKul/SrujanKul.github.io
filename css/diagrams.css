@@ -97,3 +97,41 @@
 .dg-sk.play .il-pathTop{animation:ilpath .8s linear 5}
 @keyframes ilpath{to{stroke-dashoffset:-30}}
 [data-theme=dark] .il-chassis{fill:#28313b;stroke:#c3cad3}[data-theme=dark] .il-tyreTop{fill:#0b0e12;stroke:#7b8794;stroke-width:1.5}
+
+/* racing-line animation (js/anim-racing.js) */
+.frame.anim{aspect-ratio:1000/562;overflow:hidden}
+.rl{display:block;width:100%;height:100%;font-family:"Source Sans 3",system-ui,sans-serif;transition:opacity .2s}
+.rl path,.rl line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rl-road{stroke:#dfe4ea;stroke-linecap:butt}
+.rl-edge{stroke:#7a8693;stroke-width:2.5}
+.rl-mid{stroke:#fff;stroke-width:2;stroke-dasharray:12 14;opacity:.9}
+.rl-kerb-w{stroke:#fff;stroke-width:7;stroke-linecap:butt}
+.rl-kerb-r{stroke:#e03131;stroke-width:7;stroke-dasharray:9 9;stroke-linecap:butt}
+.rl-seg{stroke-width:5}
+.rl-cand{stroke:#8d98a5;stroke-width:2.2;stroke-dasharray:1 1;stroke-dashoffset:1}
+.rl-plan{stroke:#1d2738;stroke-width:4.2;stroke-dasharray:1 1;stroke-dashoffset:1}
+.rl-tip{fill:#1d2738;stroke:#fff;stroke-width:2;opacity:0}
+.rl-body{fill:#1d2738}
+.rl-wing{fill:#f56600}
+.rl-wheel{fill:#0b0e12}
+.rl.compact .rl-cand{stroke-width:3.4}
+.rl.compact .rl-plan{stroke-width:6}
+.rl.compact .rl-seg{stroke-width:7}
+.rl.compact .rl-tip{r:9px}
+.rl-panel{fill:rgba(255,255,255,.92);stroke:#d5dbe2}
+.rl-hud text{font-size:19px;font-weight:600;fill:#2b3440}
+.rl-hud .lg{stroke-dasharray:none;stroke-dashoffset:0}
+.rl-lgtrace{stroke-width:6}
+.rl-note{font-size:17px;font-weight:600;fill:#5b6672}
+[data-theme=dark] .rl-road{stroke:#2c353f}
+[data-theme=dark] .rl-edge{stroke:#8996a4}
+[data-theme=dark] .rl-mid{stroke:#4b5664}
+[data-theme=dark] .rl-kerb-w{stroke:#d8dde3}
+[data-theme=dark] .rl-cand{stroke:#7d8896}
+[data-theme=dark] .rl-plan,[data-theme=dark] .rl-tip,[data-theme=dark] .rl-body{stroke:#f1f3f6}
+[data-theme=dark] .rl-plan{stroke:#f1f3f6}
+[data-theme=dark] .rl-tip{fill:#f1f3f6;stroke:#1a2027}
+[data-theme=dark] .rl-body{fill:#e9edf2;stroke:none}
+[data-theme=dark] .rl-panel{fill:rgba(22,27,33,.92);stroke:#333d48}
+[data-theme=dark] .rl-hud text{fill:#dfe4ea}
+[data-theme=dark] .rl-note{fill:#9aa5b1}

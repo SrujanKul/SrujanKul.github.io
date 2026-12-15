@@ -4,7 +4,7 @@
    ========================================================================== */
 window.SITE = {
   name: "Srujan Kulkarni",
-  tagline: "Graduate student in Automotive Engineering at Clemson University (CU-ICAR)",
+  tagline: "Graduate student in Automotive Engineering at !!Clemson University (CU-ICAR)!!",
   location: "Greenville, South Carolina",
   headshot: "assets/img/headshot.webp",
 
@@ -17,16 +17,22 @@ window.SITE = {
   ],
 
   // About me: one short paragraph per line. Emojis are fine.
+  // **text** = bold, !!text!! = bold in Clemson orange, {go-tigers} = the paw
   about: [
-    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) {go-tigers}, where I work on vehicle dynamics and control 🚗. My research interests are vehicle controls, optimal control and model-based system design ⚙️",
-    "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune ⚡, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology 🤖"
+    "I'm a Master's student in Automotive Engineering at !!Clemson University (CU-ICAR)!! {go-tigers}. My research areas are **Vehicle Controls and Model-Based Analysis** and **Vehicle Dynamics and Powertrain Control Methods** ⚙️",
+    "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune ⚡, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology, India 🤖"
   ],
 
   // Current-info box under the About text (three cells side by side). Delete a line to hide it.
   facts: [
-    { icon: "🎓", k: "Currently", v: "M.S. at Clemson", sub: "CU-ICAR · graduating Aug 2027" },
-    { icon: "💼", k: "Previously", v: "TATA.ev, Pune", sub: "2 years in E&E product development" },
+    { icon: "🎓", k: "Currently", v: "MS in AuE at Clemson", sub: "Graduation in Aug 2027" },
+    { icon: "💼", k: "Previously", v: "Tata Motors, India", sub: "2 years of OEM experience" },
     { icon: "📍", k: "Based in", v: "Greenville, SC, USA" }
+  ],
+  // The two groups in the Projects section (projects pick one with group: "sim" | "hw")
+  projectGroups: [
+    { id: "sim", name: "Software simulation", sub: "Controllers and models developed and tested in simulation." },
+    { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware, or checked against real measurements." }
   ],
   openTo: "Open to full-time opportunities in the US",
 
