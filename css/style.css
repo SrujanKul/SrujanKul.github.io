@@ -392,10 +392,8 @@ figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}.pcard.rise{opacity:1;transform:none}}
 
 /* Go Tigers: inline in About, and on the CFB tile on hover */
-.tigers{display:inline-flex;align-items:center;gap:5px;padding:0 10px 0 6px;border-radius:999px;vertical-align:1px;white-space:nowrap;font-weight:700;font-size:.92em;
-  color:#c75000;background:color-mix(in srgb,#f56600 11%,var(--card));border:1px solid color-mix(in srgb,#f56600 40%,var(--card))}
-.tigers img{width:18px;height:auto;flex:none;max-width:none}
-[data-theme=dark] .tigers,[data-theme=dark] .interests .tip{color:#ff9a57}
+.paw-inline{display:inline-block;width:1.2em;height:auto;max-width:none;vertical-align:-.2em}
+[data-theme=dark] .interests .tip{color:#ff9a57}
 .interests li{position:relative}
 .interests .tip{position:absolute;left:50%;width:max-content;bottom:calc(100% + 10px);z-index:3;display:flex;align-items:center;gap:7px;white-space:nowrap;
   padding:6px 14px 6px 9px;border-radius:999px;background:var(--card);border:2px solid #f56600;color:#c75000;font-weight:800;font-size:15px;

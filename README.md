@@ -40,8 +40,7 @@ Edit `data/site.js`:
 - `facts`: the "current info" box under About me, shown as three cells side by
   side (`icon`, `k` label, `v` value, optional `sub` small grey line).
   `openTo`: the green availability line. Leave either empty to hide it.
-- `{go-tigers}` inside an `about` paragraph is replaced by the Clemson paw and
-  "Go Tigers!" pill. An interest with a `tip` (CFB) shows the paw and that text
+- `{go-tigers}` inside an `about` paragraph is replaced by the Clemson paw. An interest with a `tip` (CFB) shows the paw and that text
   when you hover over it.
 - `email`, `linkedin`, `github`, `resume`: anything left as `""` is hidden.
   For the résumé, copy the PDF into `assets/docs/` and set

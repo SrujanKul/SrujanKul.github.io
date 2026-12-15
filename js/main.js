@@ -38,7 +38,7 @@
   };
   const ICON_COL = { racecar: "#e03131", soccer: "#0e8a7d", football: "#b5651d", plane: "#1c7ed6", mountain: "#f08c00" };
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
-  const TIGERS = `<span class="tigers"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">Go Tigers!</span>`;
+  const TIGERS = `<img class="paw-inline" src="assets/img/clemson-paw.png" alt="Clemson paw" width="22" height="21">`;
   $("about-body").innerHTML = (S.about || []).map(t => `<p>${esc(t).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")

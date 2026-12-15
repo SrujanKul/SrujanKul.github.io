@@ -18,7 +18,7 @@ window.SITE = {
 
   // About me: one short paragraph per line. Emojis are fine.
   about: [
-    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) {go-tigers}, where I work on vehicle dynamics and control 🚗. My research interests are vehicle controls, optimal control and model-based system design ⚙️",
+    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) {go-tigers}, where I work on vehicle dynamics and control 🚗. My research interests are vehicle controls, optimal control and model-based system design ⚙️",
     "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune ⚡, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology 🤖"
   ],
 
