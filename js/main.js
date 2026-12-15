@@ -50,7 +50,8 @@
   $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
-    + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");
+  ;
+  $("interests").innerHTML = (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");
   $("links").innerHTML = links.join("");
   if (S.headshot) $("photo").src = S.headshot; else $("photo").closest("figure").remove();
 

@@ -35,13 +35,12 @@ window.SITE = {
     { id: "sim", name: "Software simulation", sub: "Controllers and models developed and tested in simulation." },
     { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware, or checked against real measurements." }
   ],
-  // "Selected results" under the photo: one number + one line each, from the résumé (each links to its project)
+  // "Selected results" under the photo: one number and one sentence each (each links to its project)
   highlights: [
-    { value: "91.2 s", label: "Monza lap, simulated NMPC", color: "#e03131", project: "nmpc-monza" },
-    { value: "75%", label: "lower peak sideslip, CarSim", color: "#f08c00", project: "yaw-stability-control" },
-    { value: "848 km", label: "hybrid range on FTP-75", color: "#1c7ed6", project: "hybrid-supervisory-control" },
-    { value: "40–70%", label: "NOx conversion, SCR MPC", color: "#0e8a7d", project: "urea-scr-dosing" },
-    { value: "10°", label: "tilt recovered on hardware", color: "#7048e8", project: "bunnybot" }
+    { value: "91.2 s", label: "Simulated lap of Monza by a nonlinear MPC that generates its own racing line.", color: "#e03131", project: "nmpc-monza" },
+    { value: "75%", label: "Reduction in peak sideslip at 100 km/h, achieved with MPC-based torque allocation.", color: "#f08c00", project: "yaw-stability-control" },
+    { value: "848 km", label: "Plug-in hybrid range on repeated FTP-75 cycles under rule-based supervisory control.", color: "#1c7ed6", project: "hybrid-supervisory-control" },
+    { value: "40–70%", label: "NOx conversion from LPV-MPC urea dosing, with ammonia slip held at 10 ppm.", color: "#0e8a7d", project: "urea-scr-dosing" }
   ],
   openTo: "Open to full-time opportunities in the US",
 
