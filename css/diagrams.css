@@ -81,3 +81,19 @@
 @keyframes ilspeed{to{transform:translateX(-10px);opacity:.4}}
 .dg-sk.play .il-roadline{animation:ilroad2 .45s linear 9}
 @keyframes ilroad2{to{transform:translateX(-60px)}}
+/* EV chassis (vehicle dynamics & powertrain) */
+.il-chassis{fill:#fff;stroke:#3e4c59;stroke-width:3}
+.il-tyreTop{fill:#2b3440}
+.il-axle{stroke:#9aa5b1;stroke-width:4;fill:none}
+.il-pathTop{stroke:var(--k,#e8590c);stroke-width:4;fill:none;stroke-dasharray:8 7;stroke-linecap:round}
+.il-pathHead{stroke:var(--k,#e8590c);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.il-yaw{stroke:var(--k,#e8590c);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.il-steer{transform:rotate(-16deg)}
+.dg-sk.play .il-steer{animation:ilsteer 1.4s ease-in-out 3 alternate}
+@keyframes ilsteer{from{transform:rotate(-16deg)}to{transform:rotate(12deg)}}
+.dg-sk.play .il-cell{animation:ilcell 1.2s ease-in-out 3}
+.dg-sk.play .il-cell1{animation-delay:.15s}.dg-sk.play .il-cell2{animation-delay:.3s}.dg-sk.play .il-cell3{animation-delay:.45s}
+@keyframes ilcell{50%{opacity:1;fill:#4dabf7}}
+.dg-sk.play .il-pathTop{animation:ilpath .8s linear 5}
+@keyframes ilpath{to{stroke-dashoffset:-30}}
+[data-theme=dark] .il-chassis{fill:#28313b;stroke:#c3cad3}[data-theme=dark] .il-tyreTop{fill:#0b0e12;stroke:#7b8794;stroke-width:1.5}

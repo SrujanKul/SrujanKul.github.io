@@ -38,10 +38,11 @@
   };
   const ICON_COL = { racecar: "#e03131", soccer: "#0e8a7d", football: "#b5651d", plane: "#1c7ed6", mountain: "#f08c00" };
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
-  $("about-body").innerHTML = (S.about || []).map(t => `<p>${esc(t)}</p>`).join("")
-    + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>` : "")
+  const TIGERS = `<span class="tigers"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">Go Tigers!</span>`;
+  $("about-body").innerHTML = (S.about || []).map(t => `<p>${esc(t).replace("{go-tigers}", TIGERS)}</p>`).join("")
+    + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
-    + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}">${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}</li>`).join("")}</ul></div>` : "");
+    + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");
   $("links").innerHTML = links.join("");
   if (S.headshot) $("photo").src = S.headshot; else $("photo").closest("figure").remove();
 
@@ -146,14 +147,12 @@
     return `<div class="frame ${cover ? "cover" : "plot"} ${extra || ""}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`;
   };
   const tags = p => p.tags && p.tags.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-  const result = p => p.result || (p.figures && p.figures.length ? `${p.figures[0].value} ${p.figures[0].label}` : "");
   const card = p => `<article class="pcard" id="pc-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
       <a class="pmedia" href="#${esc(p.id)}" tabindex="-1" aria-hidden="true">${frame(p.preview)}</a>
       <div class="pbody">
         ${label(p)}
         <h3><a href="#${esc(p.id)}">${esc(p.title)}</a></h3>
         <p class="psum">${esc(p.summary)}</p>
-        ${result(p) ? `<p class="result"><b>Result</b><span>${esc(result(p))}</span></p>` : ""}
         ${tags(p)}
         <a class="pill more-btn" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more <span aria-hidden="true">→</span></a>
       </div>
@@ -165,7 +164,6 @@
   const renderList = () => {
     const show = P.filter(p => filter === "all" || p.area === filter);
     $("featured").innerHTML = show.map(card).join("");
-    $("proj-count").textContent = `${show.length} project${show.length === 1 ? "" : "s"}`;
     if (!show.length) $("featured").innerHTML = `<p class="empty">No projects in this area yet.</p>`;
     for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(b.dataset.a === filter));
     watchLoops(); mountDiagrams(document); watchSlides(); revealItems();
@@ -199,8 +197,8 @@
 
   /* ---------- skills & contact ---------- */
   $("skill-list").innerHTML = SK.map(g => `<article class="sk" style="--k:${esc(g.color || "#5f6773")}">
-      ${g.img ? `<div class="sk-fig" data-dg="${esc(g.img)}" tabindex="0" aria-label="Play animation: ${esc(g.group)}"></div>` : ""}
-      <div class="sk-body"><h3>${esc(g.group)}</h3>
+      <div class="sk-head">${g.img ? `<div class="sk-fig" data-dg="${esc(g.img)}" tabindex="0" aria-label="Play animation: ${esc(g.group)}"></div>` : ""}<h3>${esc(g.group)}</h3></div>
+      <div class="sk-body">
       <ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div></article>`).join("");
   mountDiagrams($("skill-list"));
   const playSk = fig => {

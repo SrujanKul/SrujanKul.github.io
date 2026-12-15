@@ -12,21 +12,20 @@ window.SITE = {
   interests: [
     { label: "Soccer", icon: "soccer" },
     { label: "Formula 1", icon: "racecar" },
-    { label: "CFB", icon: "football" },
+    { label: "CFB", icon: "football", tip: "Go Tigers!" },
     { label: "Travel", icon: "plane" }
   ],
 
   // About me: one short paragraph per line. Emojis are fine.
   about: [
-    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) 🎓, where I work on vehicle dynamics and control 🚗. My research interests are vehicle controls, optimal control and model-based system design ⚙️",
+    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) {go-tigers}, where I work on vehicle dynamics and control 🚗. My research interests are vehicle controls, optimal control and model-based system design ⚙️",
     "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune ⚡, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology 🤖"
   ],
 
-  // Quick facts under the About text. Delete a line to hide it.
+  // Current-info box under the About text (three cells side by side). Delete a line to hide it.
   facts: [
-    { icon: "🎓", k: "Studying", v: "M.S. Automotive Engineering, Clemson CU-ICAR (Aug 2025 – Aug 2027)" },
-    { icon: "💼", k: "Industry", v: "2 years in E&E product development at TATA.ev" },
-    { icon: "🛠️", k: "Core tools", v: "MATLAB/Simulink · CarSim · GT-SUITE · Python" },
+    { icon: "🎓", k: "Currently", v: "M.S. at Clemson", sub: "CU-ICAR · graduating Aug 2027" },
+    { icon: "💼", k: "Previously", v: "TATA.ev, Pune", sub: "2 years in E&E product development" },
     { icon: "📍", k: "Based in", v: "Greenville, SC, USA" }
   ],
   openTo: "Open to full-time opportunities in the US",

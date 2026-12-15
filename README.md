@@ -37,9 +37,12 @@ portfolio-website/
 Edit `data/site.js`:
 
 - `tagline` and `about`: the line under your name and the About me paragraphs.
-- `facts`: the small fact box under About me (`icon`, `k` label, `v` value).
+- `facts`: the "current info" box under About me, shown as three cells side by
+  side (`icon`, `k` label, `v` value, optional `sub` small grey line).
   `openTo`: the green availability line. Leave either empty to hide it.
-  The "Go Tigers!" sticker on the photo is in `index.html` (`paw-badge`).
+- `{go-tigers}` inside an `about` paragraph is replaced by the Clemson paw and
+  "Go Tigers!" pill. An interest with a `tip` (CFB) shows the paw and that text
+  when you hover over it.
 - `email`, `linkedin`, `github`, `resume`: anything left as `""` is hidden.
   For the résumé, copy the PDF into `assets/docs/` and set
   `resume: "assets/docs/your-file.pdf"`. A Résumé button then appears in the
@@ -99,8 +102,8 @@ information is missing. **Set it to `false` before you share the site.**
 3. Give it a new `id` (lowercase letters, digits and hyphens).
 4. Fill in the fields. The list at the top of `projects.js` explains each one.
 5. All projects appear as cards in two columns, in the order of
-   `projects.js`. `result` is the one-line result shown on the card (if it is
-   missing, the first `figures` entry is used).
+   `projects.js`. `result` is a one-line summary of the outcome; it is kept in
+   the data but not shown on the cards.
 
 Keep `media` to 3–4 items. The first one is shown large at the top of the
 project page, and the rest appear under "Figures".
