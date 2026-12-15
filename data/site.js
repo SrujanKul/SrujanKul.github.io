@@ -35,11 +35,13 @@ window.SITE = {
     { id: "sim", name: "Software simulation", sub: "Controllers and models developed and tested in simulation." },
     { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware, or checked against real measurements." }
   ],
-  // Three results shown under the photo (each links to its project)
+  // "Selected results" under the photo: one number + one line each, from the résumé (each links to its project)
   highlights: [
-    { value: "1.8%", label: "from the offline optimal Monza lap", tag: "NMPC · simulation", project: "nmpc-monza" },
-    { value: "≈75%", label: "lower peak sideslip in a 100 km/h sine steer", tag: "Yaw control · CarSim", project: "yaw-stability-control" },
-    { value: "8.15%", label: "range error against on-road test data", tag: "EV model · field test", project: "ev-three-wheeler" }
+    { value: "91.2 s", label: "Monza lap, simulated NMPC", color: "#e03131", project: "nmpc-monza" },
+    { value: "75%", label: "lower peak sideslip, CarSim", color: "#f08c00", project: "yaw-stability-control" },
+    { value: "848 km", label: "hybrid range on FTP-75", color: "#1c7ed6", project: "hybrid-supervisory-control" },
+    { value: "40–70%", label: "NOx conversion, SCR MPC", color: "#0e8a7d", project: "urea-scr-dosing" },
+    { value: "10°", label: "tilt recovered on hardware", color: "#7048e8", project: "bunnybot" }
   ],
   openTo: "Open to full-time opportunities in the US",
 

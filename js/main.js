@@ -45,7 +45,7 @@
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
   const TIGERS = `<img class="paw-inline" src="assets/img/clemson-paw.png" alt="Clemson paw" width="22" height="21">`;
   const HL = S.highlights || [];
-  $("highlights").innerHTML = HL.length ? `<p class="rs-h">Selected results</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.tag)}</em></a>`).join("")}` : "";
+  $("highlights").innerHTML = HL.length ? `<p class="rs-h">Selected results</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}" style="--rc:${esc(x.color || "var(--accent)")}"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></a>`).join("")}` : "";
   if (!HL.length) $("highlights").hidden = true;
   $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")

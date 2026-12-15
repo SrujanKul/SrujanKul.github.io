@@ -39,8 +39,8 @@ Edit `data/site.js`:
 
 - `tagline` and `about`: the headline under your name and the About me
   paragraphs. `siteTitle` is the browser-tab title.
-- `highlights`: the three "Selected results" tiles under the photo (`value`,
-  `label`, `tag`, and the `project` id they open).
+- `highlights`: the "Selected results" rows under the photo: one number
+  (`value`), a short one-line `label`, a `color`, and the `project` id it opens.
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.
 - `facts`: the "current info" box under About me, shown as three cells side by
   side (`icon`, `k` label, `v` value, optional `sub` small grey line).
