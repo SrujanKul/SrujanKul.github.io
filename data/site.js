@@ -4,7 +4,8 @@
    ========================================================================== */
 window.SITE = {
   name: "Srujan Kulkarni",
-  tagline: "Graduate student in Automotive Engineering at !!Clemson University (CU-ICAR)!!",
+  tagline: "Vehicle Controls & Model-Based Development",
+  siteTitle: "Srujan Kulkarni – Vehicle Controls Engineer",   // browser tab title
   location: "Greenville, South Carolina",
   headshot: "assets/img/headshot.webp",
 
@@ -19,8 +20,8 @@ window.SITE = {
   // About me: one short paragraph per line. Emojis are fine.
   // **text** = bold, !!text!! = bold in Clemson orange, {go-tigers} = the paw
   about: [
-    "I'm a Master's student in Automotive Engineering at !!Clemson University (CU-ICAR)!! {go-tigers}. My research areas are **Vehicle Controls and Model-Based Analysis** and **Vehicle Dynamics and Powertrain Control Methods** ⚙️",
-    "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune ⚡, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology, India 🤖"
+    "I'm a Master's student in Automotive Engineering at !!Clemson University (CU\u2011ICAR)!!\u00a0{go-tigers}. I build vehicle and powertrain models and design the controllers and estimators that run on them. My research areas are **Vehicle Controls and Model-Based Analysis** and **Vehicle Dynamics and Powertrain Control Methods**.",
+    "Before Clemson, I spent **two years at Tata Motors** (TATA.ev, Pune) in E&E product development, integrating and validating ECUs for the **Harrier.ev**: CAN/LIN communication, diagnostics and End-of-Line testing. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology, India."
   ],
 
   // Current-info box under the About text (three cells side by side). Delete a line to hide it.
@@ -33,6 +34,12 @@ window.SITE = {
   projectGroups: [
     { id: "sim", name: "Software simulation", sub: "Controllers and models developed and tested in simulation." },
     { id: "hw", name: "Hardware validation", sub: "Built and tested on hardware, or checked against real measurements." }
+  ],
+  // Three results shown under the photo (each links to its project)
+  highlights: [
+    { value: "1.8%", label: "from the offline optimal Monza lap", tag: "NMPC · simulation", project: "nmpc-monza" },
+    { value: "≈75%", label: "lower peak sideslip in a 100 km/h sine steer", tag: "Yaw control · CarSim", project: "yaw-stability-control" },
+    { value: "8.15%", label: "range error against on-road test data", tag: "EV model · field test", project: "ev-three-wheeler" }
   ],
   openTo: "Open to full-time opportunities in the US",
 
@@ -98,8 +105,9 @@ window.JOURNEY = [
     ]
   },
   {
+    id: "tata",
     when: "Jul 2023 – Jul 2025",
-    title: "Product Development, E&E",
+    title: "Senior Manager, E&E Product Development",
     org: "TATA.ev (Tata Passenger Electric Mobility)",
     location: "Pune, India",
     brief: "ECU development and vehicle integration for the Harrier.ev.",
@@ -107,15 +115,15 @@ window.JOURNEY = [
     logoDark: true,
     color: "#0e8a7d",
     tags: ["CAN / LIN", "CANalyzer", "DTC analysis", "End-of-Line validation"],
-    roles: [
-      "Senior Manager – Product Development · Aug 2024 – Jul 2025",
-      "Graduate Engineer Trainee – Product Development · Jul 2023 – Jul 2024"
-    ],
-    details: [
-      "Managed ECU-development deliverables and vehicle-level integration for the Harrier.ev across supplier development, system integration, diagnostic validation and End-of-Line deployment.",
+    // always visible (no "Read more" needed), with the photo beside them
+    pinned: [
       "Led supplier-driven integration of Smart Access Smart Safety and Auto Park Assist with the platform E&E architecture, including CAN/LIN interfaces, feature dependencies and safety-critical integration requirements.",
       "Validated ECU communication and diagnostics during End-of-Line testing with CANalyzer: signal monitoring, frame analysis and DTC extraction.",
       "Diagnosed root causes including CAN bus-arbitration errors, missing parameter IDs, interface inconsistencies and calibration mismatches across body, chassis and powertrain ECUs."
+    ],
+    pinImage: true,
+    details: [
+      "Managed ECU-development deliverables and vehicle-level integration for the Harrier.ev across supplier development, system integration, diagnostic validation and End-of-Line deployment."
     ],
     image: "assets/img/tata-harrier-ev-launch.webp",
     imageAlt: "Srujan standing beside the Tata Harrier.ev at its launch event",
@@ -177,6 +185,36 @@ window.JOURNEY = [
     project: "project-manas-suas"
   }
 ];
+
+/* Skill chips that link to the projects using them ("exp:<id>" opens an Experience entry instead). */
+window.SKILL_LINKS = {
+  "MPC / NMPC": ["nmpc-monza", "yaw-stability-control", "urea-scr-dosing"],
+  "LQR": ["bunnybot"],
+  "PID": ["bunnybot"],
+  "State-space analysis": ["nmpc-monza", "urea-scr-dosing"],
+  "Extended Kalman filter (EKF)": ["urea-scr-dosing", "ev-three-wheeler"],
+  "Luenberger observer-based state estimation": ["battery-fault-diagnosis"],
+  "Sensor fusion": ["bunnybot", "ev-three-wheeler"],
+  "Bicycle & quarter-car models": ["nmpc-monza", "yaw-stability-control"],
+  "Tire model analysis (Pacejka)": ["nmpc-monza"],
+  "Ride & handling": ["yaw-stability-control"],
+  "Direct yaw-moment control": ["yaw-stability-control"],
+  "Hybrid powertrain modeling": ["hybrid-supervisory-control"],
+  "Engine & battery modeling and analysis": ["hybrid-supervisory-control", "ev-three-wheeler", "battery-fault-diagnosis"],
+  "Supervisory control": ["hybrid-supervisory-control"],
+  "MATLAB": ["nmpc-monza", "yaw-stability-control", "hybrid-supervisory-control", "urea-scr-dosing", "battery-fault-diagnosis", "rc-lane-keeping", "ev-three-wheeler"],
+  "Simulink": ["nmpc-monza", "yaw-stability-control", "hybrid-supervisory-control", "urea-scr-dosing", "battery-fault-diagnosis", "ev-three-wheeler"],
+  "CarSim": ["yaw-stability-control"],
+  "GT-SUITE": ["urea-scr-dosing"],
+  "Python": ["bunnybot"],
+  "ROS": ["bunnybot"],
+  "CAN / LIN": "exp:tata",
+  "DTC analysis": "exp:tata",
+  "End-of-Line validation": "exp:tata",
+  "CANalyzer": "exp:tata",
+  "VBOX": ["ev-three-wheeler"],
+  "HIOKI": ["ev-three-wheeler"]
+};
 
 /* Skills, grouped. */
 window.SKILLS = [

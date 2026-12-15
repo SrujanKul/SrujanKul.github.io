@@ -30,7 +30,7 @@
   if (S.resume) $("nav-resume").innerHTML = `<a href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>`;
 
   /* ---------- about ---------- */
-  document.title = S.name || "Portfolio";
+  document.title = S.siteTitle || S.name || "Portfolio";
   $("brand").textContent = S.name || "";
   $("name").textContent = S.name || "";
   $("tagline").innerHTML = rich(S.tagline || "");
@@ -44,7 +44,10 @@
   const ICON_COL = { racecar: "#e03131", soccer: "#0e8a7d", football: "#b5651d", plane: "#1c7ed6", mountain: "#f08c00" };
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
   const TIGERS = `<img class="paw-inline" src="assets/img/clemson-paw.png" alt="Clemson paw" width="22" height="21">`;
-  $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace("{go-tigers}", TIGERS)}</p>`).join("")
+  const HL = S.highlights || [];
+  $("highlights").innerHTML = HL.length ? `<p class="rs-h">Selected results</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}"><b>${esc(x.value)}</b><span>${esc(x.label)}</span><em>${esc(x.tag)}</em></a>`).join("")}` : "";
+  if (!HL.length) $("highlights").hidden = true;
+  $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("")
     + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
     + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");
@@ -54,12 +57,13 @@
   /* ---------- experience timeline ---------- */
   $("timeline").innerHTML = J.map((j, i) => {
     const proj = j.project && P.find(p => p.id === j.project);
-    const hasMore = (j.details && j.details.length) || (j.extras && j.extras.length) || j.image || j.roles || proj;
+    const hasMore = (j.details && j.details.length) || (j.extras && j.extras.length) || (j.image && !j.pinImage) || j.roles || proj;
+    const tfig = () => `<figure class="t-fig"><button type="button" data-src="${esc(j.image)}" data-cap="${esc(j.imageCaption || "")}" aria-label="Enlarge photo: ${esc(j.imageAlt || "")}"><img src="${esc(j.image)}" alt="${esc(j.imageAlt || "")}" loading="lazy"></button>${j.imageCaption ? `<figcaption>${esc(j.imageCaption)}</figcaption>` : ""}</figure>`;
     const now = /present|expected/i.test(j.when || "");
     const logo = j.logo
       ? `<span class="logo-tile${j.logoDark ? " dark" : ""}"><img src="${esc(j.logo)}" alt="${esc(j.org)} logo" loading="lazy"></span>`
       : `<span class="logo-tile mono" aria-hidden="true">${esc((j.org || "?").trim()[0])}</span>`;
-    return `<li class="tl${now ? " now" : ""}" style="--c:${esc(j.color || "#9aa3af")}">
+    return `<li class="tl${now ? " now" : ""}"${j.id ? ` id="exp-${esc(j.id)}"` : ""} style="--c:${esc(j.color || "#9aa3af")}">
       <p class="tl-when">${esc(j.when)}</p>
       <article class="tl-card">
       <div class="tl-head">${logo}
@@ -70,6 +74,7 @@
           ${j.tags && j.tags.length ? `<ul class="mini-tags">${j.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>
         ${hasMore ? `<button class="toggle" type="button" aria-expanded="false" aria-controls="stop-${i}">Read more <i aria-hidden="true"></i></button>` : ""}
       </div>
+      ${j.pinned && j.pinned.length ? `<div class="pinned"><ul>${j.pinned.map(d => `<li>${esc(d)}</li>`).join("")}</ul>${j.pinImage && j.image ? tfig() : ""}</div>` : ""}
       ${hasMore ? `<div class="stop-body" id="stop-${i}" inert><div><div class="stop-inner">
         <div>
           ${j.roles ? `<div class="roles">${j.roles.map(r => `<div>${esc(r)}</div>`).join("")}</div>` : ""}
@@ -77,7 +82,7 @@
           ${j.extras && j.extras.length ? `<p class="x-h">Extra-curricular activities</p><ul>${j.extras.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
           ${proj ? `<a class="t-link" href="#${esc(proj.id)}">View project: ${esc(proj.title)} →</a>` : ""}
         </div>
-        ${j.image ? `<figure class="t-fig"><button type="button" data-src="${esc(j.image)}" data-cap="${esc(j.imageCaption || "")}" aria-label="Enlarge photo: ${esc(j.imageAlt || "")}"><img src="${esc(j.image)}" alt="${esc(j.imageAlt || "")}" loading="lazy"></button>${j.imageCaption ? `<figcaption>${esc(j.imageCaption)}</figcaption>` : ""}</figure>` : ""}
+        ${j.image && !j.pinImage ? tfig() : ""}
       </div></div></div>` : ""}
     </article></li>`;
   }).join("");
@@ -170,15 +175,15 @@
         <a class="pill more-btn" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more <span aria-hidden="true">→</span></a>
       </div>
     </article>`;
-  let filter = "all";
+  let filter = "all", skill = null;
   const usedAreas = Object.keys(AREAS).filter(k => P.some(p => p.area === k));
   $("filters").innerHTML = [`<button type="button" class="chip" data-a="all">All</button>`]
     .concat(usedAreas.map(k => `<button type="button" class="chip" data-a="${esc(k)}"><span class="dot" style="--c:${esc(AREAS[k].color)}"></span>${esc(AREAS[k].name)}</button>`)).join("");
   const GROUPS = S.projectGroups || [{ id: "sim", name: "Software simulation" }, { id: "hw", name: "Hardware validation" }];
   const GICON = { sim: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>', hw: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>' };
   const renderList = () => {
-    const show = P.filter(p => filter === "all" || p.area === filter);
-    $("featured").innerHTML = GROUPS.map(g => {
+    const show = P.filter(p => (filter === "all" || p.area === filter) && (!skill || skill.ids.includes(p.id)));
+    $("featured").innerHTML = (skill ? `<div class="skill-banner" role="status">Projects using <b>${esc(skill.name)}</b><button type="button" class="pill" id="skill-clear">Show all projects ✕</button></div>` : "") + GROUPS.map(g => {
       const ps = show.filter(p => (p.group || GROUPS[0].id) === g.id);
       return ps.length ? `<div class="pgroup" id="grp-${esc(g.id)}">
           <div class="pgroup-h"><span class="g-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${GICON[g.id] || ""}</svg></span><h3>${esc(g.name)}</h3><span class="g-n">${ps.length} project${ps.length === 1 ? "" : "s"}</span></div>
@@ -186,10 +191,11 @@
           <div class="pgrid">${ps.map(card).join("")}</div></div>` : "";
     }).join("");
     if (!show.length) $("featured").innerHTML = `<p class="empty">No projects in this area yet.</p>`;
-    for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(b.dataset.a === filter));
+    for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(!skill && b.dataset.a === filter));
+    if (skill) $("skill-clear").addEventListener("click", () => { skill = null; renderList(); });
     watchLoops(); mountDiagrams(document); mountAnims(document); watchSlides(); revealItems();
   };
-  $("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.a; renderList(); } });
+  $("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.a; skill = null; renderList(); } });
 
   /* image slideshows in project cards: crossfade while on screen */
   const slideIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
@@ -217,10 +223,23 @@
   renderList();
 
   /* ---------- skills & contact ---------- */
+  const SL = window.SKILL_LINKS || {};
   $("skill-list").innerHTML = SK.map(g => `<article class="sk" style="--k:${esc(g.color || "#5f6773")}">
       <div class="sk-head">${g.img ? `<div class="sk-fig" data-dg="${esc(g.img)}" tabindex="0" aria-label="Play animation: ${esc(g.group)}"></div>` : ""}<h3>${esc(g.group)}</h3></div>
       <div class="sk-body">
-      <ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div></article>`).join("");
+      <ul>${g.items.map(i => SL[i] ? `<li class="linked"><button type="button" data-skill="${esc(i)}" title="${typeof SL[i] === "string" ? "See where I used this" : "Show the projects that use this"}">${esc(i)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></li>` : `<li>${esc(i)}</li>`).join("")}</ul></div></article>`).join("");
+  $("skill-list").addEventListener("click", e => {
+    const b = e.target.closest("button[data-skill]"); if (!b) return;
+    const k = b.dataset.skill, v = SL[k];
+    if (typeof v === "string" && v.startsWith("exp:")) {
+      const li = document.getElementById("exp-" + v.slice(4)); if (!li) return;
+      li.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+      return;
+    }
+    skill = { name: k, ids: v }; filter = "all"; renderList();
+    $("projects").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
   mountDiagrams($("skill-list"));
   const playSk = fig => {
     const svg = fig.querySelector("svg"); if (!svg || reduce || svg.classList.contains("play")) return;
@@ -329,12 +348,14 @@
         ${p.report ? `<a class="pill report-btn" href="${esc(p.report)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)</a>` : ""}</div>` : ""}
       ${todo(p.todo)}
       <div class="lede">${paras(p.overview || p.summary)}</div>
+      ${(p.figures && p.figures.length) || p.roleShort ? `<section class="glance" aria-label="At a glance"><h3>At a glance</h3>
+        ${p.figures && p.figures.length ? `<div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}
+        ${p.roleShort ? `<p class="g-role"><b>My part</b>${rich(p.roleShort)}</p>` : ""}</section>` : ""}
       ${hero}
       ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><ol class="ideas" style="--a:${esc(area(p.area).color)}">${p.highlights.map((x, k) => `<li><span class="step-ic">${STEP[x.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP[x.icon]}</svg>` : ""}<i>${k + 1}</i></span><b>${esc(x.title)}</b><p>${rich(x.text)}</p></li>`).join("")}</ol>${fig(p.howMedia)}</section>` : ""}
       ${(p.sections || []).map(s => `<section class="p-sec">${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<div class="sec-body${s.media && s.side ? " side" : ""}"><div class="sec-text">${paras(s.text)}${eqs(s.eq)}${bullets(s.bullets)}${table(s.table)}</div>${fig(s.media)}</div></section>`).join("")}
       ${p.tech && p.tech.length ? `<section class="p-sec"><h3>Under the hood</h3><dl class="tech">${p.tech.map((t, k) => `<div style="--t:var(--t${k % 5})"><dt>${esc(t[0])}</dt><dd>${math(t[1])}</dd></div>`).join("")}</dl></section>` : ""}
-      ${(p.figures && p.figures.length) || (p.results && p.results.length) || p.table || p.resultMedia ? `<section class="p-sec"><h3>Results</h3>
-        ${p.figures && p.figures.length ? `<div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}
+      ${(p.results && p.results.length) || p.table || p.resultMedia ? `<section class="p-sec"><h3>Results</h3>
         ${[].concat(p.table || []).map(table).join("")}
         ${p.resultSide && p.resultMedia ? `<div class="sec-body side"><div class="sec-text">${bullets(p.results)}</div>${fig(p.resultMedia)}</div>` : `${fig(p.resultMedia)}${bullets(p.results)}`}</section>` : ""}
       ${role ? `<section class="p-sec role"><h3>My role</h3>${role}</section>`
@@ -362,7 +383,7 @@
   const close = () => {
     if (page.hidden) return;
     for (const v of page.querySelectorAll("video")) v.pause();
-    page.hidden = true; document.documentElement.style.overflow = ""; document.title = S.name || "Portfolio";
+    page.hidden = true; document.documentElement.style.overflow = ""; document.title = S.siteTitle || S.name || "Portfolio";
     const t = cur >= 0 && document.getElementById("card-" + P[cur].id) || back;
     if (t && t.focus) t.focus({ preventScroll: false });
     cur = -1;

@@ -61,16 +61,16 @@ nav a:hover{color:var(--ink);background:var(--bg2)}
 .pill svg{width:16px;height:16px;flex:none}
 
 /* about */
-.about{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(48px,8vw,96px) clamp(40px,6vw,72px)}
+.about{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;padding-block:clamp(28px,4.5vw,56px) clamp(28px,4vw,48px)}
 .about::before{content:"";position:absolute;inset:0;z-index:-1;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;background-position:center top;
   -webkit-mask-image:radial-gradient(ellipse 75% 80% at 60% 35%,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse 75% 80% at 60% 35%,#000 35%,transparent 80%)}
 .hello{font-weight:700;font-size:clamp(20px,2vw,24px);line-height:1.2;color:var(--accent-ink);margin:0 0 6px}
 h1{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-.02em}
-.tagline{font-size:clamp(18px,1.7vw,21px);font-weight:500;color:var(--ink2);margin:10px 0 20px}
-.about-body p{color:var(--ink2);max-width:66ch;font-size:18px;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.tagline{font-size:clamp(20px,2vw,24px);font-weight:700;color:var(--accent-ink);margin:8px 0 16px;letter-spacing:-.005em}
+.about-body p{color:var(--ink2);max-width:none;font-size:18px;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 .about-body strong{color:var(--ink);font-weight:700}
-.hl,.about-body strong.hl,.p-sec strong.hl{color:var(--accent-ink);font-weight:700;white-space:nowrap}
+.hl,.about-body strong.hl,.p-sec strong.hl{color:var(--accent-ink);font-weight:700}
 .about-body{margin-bottom:24px}
 .interests{margin-top:22px}
 .interests>span{display:block;font:500 12.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
@@ -89,13 +89,13 @@ h1{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-.02em}
 @keyframes throwball{0%{transform:none}50%{transform:translate(6px,-8px) rotate(-30deg)}100%{transform:none}}
 @keyframes fly{0%{transform:none}50%{transform:translate(8px,-8px)}51%{transform:translate(-10px,10px);opacity:0}60%{opacity:1}100%{transform:none}}
 .a-car,.a-spin,.a-throw,.a-fly{transform-box:fill-box;transform-origin:center}
-.portrait{margin:0;justify-self:end;width:min(100%,330px);position:relative}
+.portrait{margin:0;justify-self:end;width:min(100%,280px);position:relative;grid-area:photo}
 /* photo top lines up with the name (skips the "Hi, I'm" line above it) */
 @media(min-width:821px){.portrait{align-self:start;margin-top:calc(clamp(20px,2vw,24px)*1.2 + 6px + clamp(5px,.6vw,8px))}}
 .portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;border-radius:22px;z-index:-1;
   background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
 .portrait img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-position:50% 20%;object-fit:cover;border-radius:20px;border:1px solid var(--rule);box-shadow:0 24px 48px -28px rgba(16,24,40,.45)}
-@media(max-width:820px){.about{grid-template-columns:1fr}.portrait{justify-self:start;width:min(100%,220px);order:-1;margin-bottom:10px}}
+@media(max-width:820px){.about{grid-template-columns:1fr;grid-template-areas:"photo" "text" "results"}.portrait{justify-self:start;width:min(100%,200px);margin-bottom:10px}.results-strip{justify-self:stretch;width:auto}}
 
 /* sections */
 .sec{position:relative;padding-block:clamp(48px,7vw,84px)}
@@ -484,3 +484,49 @@ figcaption sub,figcaption sup{font-size:.75em}
 .figs figure:only-child{max-width:880px;width:100%;justify-self:center}
 /* justified text only where lines are long enough to avoid gaps */
 @media(max-width:700px){.about-body p,.lede p,.p-sec p{text-align:left;hyphens:manual;-webkit-hyphens:manual}}
+
+/* About grid: text on the left; photo and selected results on the right */
+.about{grid-template-areas:"text photo" "text results";grid-template-rows:auto 1fr;row-gap:22px}
+.about-text{grid-area:text}
+.results-strip{grid-area:results;justify-self:end;width:min(100%,280px);align-self:start;display:grid;gap:10px;margin-top:6px}
+.rs-h{font:600 12.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 0}
+.rs{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;padding:11px 14px;border-radius:14px;text-decoration:none;color:inherit;
+  background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent);box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.rs:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--rule));border-left-color:var(--accent)}
+.rs b{font-size:24px;line-height:1.1;letter-spacing:-.01em;color:var(--ink);grid-row:span 2}
+.rs span{font-size:14.5px;line-height:1.35;color:var(--ink2)}
+.rs em{font:500 11.5px var(--mono);font-style:normal;color:var(--muted);margin-top:3px}
+.nw{white-space:nowrap}
+
+/* project page: "At a glance" right under the opening text */
+.glance{margin:22px 0 8px;padding:18px 20px 16px;border-radius:16px;background:color-mix(in srgb,var(--a) 5%,var(--card));border:1px solid color-mix(in srgb,var(--a) 22%,var(--rule))}
+.glance h3{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--a) 80%,var(--ink));margin:0 0 12px}
+.glance .stats{margin-bottom:12px}
+.glance .stats div{background:var(--card)}
+.g-role{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink2)}
+.g-role b{display:inline-block;margin-right:10px;font:700 12.5px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--card)}
+
+/* Experience: bullets that are always visible, with the photo beside them */
+.pinned{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start;margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule)}
+.pinned ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15.5px}
+.pinned li{margin-bottom:6px}
+.pinned .t-fig{margin:0}
+@media(max-width:760px){.pinned{grid-template-columns:1fr}.pinned .t-fig,.pinned .t-fig img{width:100%}}
+.tl.flash .tl-card{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}25%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 40%,transparent)}}
+
+/* Skills: chips that link to projects */
+.sk li.linked{padding:0;background:none;border:0}
+.sk li.linked button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:14.5px;font-weight:600;padding:4px 10px 4px 12px;border-radius:999px;color:var(--ink2);
+  background:color-mix(in srgb,var(--k) 9%,var(--card));border:1px solid color-mix(in srgb,var(--k) 24%,var(--card));transition:background .2s,border-color .2s,color .2s}
+.sk li.linked button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;opacity:.55;transition:opacity .2s,transform .2s}
+.sk li.linked button:hover,.sk li.linked button:focus-visible{color:var(--ink);border-color:var(--k);background:color-mix(in srgb,var(--k) 16%,var(--card))}
+.sk li.linked button:hover svg,.sk li.linked button:focus-visible svg{opacity:1;transform:translate(1px,-1px)}
+.sk li.linked button:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.skill-banner{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 22px;padding:12px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--rule);font-size:16.5px}
+.skill-banner .pill{margin-left:auto;min-height:36px;font-size:14.5px}
+@media(max-width:820px){
+  .about{grid-template-columns:1fr;grid-template-areas:"photo" "text" "results";grid-template-rows:auto}
+  .portrait{justify-self:start;width:min(100%,200px);margin:0 0 6px}
+  .results-strip{justify-self:stretch;width:auto}
+}

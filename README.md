@@ -37,7 +37,10 @@ portfolio-website/
 
 Edit `data/site.js`:
 
-- `tagline` and `about`: the line under your name and the About me paragraphs.
+- `tagline` and `about`: the headline under your name and the About me
+  paragraphs. `siteTitle` is the browser-tab title.
+- `highlights`: the three "Selected results" tiles under the photo (`value`,
+  `label`, `tag`, and the `project` id they open).
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.
 - `facts`: the "current info" box under About me, shown as three cells side by
   side (`icon`, `k` label, `v` value, optional `sub` small grey line).
@@ -57,6 +60,9 @@ Edit `data/site.js`:
 - `life`: the photos in the "Beyond the lab" section (`src`, `caption`,
   `alt`). Photos live in `assets/img/life/`. Delete a line to hide a photo, or
   empty the list to hide the whole section.
+- `SKILL_LINKS`: which skill chips are clickable. A chip linked to a list of
+  project ids shows just those projects; `"exp:tata"` jumps to the Experience
+  entry with `id: "tata"` instead.
 - `SKILLS`: the skill cards. Each has `group` (title), `items` (chips),
   `color` and `img` (an animated SVG in `assets/skills/`; it plays when the
   card comes into view and again on hover or tap).
@@ -69,7 +75,9 @@ Edit `data/site.js`:
   entry whose `when` contains "Present" or "expected" gets a filled dot.
   `location` (city and country) appears next to the organisation, `gpa`
   appears as a badge beside the title, and `extras` lists items under an
-  "Extra-curricular activities" heading when the entry is opened.
+  "Extra-curricular activities" heading when the entry is opened. `pinned`
+  bullets are always visible (no "Read more"), and `pinImage: true` shows the
+  photo beside them.
 
 ### Logos
 
@@ -110,10 +118,13 @@ information is missing. **Set it to `false` before you share the site.**
    animate in under the title on the project page and appear as the card tags.
 7. `report: "assets/docs/name.pdf"` adds a "Full report (PDF)" button.
 
+`roleShort` is a one-line "My part" shown in the "At a glance" box with the
+`figures` number tiles, right under the opening text.
+
 The project page shows, in order: keywords, the facts (`meta`), the opening
-text (`overview`), the top figure, "How it works" (`highlights`, with an
+text (`overview`), "At a glance" (`figures` and `roleShort`), the top figure, "How it works" (`highlights`, with an
 optional `howMedia` figure under it), any extra `sections`, "Under the hood"
-(`tech`), Results (`figures` as number tiles, `table`, `resultMedia` and
+(`tech`), Results (`table`, `resultMedia` and
 `results` bullets; `resultSide: true` puts the figure beside the bullets),
 "My role" (`role` and `roleBullets`), "Next steps" (`next`) and "Figures".
 

@@ -8,7 +8,8 @@
    area        "dynamics" | "powertrain" | "autonomy"  (named in site.js)
    label       time of the project, e.g. "Fall 2026"
    title       project name
-   summary     2–3 sentences for the project card
+   summary     card text, result first (about 35–45 words)
+   roleShort   one-line "My part" in the At a glance box
    keywords    4 short topics: animated under the title, and the card tags
    preview     picture on the card: { type: "video" | "image" | "slides" | "diagram" | "anim", ... }
    meta        facts under the title: [["Type", "..."], ["Team", "..."], ...]
@@ -47,7 +48,8 @@ window.PROJECTS = [
     area: "dynamics",
     label: "Fall 2026",
     title: "Minimum-Lap-Time Racing with Nonlinear MPC",
-    summary: "An onboard nonlinear MPC that builds its own racing line every 0.1 s instead of tracking a fixed one. In closed loop with a Simulink car model, it lapped Monza in 91.2 s, within 1.8% of the offline optimum.",
+    summary: "91.2 s around Monza in closed-loop simulation, within 1.8% of the offline optimal lap. A nonlinear MPC that builds its own racing line, re-planning every 0.1 s over a 4 s horizon with CasADi and IPOPT.",
+    roleShort: "I formulated the NMPC (vehicle model, cost, constraints, terminal speed limit and cost, horizon), implemented it in CasADi + IPOPT and connected it to the Simulink plant.",
     keywords: ["Nonlinear MPC", "CasADi + IPOPT", "3-DOF vehicle model", "MATLAB/Simulink"],
     preview: { type: "anim", name: "racing-lines", alt: "Animation: a race car weighs several possible lines through two corners, keeps the one with the most progress, and leaves its driven line behind, colored by speed",
       caption: "The idea in motion: at every update the controller looks ahead, compares possible plans and keeps the one that covers the most track within the limits. Schematic track, slowed down." },
@@ -59,7 +61,7 @@ window.PROJECTS = [
     report: "assets/docs/nmpc-minimum-lap-time-report.pdf",
     overview: [
       "Lap time is won or lost on the racing line: where the car brakes, how it turns in and how much of the track it uses. The usual approach plans a line offline and tracks it onboard, so the line can't adapt to the car's real state.",
-      "Here the controller builds the line itself while it drives. Every 0.1 s it plans 4 s ahead and chooses the steering and drive/brake force that cover the **most distance along the track** without breaking a grip, engine or track limit."
+      "Here, in closed-loop simulation, the controller builds the line itself as the car drives. Every 0.1 s of simulated time it plans 4 s ahead and chooses the steering and drive/brake force that cover the **most distance along the track** without breaking a grip, engine or track limit. It does not run in real time yet (see the solver section)."
     ],
     highlights: [
       { icon: "track", title: "Describe the car on the track", text: "Frenet–Serret coordinates: distance along the track, lateral offset and heading error. Progress becomes a state and the track edge a simple bound." },
@@ -134,7 +136,7 @@ window.PROJECTS = [
       }
     ],
     figures: [
-      { value: "91.2 s", label: "closed-loop lap of Monza" },
+      { value: "91.2 s", label: "closed-loop lap of Monza, in simulation" },
       { value: "1.8%", label: "slower than the offline minimum-time lap (89.6 s)" },
       { value: "< 0.5 m", label: "from the optimal line at every apex" }
     ],
@@ -169,7 +171,8 @@ window.PROJECTS = [
     area: "dynamics",
     label: "Spring 2026",
     title: "Yaw Stability Control with MPC Torque Allocation",
-    summary: "An electric car with a motor at each wheel that steadies itself: when it starts to spin, the controller sends different torque to the left and right wheels to create a counter yaw moment.",
+    summary: "About 75% lower peak sideslip in a 100 km/h sine steer, and no spin-out on a low-friction lane change. A fuzzy yaw-moment controller with MPC torque allocation across four in-wheel motors, tested in CarSim–Simulink co-simulation.",
+    roleShort: "I set up the CarSim–Simulink co-simulation, built the reference model and fuzzy layer, and worked on the MPC torque allocation.",
     keywords: ["Direct yaw-moment control", "MPC torque allocation", "Fuzzy logic", "CarSim + Simulink"],
     preview: { type: "video", src: "assets/video/vsc-preview.mp4", poster: "assets/video/vsc-lowmu-dlc-poster.jpg", alt: "CarSim animation of the low-friction double lane change" },
     meta: [
@@ -246,7 +249,8 @@ window.PROJECTS = [
     area: "powertrain",
     label: "Fall 2026",
     title: "Supervisory Control for a Plug-in Hybrid Vehicle",
-    summary: "A rule-based supervisory controller for a P2 plug-in hybrid that decides, every 10 ms, which power source drives the car, when the engine runs, how hard it works and how much braking energy goes back to the battery.",
+    summary: "848 km range and 42 mpg charge-sustaining on repeated FTP-75 cycles in simulation. A rule-based supervisory controller for a P2 plug-in hybrid that decides every 10 ms which power source drives the car and how hard the engine works.",
+    roleShort: "I built the plug-in hybrid powertrain model and defined the rule-based supervisory control logic.",
     keywords: ["Supervisory control", "Rule-based energy management", "P2 plug-in hybrid", "MATLAB/Simulink"],
     preview: {
       type: "diagram", src: "assets/diagrams/phev-supervisor.svg",
@@ -351,7 +355,8 @@ window.PROJECTS = [
     area: "powertrain",
     label: "Fall 2025",
     title: "Urea Dosing Control for SCR Aftertreatment",
-    summary: "Model predictive urea dosing for a diesel SCR catalyst: a temperature-scheduled LPV-MPC decides how much urea to inject, and a Kalman filter estimates the ammonia stored on the catalyst, which no sensor can measure.",
+    summary: "40–70% NOx conversion with ammonia slip held at the 10 ppm limit, and the most robust of four controllers in a 50-run Monte Carlo study. A temperature-scheduled LPV-MPC doses urea using a Kalman-filter estimate of stored ammonia.",
+    roleShort: "I did the control modeling: the catalyst state equations, the LPV model, the LPV-MPC and the extended Kalman filter.",
     keywords: ["LPV-MPC", "Extended Kalman filter", "Diesel SCR aftertreatment", "MATLAB/Simulink"],
     preview: {
       type: "diagram", src: "assets/diagrams/scr-system.svg",
@@ -413,7 +418,8 @@ window.PROJECTS = [
     area: "powertrain",
     label: "Fall 2025",
     title: "Observer-Based Battery Fault Diagnosis",
-    summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
+    summary: "Voltage and temperature sensor faults caught within 7 s and a cooling-fan fault within 95 s, with all three observable faults isolated. Observer residuals and data-driven quantile thresholds on an electro-thermal lithium-ion battery model.",
+    roleShort: "I built the observer model and analyzed the residual and detection results.",
     keywords: ["Fault detection and isolation", "Luenberger observer", "Quantile thresholds", "Battery management"],
     preview: { type: "slides", alt: "Residuals with thresholds, fault logic and detection time", items: [
       { src: "assets/img/battery-faultfree-residuals.webp" },
@@ -440,14 +446,18 @@ window.PROJECTS = [
       "All three observable faults were detected and correctly isolated, with no misses.",
       "The current-sensor fault is effectively unobservable with this sensor set (signal-to-noise below 0.7), so the scheme does not claim to detect it."
     ],
-    role: "",
+    role: "I built the observer model and did the analysis.",
+    roleBullets: [
+      "**Observer model**: the Luenberger-type observer that runs the reduced-order electro-thermal battery model beside the plant and produces the voltage and temperature residuals.",
+      "**Analysis**: the residuals and fault-detection results across the fault types and current levels."
+    ],
     next: "A Kalman-filter observer, scheduled thresholds and persistence logic to cut isolated false alarms.",
     media: [
       { type: "image", src: "assets/img/battery-faultfree-residuals.webp", caption: "Fault-free residuals with quantile thresholds.", alt: "Residual time series with thresholds" },
       { type: "image", src: "assets/img/battery-fan-fault-logic.webp", caption: "Fault logic during the fan fault (grey band: true fault window).", alt: "Fault ID over time" },
       { type: "image", src: "assets/img/battery-detection-vs-current.webp", caption: "Detection time against current scaling.", alt: "Detection time versus current scale" }
     ],
-    todo: ["Add your part of this team project."]
+    todo: []
   },
 
   /* ====================================================================== */
@@ -459,7 +469,8 @@ window.PROJECTS = [
     area: "autonomy",
     label: "Spring 2026",
     title: "Vision-Based Autonomous RC Car",
-    summary: "A scale RC car that follows a lane from a roof camera with a Kalman-filtered Stanley controller, and stops or slows for signs detected by an R-CNN running on a second laptop.",
+    summary: "Stable lane keeping on an indoor track and correct stops and slow-downs at STOP and school-zone signs. A scale RC car steered by a Kalman-filtered Stanley controller from a roof camera, with an R-CNN sign detector sending commands over UDP.",
+    roleShort: "I built the lane-keeping side: Kalman filtering, the Stanley controller and its calibration on the track.",
     keywords: ["Stanley controller", "Kalman filter", "Lane detection", "R-CNN sign detection"],
     preview: { type: "video", src: "assets/video/rc-preview.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", alt: "The RC car following a taped lane" },
     meta: [
@@ -495,13 +506,24 @@ window.PROJECTS = [
         media: { type: "image", src: "assets/img/adt-lane-overlay.webp", caption: "Detected lane lines, the filtered lane centre and the calibrated image centre.", alt: "Camera frame with detected lane lines" }
       },
       {
-        title: "Tuning on the track",
-        side: true,
+        title: "Calibration on the track",
         text: [
-          "The gains were tuned on the car. The heading gain stayed at k_{1} = 0.4, the lateral gain came down from 0.9 to **0.7**, and damping rose from about 0.2 to **0.45**. That removed most of the oscillation without losing recovery from an offset.",
-          "The image-centre reference mattered as much as the gains: a bias in it made the car track to one side. Recalibrating it and retuning cut the straight-line offset by about **68%** (team presentation)."
+          "The controller was calibrated on the car, one parameter group at a time. The **goal**: finish laps smoothly without oscillation, recover from an offset, and keep enough speed for the demonstration. The main **trade-off** was speed against stability: more speed meant more oscillation from the same gains.",
+          "The image-centre reference mattered as much as the gains: a biased centre made the car track to one side. Recalibrating it and retuning cut the straight-line offset by about **68%** (team presentation)."
         ],
-        media: { type: "image", src: "assets/img/adt-gain-tuning.webp", caption: "Lateral gain, damping and speed command across the tuning stages.", alt: "Bar chart of controller gains across tuning stages" }
+        table: {
+          head: ["Parameter", "Range tried", "Final", "Why this value"],
+          rows: [
+            ["Heading gain k_{1}", "held fixed in later stages", "**0.4**", "Kept constant so the other gains could be tuned against it"],
+            ["Lateral gain k_{2}", "0.9 → 0.7", "**0.7**", "0.9 was aggressive and oscillated; 0.7 balanced centring and smoothness"],
+            ["Damping k_{damp}", "≈ 0.2 → 0.45", "**0.45**", "Removed most of the oscillation without losing recovery from an offset"],
+            ["ESC speed command", "0.55 → 0.61", "**0.60**", "0.55 didn't move reliably, 0.57–0.59 didn't finish laps cleanly, 0.61 oscillated; 0.60 gave two smooth laps"],
+            ["School-zone speed", "–", "**0.595**", "A small, reliable slow-down on the SLOW command"],
+            ["Image-centre reference", "recalibrated", "**780 px**", "Removed the constant pull to one side"],
+            ["Steering servo map", "nominal → measured", "**measured map**", "A small neutral error caused a steady turning bias"]
+          ]
+        },
+        media: { type: "image", max: 760, src: "assets/img/adt-gain-tuning.webp", caption: "Lateral gain, damping and speed command across the calibration stages.", alt: "Bar chart of controller gains across tuning stages" }
       },
       {
         title: "Sign detection and UDP commands",
@@ -548,7 +570,8 @@ window.PROJECTS = [
     area: "autonomy",
     label: "2022",
     title: "Bunnybot: Self-Balancing Wheel-Legged Robot",
-    summary: "A two-wheeled robot with five-bar-linkage legs that balances with LQR while changing its height, taken from CAD and simulation to working hardware.",
+    summary: "Balanced on hardware while changing height, and recovered from 10° tilt disturbances. A two-wheeled robot with five-bar-linkage legs, controlled by a height-scheduled LQR on a Raspberry Pi with Arduino motor nodes, from CAD and simulation to hardware.",
+    roleShort: "I designed the five-bar linkage mechanics and formulated and tuned the LQR controller.",
     keywords: ["LQR balancing", "Five-bar linkage", "ROS", "Raspberry Pi + Arduino"],
     preview: { type: "slides", alt: "Bunnybot: the fabricated robot, the exhibition and the CAD model", items: [
       { src: "assets/img/bunnybot-hardware.webp", fit: "cover" },
@@ -577,6 +600,11 @@ window.PROJECTS = [
         media: { type: "image", src: "assets/img/bunnybot-architecture.svg", caption: "Hardware architecture, signal flow and Arduino pin connections.", alt: "Diagram of the IMU, Raspberry Pi, two Arduino Nanos, motor drivers and motors, with a pin table" }
       }
     ],
+    figures: [
+      { value: "10°", label: "tilt disturbances recovered on hardware" },
+      { value: "6–22 cm", label: "height range of the five-bar legs" },
+      { value: "150 Hz", label: "LQR balance loop on the Raspberry Pi" }
+    ],
     results: [
       "The robot held its balance on hardware while changing height and recovered from 10° tilt disturbances.",
       "Jumping was not achieved, limited by motor torque and time."
@@ -598,7 +626,8 @@ window.PROJECTS = [
     area: "autonomy",
     label: "2022",
     title: "Mechanical Design of an Autonomous UAV for AUVSI SUAS 2022",
-    summary: "The airframe and mechanisms of a carbon-fiber hexacopter built to fly a mission on its own: follow waypoints, map an area and lower a small ground robot. I led the mechanical team as design head.",
+    summary: "3D-printed carbon-fiber nylon arm mounts that matched milled aluminum at 0.7 lb less weight. As mechanical design head, I supervised the airframe and mechanisms of a hexacopter built to fly an autonomous mapping and air-drop mission.",
+    roleShort: "As design head of the mechanical team, I supervised the airframe and mechanism design.",
     keywords: ["Mechanical design", "Carbon-fiber airframe", "Structural analysis", "Mechanisms"],
     preview: { type: "slides", alt: "The team's hexacopter, its frame stress analysis and its camera gimbal", items: [
       { src: "assets/img/manas-uav-wide.webp", fit: "cover" },
@@ -620,6 +649,11 @@ window.PROJECTS = [
       { icon: "drone", title: "Airframe", text: "A hexacopter, chosen over quad, octo and VTOL layouts, with hand-laid, vacuum-bagged carbon-fiber plates, a thrust-to-weight ratio of 2.2 and about 25 minutes of flight time." },
       { icon: "beam", title: "Structural checks", text: "Static simulation at full lift load (111.3 lbf over six arms) kept the frame within its material limits; arm mounts in carbon-fiber nylon passed load tests at twice the maximum motor thrust." },
       { icon: "gear", title: "Mechanisms", text: "A servo-driven winch that lowers the ground robot, a two-axis camera gimbal with vibration dampers, and a two-axis antenna tracker for the ground station." }
+    ],
+    figures: [
+      { value: "0.7 lb", label: "lighter arm mounts than milled aluminum, same result in load tests" },
+      { value: "2.2", label: "thrust-to-weight ratio" },
+      { value: "≈25 min", label: "flight time" }
     ],
     results: [
       "The 3D-printed carbon-fiber nylon arm mounts matched milled aluminum in testing while weighing 0.7 lb less.",
@@ -648,7 +682,8 @@ window.PROJECTS = [
     area: "powertrain",
     label: "2023",
     title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
-    summary: "A control-oriented Simulink powertrain model with EKF-based battery state-of-charge estimation, driven by a real Pune drive cycle and checked against on-road test data.",
+    summary: "Range predicted within 8.15% of on-road test data. A Simulink powertrain model of an electric cargo three-wheeler with EKF-based battery SOC estimation, driven by a real Pune drive cycle recorded with VBOX and HIOKI loggers.",
+    roleShort: "My undergraduate thesis: I built the model, implemented the EKF and correlated the results with test data.",
     keywords: ["Simulink powertrain model", "EKF SOC estimation", "Range estimation", "Field-test correlation"],
     preview: { type: "slides", alt: "Model layout, measured and simulated motor current, and road gradient", items: [
       { src: "assets/img/ev3w-model-layout.webp" },
