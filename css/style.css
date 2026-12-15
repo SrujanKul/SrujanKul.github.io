@@ -87,6 +87,8 @@ h1{font-size:clamp(38px,5vw,54px);font-weight:700;letter-spacing:-.02em}
 @keyframes fly{0%{transform:none}50%{transform:translate(8px,-8px)}51%{transform:translate(-10px,10px);opacity:0}60%{opacity:1}100%{transform:none}}
 .a-car,.a-spin,.a-throw,.a-fly{transform-box:fill-box;transform-origin:center}
 .portrait{margin:0;justify-self:end;width:min(100%,330px);position:relative}
+/* photo top lines up with the name (skips the "Hi, I'm" line above it) */
+@media(min-width:821px){.portrait{align-self:start;margin-top:calc(clamp(20px,2vw,24px)*1.2 + 6px + clamp(5px,.6vw,8px))}}
 .portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:22px;z-index:-1;
   background:radial-gradient(color-mix(in srgb,var(--accent) 45%,transparent) 1.4px,transparent 1.6px) 0 0/12px 12px}
 .portrait img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-position:50% 20%;object-fit:cover;border-radius:20px;border:1px solid var(--rule);box-shadow:0 24px 48px -28px rgba(16,24,40,.45)}

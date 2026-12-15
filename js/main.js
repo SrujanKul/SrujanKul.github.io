@@ -1,6 +1,8 @@
 /* Builds the page from data/site.js and data/projects.js.
    You should not need to edit this file to change content. */
 {
+  // Same ?v= tag as this script in index.html, so diagrams refresh after an update too.
+  const VER = ((document.currentScript && document.currentScript.src) || "").split("?v=")[1] || "";
   const S = window.SITE || {};
   const AREAS = window.AREAS || {};
   const P = (window.PROJECTS || []).filter(p => p && p.id && !p.hidden && (S.showDrafts || !p.draft));
@@ -104,7 +106,7 @@
 
   /* ---------- engineering diagrams (inline SVG from assets/diagrams, assets/skills) ---------- */
   const DG = new Map(); let dgN = 0;
-  const getSvg = src => { if (!DG.has(src)) DG.set(src, fetch(src).then(r => r.ok ? r.text() : Promise.reject(r.status))); return DG.get(src); };
+  const getSvg = src => { if (!DG.has(src)) DG.set(src, fetch(VER ? `${src}?v=${VER}` : src).then(r => r.ok ? r.text() : Promise.reject(r.status))); return DG.get(src); };
   const uniq = txt => {   // give every inlined copy its own ids (markers, gradients, labels)
     const k = "-" + (++dgN);
     for (const m of new Set([...txt.matchAll(/\sid="([^"]+)"/g)].map(x => x[1])))

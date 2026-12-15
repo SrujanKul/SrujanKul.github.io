@@ -151,3 +151,9 @@ ffmpeg -i input.mp4 -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 28 -c:a
 The live site is https://srujankul.github.io, served by GitHub Pages from the
 `main` branch of the SrujanKul.github.io repository. Commit and push a change
 to `main` and the site updates within a minute or two.
+
+## After an update
+
+Browsers keep a saved copy of the CSS and JS files. When you change one, bump
+the `?v=` number on the matching `<link>` / `<script>` lines in `index.html`
+(for example `?v=20261214c` → `?v=20261215a`) so visitors get the new file.
