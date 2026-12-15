@@ -30,7 +30,7 @@ window.PROJECTS = [
     id: "nmpc-monza",
     featured: true,
     area: "dynamics",
-    label: "Graduate project · Clemson University · Fall 2026",
+    label: "Clemson University · Fall 2026",
     title: "Minimum-Lap-Time Racing with Nonlinear MPC",
     summary: "A nonlinear model predictive controller that plans the racing line and speed profile online. In closed loop with a separate Simulink vehicle model, it drove a full lap of Monza in 91.2 s.",
     preview: { type: "video", src: "assets/video/nmpc-preview.mp4", poster: "assets/video/nmpc-monza-lap-poster.jpg", alt: "Chase-camera animation of the simulated car at Monza" },
@@ -42,9 +42,9 @@ window.PROJECTS = [
     ],
     overview: "Lap time depends on the line a car takes through each corner and how it brakes and accelerates along that line. Instead of fixing a racing line offline and tracking it, this controller chooses the line itself by maximizing progress along the track, re-planning every 0.1 s.",
     highlights: [
-      { title: "Track-aware vehicle model", text: "Six-state dynamic bicycle model in Frenet–Serret coordinates, with Pacejka tires, a friction circle, downforce and an engine force map. Track limits become simple bounds on lateral offset." },
-      { title: "Progress as the objective", text: "The cost rewards distance covered along the track over a 4 s horizon. There is no penalty on lateral offset, so the racing line comes out of the optimization." },
-      { title: "Looking past the horizon", text: "A braking-feasible terminal speed limit and a distance-to-go terminal cost account for the track ahead. A non-uniform 25-interval grid keeps the problem small." }
+      { icon: "track", title: "Track-aware vehicle model", text: "Six-state dynamic bicycle model in Frenet–Serret coordinates, with Pacejka tires, a friction circle, downforce and an engine force map. Track limits become simple bounds on lateral offset." },
+      { icon: "flag", title: "Progress as the objective", text: "The cost rewards distance covered along the track over a 4 s horizon. There is no penalty on lateral offset, so the racing line comes out of the optimization." },
+      { icon: "horizon", title: "Looking past the horizon", text: "A braking-feasible terminal speed limit and a distance-to-go terminal cost account for the track ahead. A non-uniform 25-interval grid keeps the problem small." }
     ],
     figures: [
       { value: "91.2 s", label: "Monza lap in closed loop" },
@@ -72,21 +72,21 @@ window.PROJECTS = [
     id: "yaw-stability-control",
     featured: true,
     area: "dynamics",
-    label: "Course project · AuE 8500 · Clemson University · Spring 2026",
+    label: "Clemson University · Spring 2026",
     title: "Yaw Stability Control with MPC Torque Allocation",
     summary: "A two-layer stability controller for a four-wheel-independent-drive EV: a fuzzy controller sets the corrective yaw moment and a constrained MPC splits it across the four in-wheel motors.",
     preview: { type: "video", src: "assets/video/vsc-preview.mp4", poster: "assets/video/vsc-lowmu-dlc-poster.jpg", alt: "CarSim animation of the low-friction double lane change" },
     tags: ["Yaw-moment control", "MPC", "CarSim"],
     meta: [
       ["Type", "Simulation (Simulink + CarSim)"],
-      ["Team", "Abhishek Kedage, Shantanu More, Srujan Kulkarni"],
+      ["Team", "Srujan Kulkarni, Abhishek Kedage, Shantanu More"],
       ["Tools", "MATLAB, Simulink, CarSim"]
     ],
     overview: "With a motor at each wheel, a car can create a corrective yaw moment directly. The controller has to decide how much moment is needed and split it across four wheels without exceeding motor limits or saturating tire grip.",
     highlights: [
-      { title: "Fuzzy yaw-moment layer", text: "A 2-DOF reference model gives the target yaw rate; a Mamdani fuzzy controller maps yaw-rate and sideslip errors to a corrective yaw moment." },
-      { title: "MPC torque allocation", text: "Wheel slip ratios as states, torque increments as inputs, with motor-torque, torque-rate, yaw-moment and slip limits. Solved with Hildreth's QP method every 25 ms." },
-      { title: "CarSim co-simulation", text: "Tested on a CarSim SUV in a double lane change on dry and low-friction roads and a sine steer, with the controller on and off." }
+      { icon: "sliders", title: "Fuzzy yaw-moment layer", text: "A 2-DOF reference model gives the target yaw rate; a Mamdani fuzzy controller maps yaw-rate and sideslip errors to a corrective yaw moment." },
+      { icon: "torque", title: "MPC torque allocation", text: "Wheel slip ratios as states, torque increments as inputs, with motor-torque, torque-rate, yaw-moment and slip limits. Solved with Hildreth's QP method every 25 ms." },
+      { icon: "car", title: "CarSim co-simulation", text: "Tested on a CarSim SUV in a double lane change on dry and low-friction roads and a sine steer, with the controller on and off." }
     ],
     figures: [
       { value: "≈75%", label: "lower peak sideslip in a sine steer at 100 km/h" },
@@ -113,7 +113,7 @@ window.PROJECTS = [
     id: "hybrid-supervisory-control",
     featured: true,
     area: "powertrain",
-    label: "Course project · AuE 6610 · Clemson University · Fall 2026",
+    label: "Clemson University · Fall 2026",
     title: "Supervisory Control for a Plug-in Hybrid Vehicle",
     summary: "A Simulink model of a P2 plug-in hybrid based on the BMW 330e, with a rule-based supervisory controller for engine start/stop, clutch, torque split, gear selection and regenerative braking, benchmarked against a battery-electric BMW i4.",
     preview: {
@@ -132,14 +132,14 @@ window.PROJECTS = [
     tags: ["Hybrid supervisory control", "P2 plug-in hybrid", "Simulink"],
     meta: [
       ["Type", "Simulation"],
-      ["Team", "Rathin Jaikol, Andrei Ambalov, Srujan Kulkarni, Anoop Kumar"],
+      ["Team", "Srujan Kulkarni, Rathin Jaikol, Andrei Ambalov, Anoop Kumar"],
       ["Tools", "MATLAB, Simulink"]
     ],
     overview: "A plug-in hybrid has two power sources and a clutch between them, so a supervisory controller has to decide, every 10 ms, which source drives the car, when the engine runs, how hard it works and which gear to use. This project modeled a P2 plug-in hybrid based on the BMW 330e, designed that control logic, and compared the result with a battery-electric BMW i4 on the same daily commute.",
     highlights: [
-      { title: "P2 hybrid powertrain model", text: "2.0 L turbo engine fuel map, an 80 kW motor between the K0 clutch and an 8-speed gearbox, a 22.7 kWh battery model, and forward-facing driver and vehicle models." },
-      { title: "Rule-based supervisor", text: "Electric driving by default. The engine starts above 15 kW of demand or 70 km/h, runs on its best-efficiency line and charges the battery, with motor boost near full load. Hysteresis on every threshold stops the engine cycling." },
-      { title: "Gears and charge sustaining", text: "An offline shift map picks the gear with the least battery power in EV mode or the least fuel per kWh with the engine on. Below 20% SOC the controller holds the battery near 22%." }
+      { icon: "engine", title: "P2 hybrid powertrain model", text: "2.0 L turbo engine fuel map, an 80 kW motor between the K0 clutch and an 8-speed gearbox, a 22.7 kWh battery model, and forward-facing driver and vehicle models." },
+      { icon: "branch", title: "Rule-based supervisor", text: "Electric driving by default. The engine starts above 15 kW of demand or 70 km/h, runs on its best-efficiency line and charges the battery, with motor boost near full load. Hysteresis on every threshold stops the engine cycling." },
+      { icon: "gear", title: "Gears and charge sustaining", text: "An offline shift map picks the gear with the least battery power in EV mode or the least fuel per kWh with the engine on. Below 20% SOC the controller holds the battery near 22%." }
     ],
     figures: [
       { value: "42 mpg", label: "charge-sustaining fuel economy on FTP-75 (simulated)" },
@@ -168,13 +168,13 @@ window.PROJECTS = [
     id: "urea-scr-dosing",
     featured: true,
     area: "powertrain",
-    label: "Course project · Clemson University",
+    label: "Clemson University",
     title: "Urea Dosing Control for SCR Aftertreatment",
     summary: "A temperature-scheduled LPV model predictive controller for urea dosing, with a Kalman filter estimating ammonia storage on the catalyst, benchmarked in simulation against published controllers.",
     preview: {
       type: "diagram", src: "assets/diagrams/scr-system.svg",
       alt: "Urea-SCR aftertreatment system with the LPV-MPC dosing controller and the extended Kalman filter",
-      caption: "System and control architecture (simplified from the project's Simulink model). Engine-out NOx, exhaust temperature and flow come from GT-SUITE engine data; the EKF estimates the ammonia coverage θ that no sensor measures."
+      caption: "How the system fits together. Engine-out NOx, exhaust temperature and flow come from GT-SUITE engine data. The Kalman filter estimates how much ammonia is stored on the catalyst, which no sensor can measure."
     },
     tags: ["LPV-MPC", "Kalman filter", "Aftertreatment"],
     meta: [
@@ -184,13 +184,20 @@ window.PROJECTS = [
     ],
     overview: "Too little urea lets NOx through; too much lets ammonia slip out of the tailpipe. The key state, ammonia stored on the catalyst, can't be measured on board and its best value changes with temperature.",
     highlights: [
-      { title: "Temperature-scheduled model", text: "Three-state catalyst model with Arrhenius kinetics, linearized at 180, 300 and 500 °C and scheduled as an LPV model." },
-      { title: "Predictive dosing", text: "MPC balances storage tracking, dosing effort and an asymmetric penalty above 10 ppm ammonia slip." },
-      { title: "Estimation and benchmark", text: "An EKF estimates ammonia storage; the controller is compared with three published designs under noise, delay and parameter uncertainty." }
+      { icon: "thermo", title: "Temperature-scheduled model", text: "Three-state catalyst model with Arrhenius kinetics, linearized at 180, 300 and 500 °C and scheduled as an LPV model." },
+      { icon: "horizon", title: "Predictive dosing", text: "MPC balances storage tracking, dosing effort and an asymmetric penalty above 10 ppm ammonia slip." },
+      { icon: "target", title: "Estimation and benchmark", text: "An EKF estimates ammonia storage; the controller is compared with three published designs under noise, delay and parameter uncertainty." }
     ],
     results: [
       "NOx conversion stayed mostly between 40% and 70% over the test profile, with ammonia slip regulated around the 10 ppm limit.",
       "Similar NOx conversion to the published controllers in hot, low-storage conditions, with the fastest recovery of ammonia storage."
+    ],
+    tech: [
+      ["Catalyst model", "Three states: x = [C_NOx, θ, C_NH3], where θ is the fraction of catalyst sites holding ammonia. Arrhenius rate terms for ammonia adsorption and desorption, the SCR reaction and ammonia oxidation."],
+      ["LPV prediction model", "θ(k+1) = A(T) θ(k) + B(T) u(k), linearized at 180, 300 and 500 °C and scheduled on exhaust temperature T."],
+      ["MPC cost and limits", "Tracks the temperature-dependent target θ_ref(T), penalizes dosing effort, and adds an asymmetric penalty when ammonia slip exceeds 10 ppm. Dose limited to 0.03 ≤ u ≤ 0.07."],
+      ["Measurements", "y = C x + v with C = [1 0 0.05; 0 0 1]: the downstream NOx sensor also reads 5% of the ammonia, and a second sensor reads ammonia."],
+      ["Estimator", "An extended Kalman filter propagates the nonlinear model and corrects it with y, giving the coverage estimate θ̂ used by the MPC."]
     ],
     role: "I did the control modeling: derived the state equations of the catalyst model, and formulated the LPV-MPC and the extended Kalman filter.",
     next: "Simulation only; storage tracking against the reference still shows an offset, and the weights are fixed.",
@@ -199,7 +206,7 @@ window.PROJECTS = [
       { type: "image", src: "assets/img/scr-nox.webp", caption: "NOx in and out of the catalyst.", alt: "NOx concentrations over time" },
       { type: "image", src: "assets/img/scr-nh3-slip.webp", caption: "Ammonia slip against the 10 ppm limit.", alt: "Ammonia slip over time" }
     ],
-    todo: ["Add the course number if you want it shown."]
+    todo: []
   },
 
   /* ---------------------------------------------------------------------- */
@@ -207,7 +214,7 @@ window.PROJECTS = [
     id: "rc-lane-keeping",
     featured: true,
     area: "autonomy",
-    label: "Course project · AuE 8240 · Clemson University",
+    label: "Clemson University",
     title: "Vision-Based Autonomous RC Car",
     summary: "A scale RC car that keeps its lane from a roof camera, using Kalman-filtered lane estimates and a tuned Stanley controller, and reacts to STOP and school-zone signs detected by an R-CNN.",
     preview: { type: "video", src: "assets/video/rc-preview.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", alt: "The RC car following a taped lane" },
@@ -219,9 +226,9 @@ window.PROJECTS = [
     ],
     overview: "The goal was a scale car that follows a marked indoor lane in real time and responds to road signs, using webcams, two laptops and an Arduino.",
     highlights: [
-      { title: "Lane perception", text: "Calibrated 1280 × 720 camera (0.17 px reprojection error), Canny edges in a region of interest and Hough-line lane fits." },
-      { title: "Filtering and control", text: "Two 1-D Kalman filters smooth the lane center; a Stanley-type law with damping and a recovery boost steers the car." },
-      { title: "Sign response", text: "An R-CNN on a second laptop sends STOP, SLOW and CLEAR commands over UDP; an Arduino drives the servo and motor controller." }
+      { icon: "camera", title: "Lane perception", text: "Calibrated 1280 × 720 camera (0.17 px reprojection error), Canny edges in a region of interest and Hough-line lane fits." },
+      { icon: "steer", title: "Filtering and control", text: "Two 1-D Kalman filters smooth the lane center; a Stanley-type law with damping and a recovery boost steers the car." },
+      { icon: "stop", title: "Sign response", text: "An R-CNN on a second laptop sends STOP, SLOW and CLEAR commands over UDP; an Arduino drives the servo and motor controller." }
     ],
     results: [
       "Stable lane keeping on the indoor track with two smooth laps at the chosen speed setting.",
@@ -242,10 +249,14 @@ window.PROJECTS = [
   {
     id: "bunnybot",
     area: "autonomy",
-    label: "EYSIP-2022 internship · e-Yantra, IIT Bombay",
+    label: "e-Yantra, IIT Bombay · 2022",
     title: "Bunnybot: Self-Balancing Wheel-Legged Robot",
     summary: "A two-wheeled robot with five-bar-linkage legs that balances with LQR while changing its height, taken from CAD and simulation to working hardware.",
-    preview: { type: "image", src: "assets/img/bunnybot-hardware.webp", fit: "cover", alt: "The fabricated robot" },
+    preview: { type: "slides", alt: "Bunnybot: the fabricated robot, the exhibition and the CAD model", items: [
+      { src: "assets/img/bunnybot-hardware.webp", fit: "cover" },
+      { src: "assets/img/eyantra-exhibition-demo.webp", fit: "cover" },
+      { src: "assets/img/bunnybot-cad.webp" }
+    ] },
     tags: ["LQR", "ROS", "Five-bar linkage"],
     meta: [
       ["Type", "Hardware and simulation"],
@@ -254,9 +265,9 @@ window.PROJECTS = [
     ],
     overview: "Wheeled robots are fast on flat floors but stopped by tall obstacles; legged robots handle obstacles but move slowly. A wheel-legged robot, inspired by ETH Zürich's Ascento, aims for both.",
     highlights: [
-      { title: "Five-bar leg", text: "One motor drives both legs through a custom 1:1 gearbox, giving a height range of 6–22 cm." },
-      { title: "Simulation first", text: "Modeled in CoppeliaSim with a height-dependent LQR before building the hardware." },
-      { title: "ROS control stack", text: "IMU fusion and the LQR run on a Raspberry Pi; Arduino nodes run the wheel motors and a PID loop on the hips." }
+      { icon: "linkage", title: "Five-bar leg", text: "One motor drives both legs through a custom 1:1 gearbox, giving a height range of 6–22 cm." },
+      { icon: "monitor", title: "Simulation first", text: "Modeled in CoppeliaSim with a height-dependent LQR before building the hardware." },
+      { icon: "chip", title: "ROS control stack", text: "IMU fusion and the LQR run on a Raspberry Pi; Arduino nodes run the wheel motors and a PID loop on the hips." }
     ],
     results: [
       "The robot held its balance on hardware while changing height and recovered from 10° tilt disturbances.",
@@ -267,7 +278,7 @@ window.PROJECTS = [
       { type: "image", src: "assets/img/bunnybot-hardware.webp", fit: "cover", caption: "The fabricated robot.", alt: "Photo of the robot" },
       { type: "image", src: "assets/img/bunnybot-cad.webp", caption: "CAD model with the five-bar legs and gearbox.", alt: "Labelled CAD rendering" },
       { type: "image", src: "assets/img/eyantra-exhibition-team.webp", fit: "cover", caption: "Presenting Bunnybot at the EYSIP exhibition, IIT Bombay.", alt: "Team at the exhibition booth with the robot" },
-      { type: "image", src: "assets/img/eyantra-exhibition-demo.webp", fit: "cover", caption: "Explaining the robot to a visitor at the exhibition.", alt: "Team showing the robot to a visitor" }
+      { type: "image", src: "assets/img/eyantra-exhibition-demo.webp", fit: "cover", caption: "Explaining the robot to a senior Indian Navy officer at the exhibition.", alt: "The team showing the robot to a senior Indian Navy officer" }
     ],
     todo: []
   },
@@ -276,30 +287,35 @@ window.PROJECTS = [
   {
     id: "project-manas-suas",
     area: "autonomy",
-    label: "Student team · Project MANAS, MIT Manipal · 2022",
+    label: "Project MANAS, MIT Manipal · 2022",
     title: "Mechanical Design of an Autonomous UAV for AUVSI SUAS 2022",
-    summary: "Airframe, structures and mechanisms of a carbon-fibre hexacopter built to fly autonomously, map an area and airdrop a small ground robot. I was design head of the mechanical team.",
-    preview: { type: "image", src: "assets/img/manas-uav.webp", fit: "cover", alt: "The team's hexacopter" },
-    tags: ["Mechanical design", "Carbon fibre", "Structural analysis", "UAV"],
+    summary: "Airframe, structures and mechanisms of a carbon-fiber hexacopter built to fly autonomously, map an area and airdrop a small ground robot. I was design head of the mechanical team.",
+    preview: { type: "slides", alt: "The team's hexacopter, its frame stress analysis and its camera gimbal", items: [
+      { src: "assets/img/manas-uav-wide.webp", fit: "cover" },
+      { src: "assets/img/manas-frame-stress.webp" },
+      { src: "assets/img/manas-gimbal.webp" },
+      { src: "assets/img/manas-drop-mechanism.webp" }
+    ] },
+    tags: ["Mechanical design", "Carbon fiber", "Structural analysis", "UAV"],
     meta: [
       ["Type", "Mechanical design and hardware"],
       ["Role", "Design head, mechanical team"],
-      ["Tools", "SimScale, 3D printing, carbon-fibre layup"]
+      ["Tools", "SimScale, 3D printing, carbon-fiber layup"]
     ],
     overview: "The SUAS mission asks a team to fly waypoints autonomously, avoid obstacles, find and classify ground targets, map an area and airdrop a ground vehicle that drives itself to a target. This page covers the mechanical side: the airframe, its structures and its mechanisms.",
     highlights: [
-      { title: "Airframe", text: "A hexacopter, chosen over quad, octo and VTOL layouts, with hand-laid, vacuum-bagged carbon-fibre plates, a thrust-to-weight ratio of 2.2 and about 25 minutes of flight time." },
-      { title: "Structural checks", text: "Static simulation at full lift load (111.3 lbf over six arms) kept the frame within its material limits; arm mounts in carbon-fibre nylon passed load tests at twice the maximum motor thrust." },
-      { title: "Mechanisms", text: "A servo-driven winch that lowers the ground robot, a two-axis camera gimbal with vibration dampers, and a two-axis antenna tracker for the ground station." }
+      { icon: "drone", title: "Airframe", text: "A hexacopter, chosen over quad, octo and VTOL layouts, with hand-laid, vacuum-bagged carbon-fiber plates, a thrust-to-weight ratio of 2.2 and about 25 minutes of flight time." },
+      { icon: "beam", title: "Structural checks", text: "Static simulation at full lift load (111.3 lbf over six arms) kept the frame within its material limits; arm mounts in carbon-fiber nylon passed load tests at twice the maximum motor thrust." },
+      { icon: "gear", title: "Mechanisms", text: "A servo-driven winch that lowers the ground robot, a two-axis camera gimbal with vibration dampers, and a two-axis antenna tracker for the ground station." }
     ],
     results: [
-      "The 3D-printed carbon-fibre nylon arm mounts matched milled aluminium in testing while weighing 0.7 lb less.",
+      "The 3D-printed carbon-fiber nylon arm mounts matched milled aluminum in testing while weighing 0.7 lb less.",
       "The landing gear was simulated at 60 lb and impact-tested at several angles.",
-      "Summarised from the team's technical design report; competition results are not included."
+      "Summarized from the team's technical design report; competition results are not included."
     ],
     role: "I was design head of the mechanical team.",
     media: [
-      { type: "image", src: "assets/img/manas-uav.webp", fit: "cover", caption: "The team's hexacopter.", alt: "Photo of the hexacopter" },
+      { type: "image", src: "assets/img/manas-uav.webp", caption: "The team's hexacopter.", alt: "Photo of the hexacopter" },
       { type: "image", src: "assets/img/manas-frame-stress.webp", caption: "Static stress analysis of the frame at maximum lift load.", alt: "Frame colored by Tresca stress" },
       { type: "image", src: "assets/img/manas-drop-mechanism.webp", caption: "Winch drop mechanism for the ground robot.", alt: "Rendering of the drop mechanism" },
       { type: "image", src: "assets/img/manas-gimbal.webp", caption: "Two-axis camera gimbal.", alt: "Rendering of the camera gimbal" }
@@ -311,10 +327,14 @@ window.PROJECTS = [
   {
     id: "ev-three-wheeler",
     area: "powertrain",
-    label: "Powertrain internship · Stiger EV · 2023",
+    label: "Stiger EV · 2023",
     title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
     summary: "A control-oriented Simulink powertrain model with EKF-based battery state-of-charge estimation, driven by a real Pune drive cycle and checked against on-road test data.",
-    preview: { type: "image", src: "assets/img/ev3w-current-correlation.webp", alt: "Simulated and measured motor current" },
+    preview: { type: "slides", alt: "Model layout, measured and simulated motor current, and road gradient", items: [
+      { src: "assets/img/ev3w-model-layout.webp" },
+      { src: "assets/img/ev3w-current-correlation.webp" },
+      { src: "assets/img/ev3w-gradient.webp" }
+    ] },
     tags: ["Simulink", "EKF", "Field correlation"],
     meta: [
       ["Type", "Simulation and field-test correlation"],
@@ -323,9 +343,9 @@ window.PROJECTS = [
     ],
     overview: "Drivers of electric delivery three-wheelers need to know how far they can go on a charge, and engineers need a model they can trust before building prototypes.",
     highlights: [
-      { title: "Powertrain model", text: "A 3-DOF longitudinal vehicle model coupled with a mapped PMSM motor, transmission and an equivalent-circuit 48 V lithium-ion battery, with drag, rolling and grade resistance." },
-      { title: "SOC estimation", text: "An extended Kalman filter fuses terminal voltage, current and temperature to estimate battery state of charge online." },
-      { title: "Real-world correlation", text: "A 2455 s Pune city drive cycle and road gradient recorded with VBOX GPS, battery data logged with HIOKI instruments, payload drops and ECO/BOOST modes." }
+      { icon: "car", title: "Powertrain model", text: "A 3-DOF longitudinal vehicle model coupled with a mapped PMSM motor, transmission and an equivalent-circuit 48 V lithium-ion battery, with drag, rolling and grade resistance." },
+      { icon: "battery", title: "SOC estimation", text: "An extended Kalman filter fuses terminal voltage, current and temperature to estimate battery state of charge online." },
+      { icon: "gps", title: "Real-world correlation", text: "A 2455 s Pune city drive cycle and road gradient recorded with VBOX GPS, battery data logged with HIOKI instruments, payload drops and ECO/BOOST modes." }
     ],
     figures: [
       { value: "≈130 km", label: "predicted range at full load" },
@@ -349,21 +369,25 @@ window.PROJECTS = [
   {
     id: "battery-fault-diagnosis",
     area: "powertrain",
-    label: "Course project · AuE 8260 · Clemson University",
+    label: "Clemson University",
     title: "Observer-Based Battery Fault Diagnosis",
     summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
-    preview: { type: "image", src: "assets/img/battery-faultfree-residuals.webp", alt: "Fault-free residuals with thresholds" },
+    preview: { type: "slides", alt: "Residuals with thresholds, fault logic and detection time", items: [
+      { src: "assets/img/battery-faultfree-residuals.webp" },
+      { src: "assets/img/battery-fan-fault-logic.webp" },
+      { src: "assets/img/battery-detection-vs-current.webp" }
+    ] },
     tags: ["Fault diagnosis", "Observer", "BMS"],
     meta: [
       ["Type", "Simulation"],
-      ["Team", "Abhay Harinarayanan, Srujan Kulkarni, Grant C. Harley, Abdalrazeq Abu Al Kas"],
+      ["Team", "Srujan Kulkarni, Abhay Harinarayanan, Grant C. Harley, Abdalrazeq Abu Al Kas"],
       ["Tools", "MATLAB, Simulink"]
     ],
     overview: "A battery management system depends on current, voltage and temperature sensors. Faults must be caught quickly without false alarms from normal load swings and model error.",
     highlights: [
-      { title: "Observer residuals", text: "A copy of the electro-thermal model runs beside the plant; residuals compare measured and estimated voltage and temperatures." },
-      { title: "Quantile thresholds", text: "Thresholds are the 99.8–99.9% quantiles of residuals from a long fault-free run, which absorbs a known SOC disturbance." },
-      { title: "Fault isolation", text: "A small logic block maps the alarm pattern to a fault, tested across current levels from 0.5× to 2× nominal." }
+      { icon: "waves", title: "Observer residuals", text: "A copy of the electro-thermal model runs beside the plant; residuals compare measured and estimated voltage and temperatures." },
+      { icon: "bell", title: "Quantile thresholds", text: "Thresholds are the 99.8–99.9% quantiles of residuals from a long fault-free run, which absorbs a known SOC disturbance." },
+      { icon: "alert", title: "Fault isolation", text: "A small logic block maps the alarm pattern to a fault, tested across current levels from 0.5× to 2× nominal." }
     ],
     figures: [
       { value: "0–7 s", label: "detection, voltage and temperature sensor faults" },

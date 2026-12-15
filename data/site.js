@@ -18,7 +18,8 @@ window.SITE = {
 
   // About me: one short paragraph per line. Emojis are fine.
   about: [
-    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR). My research interests are vehicle controls, optimal control and model-based system design. Before Clemson, I spent two years in E&E product development at TATA.ev, working on ECU development and vehicle integration for the Harrier.ev."
+    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR), where I work on vehicle dynamics and control. My research interests are vehicle controls, optimal control and model-based system design.",
+    "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology, where I was design head of the mechanical team at Project MANAS."
   ],
 
   // Photos for the "Beyond the lab" section (assets/img/life/). Remove a line to hide it.
@@ -71,12 +72,13 @@ window.JOURNEY = [
     when: "Aug 2025 – Aug 2027 (expected)",
     title: "M.S. in Automotive Engineering",
     org: "Clemson University (CU-ICAR)",
+    location: "Greenville, SC, USA",
+    gpa: "GPA 3.94 / 4.00",
     brief: "Vehicle dynamics, powertrain controls, optimal control and model-based development.",
     logo: "assets/img/logos/cu-icar.png",
     color: "#f56600",
-    tags: ["GPA 3.94 / 4.00", "Optimal control", "Vehicle dynamics"],
+    tags: ["Optimal control", "Vehicle dynamics", "Model-based design"],
     details: [
-      "GPA 3.94 / 4.00.",
       "Coursework: Applied Optimal Control, Automotive Control Systems, Autonomous Driving Technology, Vehicle Safety and Stability.",
       "Graduate projects in nonlinear MPC for minimum-lap-time driving, yaw stability control, hybrid supervisory control, SCR dosing control, battery fault diagnosis and vision-based autonomy."
     ]
@@ -84,7 +86,8 @@ window.JOURNEY = [
   {
     when: "Jul 2023 – Jul 2025",
     title: "Product Development, E&E",
-    org: "TATA.ev (Tata Passenger Electric Mobility), Pune",
+    org: "TATA.ev (Tata Passenger Electric Mobility)",
+    location: "Pune, India",
     brief: "ECU development and vehicle integration for the Harrier.ev.",
     logo: "assets/img/logos/tata-ev.png",
     logoDark: true,
@@ -107,7 +110,8 @@ window.JOURNEY = [
   {
     when: "Jan – Jun 2023",
     title: "Powertrain Intern",
-    org: "Stiger EV (Speedloop Auto), Pune",
+    org: "Stiger EV (Speedloop Auto)",
+    location: "Pune, India",
     brief: "Powertrain model and battery SOC estimation for an electric cargo three-wheeler (my undergraduate thesis).",
     logo: "assets/img/logos/stiger-ev.png",
     color: "#f08c00",
@@ -126,6 +130,7 @@ window.JOURNEY = [
     when: "Jun – Jul 2022",
     title: "EYSIP-2022 Intern",
     org: "e-Yantra, IIT Bombay",
+    location: "Mumbai, India",
     brief: "Bunnybot: a self-balancing robot with height-adjustable legs.",
     logo: "assets/img/logos/iitb-eyantra.png",
     color: "#e5383b",
@@ -143,13 +148,16 @@ window.JOURNEY = [
     when: "Jul 2019 – Aug 2023",
     title: "B.Tech in Mechatronics Engineering",
     org: "Manipal Institute of Technology (MAHE)",
-    brief: "Design head of the mechanical team at Project MANAS, the institute's autonomous robotics team.",
+    location: "Manipal, India",
+    gpa: "GPA 8.39 / 10",
+    brief: "Undergraduate degree in mechatronics; thesis completed at Stiger EV.",
     logo: "assets/img/logos/mit-manipal.png",
     color: "#c96a2b",
-    tags: ["GPA 8.39 / 10", "Mechatronics", "Mechanical design"],
+    tags: ["Robotics", "BEV modeling", "Mechanical design"],
     details: [
-      "GPA 8.39 / 10.",
-      "Coursework: Heat Transfer and Thermodynamics, Linear Control Theory, Vehicle Dynamics, Electric and Hybrid Vehicles.",
+      "Coursework: Heat Transfer and Thermodynamics, Linear Control Theory, Vehicle Dynamics, Electric and Hybrid Vehicles."
+    ],
+    extras: [
       "Project MANAS: design head of the mechanical team for the autonomous hexacopter and ground robot built for AUVSI SUAS 2022."
     ],
     project: "project-manas-suas"
@@ -158,12 +166,12 @@ window.JOURNEY = [
 
 /* Skills, grouped. */
 window.SKILLS = [
-  { group: "Control & estimation", color: "#1c7ed6", img: "assets/skills/control.svg", caption: "fig. MPC prediction horizon",
+  { group: "Control & estimation", color: "#1c7ed6", img: "assets/skills/control.svg",
     items: ["MPC / NMPC", "LQR", "PID", "Classical control", "Frequency-domain analysis (Bode plots)", "State-space analysis", "Feedback & feedforward control", "Extended Kalman filter (EKF)", "Luenberger observer-based state estimation", "Sensor fusion"] },
-  { group: "Vehicle dynamics & powertrain", color: "#e8590c", img: "assets/skills/dynamics.svg", caption: "fig. bicycle model",
+  { group: "Vehicle dynamics & powertrain", color: "#e8590c", img: "assets/skills/dynamics.svg",
     items: ["Bicycle & quarter-car models", "Tire model analysis (Pacejka)", "Ride & handling", "Direct yaw-moment control", "Hybrid powertrain modeling", "Engine & battery modeling and analysis", "Supervisory control"] },
-  { group: "Software & simulation", color: "#0e8a7d", img: "assets/skills/software.svg", caption: "fig. closed-loop simulation",
+  { group: "Software & simulation", color: "#0e8a7d", img: "assets/skills/software.svg",
     items: ["MATLAB", "Simulink", "Simscape", "Stateflow", "CarSim", "GT-SUITE", "Python", "C/C++", "ROS"] },
-  { group: "Vehicle testing", color: "#7048e8", img: "assets/skills/testing.svg", caption: "fig. CAN bus signal",
+  { group: "Vehicle testing", color: "#7048e8", img: "assets/skills/testing.svg",
     items: ["DTC analysis", "End-of-Line validation", "CANalyzer", "VBOX", "HIOKI"] }
 ];

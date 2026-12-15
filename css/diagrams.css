@@ -20,3 +20,59 @@
 .dg-hx .ml text{fill:#7b8794;transition:fill .3s}
 .dg-hx[data-mode=ev] .ml-ev circle,.dg-hx[data-mode=chg] .ml-chg circle,.dg-hx[data-mode=eng] .ml-eng circle,.dg-hx[data-mode=boost] .ml-boost circle,.dg-hx[data-mode=brake] .ml-brake circle{fill:var(--c);stroke:var(--c)}
 .dg-hx[data-mode=ev] .ml-ev text,.dg-hx[data-mode=chg] .ml-chg text,.dg-hx[data-mode=eng] .ml-eng text,.dg-hx[data-mode=boost] .ml-boost text,.dg-hx[data-mode=brake] .ml-brake text{fill:#1f2933;font-weight:700}
+
+/* ---------- skill illustrations (assets/skills) ---------- */
+
+.dg-sk text{fill:currentColor}
+.il-k{fill:var(--k,#1c7ed6)!important}.il-k2{fill:#6b7785!important}.il-k3{fill:var(--ink2,#363d47)!important}.il-k4{fill:#e8ecf1!important}
+.il-road{stroke:#e9edf2}.il-target{stroke:var(--k,#1c7ed6);stroke-width:2.5;stroke-dasharray:7 6;fill:none}
+.il-dot,.il-dot0{fill:#9aa5b1}.il-track{stroke:var(--k,#1c7ed6);stroke-width:3;stroke-dasharray:100;stroke-dashoffset:0;opacity:.35}
+.il-accent{fill:var(--k,#1c7ed6)}.il-glass{fill:#d6e4f3}
+.il-body{fill:#fff;stroke:#3e4c59}.il-tyre{fill:#2b3440}.il-rim{fill:#cbd2d9}.il-spoke{stroke:#6b7785;stroke-width:1.6}
+.il-batt{fill:#e7f1fb;stroke:#1c7ed6;stroke-width:1.5}.il-cell{fill:#1c7ed6;opacity:.65}
+.il-motor{fill:#fff;stroke:var(--k,#1c7ed6);stroke-width:2.2}.il-bolt{stroke:var(--k,#1c7ed6);stroke-width:1.8;fill:none;stroke-linejoin:round}
+.il-spring{stroke:var(--k,#1c7ed6);stroke-width:2.2;fill:none;stroke-linejoin:round}
+.il-callout{stroke:#9aa5b1;stroke-width:1.3;stroke-dasharray:3 4;fill:none}
+.il-ground{stroke:#cbd2d9;stroke-width:2}.il-dash{stroke:#cbd2d9;stroke-width:3;stroke-linecap:round}.il-bumpshape{fill:#cbd2d9}
+.il-base{fill:#cbd2d9}.il-lid{fill:#3e4c59}.il-screen{fill:#111820}
+.il-blk{fill:#1f2a36;stroke:#63e6be;stroke-width:1.5}.il-wire{stroke:#63e6be;stroke-width:1.6;fill:none}
+.il-sig{fill:#ffd43b;opacity:0}.il-axis{stroke:#4b5866;stroke-width:1.3;fill:none}
+.il-plot{stroke:#74c0fc;stroke-width:2.6;fill:none;stroke-dasharray:100;stroke-dashoffset:0}
+.il-wire2{stroke:#3e4c59;stroke-width:2}.il-arc{stroke:var(--k,#1c7ed6);stroke-width:2.2;fill:none;stroke-linecap:round}
+.il-cable{stroke:#3e4c59;stroke-width:2.6;fill:none}.il-tablet{fill:#1f2933}
+.il-wave{stroke:#63e6be;stroke-width:2;fill:none;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:0}
+.il-box{fill:none;stroke:#9aa5b1;stroke-width:1.5}.il-tick{stroke:#51cf66;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:0}
+.il-carTop{opacity:0}.played .il-carTop{opacity:1}.played .il-carTop-idle{opacity:0}
+.il-wheel{transform-box:view-box}
+/* play: triggered on hover, focus, tap and once when first in view */
+.dg-sk.play .il-dot{animation:ilfade .5s var(--d) both}
+.dg-sk.play .il-track{animation:ildraw 4s linear both;opacity:.6}
+.dg-sk.play .il-wheel{animation:ilspin .6s linear 6}
+.dg-sk.play .il-roadline{animation:ilroad .6s linear 6}
+.dg-sk.play .il-bump{animation:ilbump 3.6s linear both}
+.dg-sk.play .il-body-bob{animation:ilbob 3.6s ease-in-out both}
+.dg-sk.play .il-code{transform-box:fill-box;transform-origin:left;animation:iltype .35s var(--d) both}
+.dg-sk.play .il-sig{animation:ilsig 1.6s 1.4s both}
+.dg-sk.play .il-blk0{animation:ilblk .5s 1.4s both}.dg-sk.play .il-blk1{animation:ilblk .5s 1.9s both}.dg-sk.play .il-blk2{animation:ilblk .5s 2.4s both}
+.dg-sk.play .il-plot{animation:ildraw 1.4s 2.6s both}
+.dg-sk.play .il-arc{animation:ilpulse 1.2s var(--d) 3}
+.dg-sk.play .il-wave{animation:ildraw 1.8s .2s both}
+.dg-sk.play .il-tick{animation:iltick .45s var(--d) both}
+@keyframes ilfade{from{opacity:0;transform:scale(.3)}to{opacity:1}}
+@keyframes ildraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes ilspin{to{transform:rotate(360deg)}}
+@keyframes ilroad{to{transform:translateX(-52px)}}
+@keyframes ilbump{from{transform:translateX(120px)}to{transform:translateX(-400px)}}
+@keyframes ilbob{0%,30%{transform:none}38%{transform:translateY(-7px)}46%{transform:translateY(3px)}54%{transform:translateY(-6px)}62%{transform:translateY(2px)}70%,100%{transform:none}}
+@keyframes iltype{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ilsig{0%{opacity:0}10%,90%{opacity:1}100%{opacity:0}}
+@keyframes ilblk{50%{fill:#63e6be}}
+@keyframes ilpulse{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes iltick{from{stroke-dashoffset:16}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dg-sk.play *{animation:none!important}}
+/* dark theme */
+[data-theme=dark] .il-road{stroke:#262e38}[data-theme=dark] .il-body{fill:#28313b;stroke:#c3cad3}[data-theme=dark] .il-glass{fill:#3b4d61}
+[data-theme=dark] .il-ground,[data-theme=dark] .il-dash{stroke:#3a4450}[data-theme=dark] .il-bumpshape{fill:#3a4450}
+[data-theme=dark] .il-base{fill:#4b5866}[data-theme=dark] .il-lid{fill:#5b6878}[data-theme=dark] .il-rim{fill:#6b7785}
+[data-theme=dark] .il-motor{fill:#28313b}[data-theme=dark] .il-batt{fill:#1b2b3d}[data-theme=dark] .il-wire2,[data-theme=dark] .il-cable{stroke:#9aa5b1}
+[data-theme=dark] .il-tyre{fill:#0b0e12;stroke:#7b8794;stroke-width:1.5}[data-theme=dark] .il-tablet{fill:#0f151b;stroke:#3a4450;stroke-width:1.5}

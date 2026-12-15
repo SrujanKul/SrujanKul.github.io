@@ -14,7 +14,7 @@
   const area = k => AREAS[k] || { name: "", color: "#888" };
   const todo = (items, title) => draft && items && items.length
     ? `<div class="todo"><b>${esc(title || "To add (visible in draft mode only)")}</b><ul>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
-  const label = p => `<span class="label"><span class="dot" style="--c:${esc(area(p.area).color)}"></span>${esc(p.label || area(p.area).name)}</span>`;
+  const label = p => `<span class="label"><span class="area-chip">${esc(area(p.area).name)}</span>${p.label ? `<span>${esc(p.label)}</span>` : ""}</span>`;
 
   /* ---------- links ---------- */
   const links = [];
@@ -46,7 +46,7 @@
   /* ---------- experience timeline ---------- */
   $("timeline").innerHTML = J.map((j, i) => {
     const proj = j.project && P.find(p => p.id === j.project);
-    const hasMore = (j.details && j.details.length) || j.image || j.roles || proj;
+    const hasMore = (j.details && j.details.length) || (j.extras && j.extras.length) || j.image || j.roles || proj;
     const now = /present|expected/i.test(j.when || "");
     const logo = j.logo
       ? `<span class="logo-tile${j.logoDark ? " dark" : ""}"><img src="${esc(j.logo)}" alt="${esc(j.org)} logo" loading="lazy"></span>`
@@ -55,7 +55,9 @@
       <p class="tl-when">${esc(j.when)}</p>
       <article class="tl-card">
       <div class="tl-head">${logo}
-        <div><p class="tl-when-m">${esc(j.when)}</p><h3>${esc(j.title)}</h3><p class="org">${esc(j.org)}</p>
+        <div><p class="tl-when-m">${esc(j.when)}</p>
+          <div class="tl-title"><h3>${esc(j.title)}</h3>${j.gpa ? `<span class="gpa">${esc(j.gpa)}</span>` : ""}</div>
+          <p class="org">${esc(j.org)}${j.location ? `<span class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>${esc(j.location)}</span>` : ""}</p>
           ${j.brief ? `<p class="brief">${esc(j.brief)}</p>` : ""}
           ${j.tags && j.tags.length ? `<ul class="mini-tags">${j.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>
         ${hasMore ? `<button class="toggle" type="button" aria-expanded="false" aria-controls="stop-${i}">Read more <i aria-hidden="true"></i></button>` : ""}
@@ -64,6 +66,7 @@
         <div>
           ${j.roles ? `<div class="roles">${j.roles.map(r => `<div>${esc(r)}</div>`).join("")}</div>` : ""}
           ${j.details && j.details.length ? `<ul>${j.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+          ${j.extras && j.extras.length ? `<p class="x-h">Extra-curricular activities</p><ul>${j.extras.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
           ${proj ? `<a class="t-link" href="#${esc(proj.id)}">View project: ${esc(proj.title)} →</a>` : ""}
         </div>
         ${j.image ? `<figure class="t-fig"><button type="button" data-src="${esc(j.image)}" data-cap="${esc(j.imageCaption || "")}" aria-label="Enlarge photo: ${esc(j.imageAlt || "")}"><img src="${esc(j.image)}" alt="${esc(j.imageAlt || "")}" loading="lazy"></button>${j.imageCaption ? `<figcaption>${esc(j.imageCaption)}</figcaption>` : ""}</figure>` : ""}
@@ -134,18 +137,19 @@
   const frame = (m, extra) => {
     if (!m) return `<div class="frame text"><b>—</b></div>`;
     if (m.type === "diagram") return `<div class="frame diagram compact ${extra || ""}" data-dg="${esc(m.src)}"${m.modes ? ` data-modes="${esc(modeList(m))}"` : ""} role="img" aria-label="${esc(m.alt || "")}"></div>`;
+    if (m.type === "slides") return `<div class="frame slides ${extra || ""}" role="img" aria-label="${esc(m.alt || "")}">${m.items.map((x, k) => `<img class="${x.fit === "cover" ? "cover" : "plot"}${k ? "" : " on"}" src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>`;
     if (m.type === "text") return `<div class="frame text"><b>${esc(m.text)}</b>${m.sub ? `<span>${esc(m.sub)}</span>` : ""}</div>`;
     if (m.type === "video") return `<div class="frame cover ${extra || ""}"><video class="loop" muted loop playsinline preload="metadata" ${m.poster ? `poster="${esc(m.poster)}"` : ""} aria-label="${esc(m.alt || "")}" src="${esc(m.src)}"></video></div>`;
     const cover = m.fit === "cover" || m.type === "gif";
     return `<div class="frame ${cover ? "cover" : "plot"} ${extra || ""}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`;
   };
   const tags = p => p.tags && p.tags.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-  const row = p => `<div class="row" id="row-${esc(p.id)}">
-      <a class="row-media" href="#${esc(p.id)}" aria-label="${esc(p.title)}" tabindex="-1" style="--glow:${esc(area(p.area).color)}">${frame(p.preview)}</a>
+  const row = p => `<div class="row" id="row-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
+      <a class="row-media" href="#${esc(p.id)}" aria-label="${esc(p.title)}" tabindex="-1">${frame(p.preview)}</a>
       <div>${label(p)}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p)}
-        <a class="pill" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more →</a></div>
+        <a class="pill more-btn" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more <span aria-hidden="true">→</span></a></div>
     </div>`;
-  const card = p => `<a class="card" href="#${esc(p.id)}" id="card-${esc(p.id)}">
+  const card = p => `<a class="card" href="#${esc(p.id)}" id="card-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
       ${frame(p.preview)}${label(p)}<h4>${esc(p.title)}</h4><p>${esc(p.summary)}</p><span class="more">Read more →</span></a>`;
   let filter = "all";
   const usedAreas = Object.keys(AREAS).filter(k => P.some(p => p.area === k));
@@ -159,9 +163,27 @@
     $("more-h").hidden = !m.length || !f.length;
     if (!show.length) $("featured").innerHTML = `<p class="empty">No projects in this area yet.</p>`;
     for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(b.dataset.a === filter));
-    watchLoops(); mountDiagrams(document);
+    watchLoops(); mountDiagrams(document); watchSlides(); revealItems();
   };
   $("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.a; renderList(); } });
+
+  /* image slideshows in project cards: crossfade while on screen */
+  const slideIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target; clearInterval(el._t); el._t = null;
+    if (e.isIntersecting && !reduce) el._t = setInterval(() => {
+      const im = el.querySelectorAll("img"), i = [...im].findIndex(x => x.classList.contains("on"));
+      im[i].classList.remove("on"); im[(i + 1) % im.length].classList.add("on");
+    }, 3000);
+  }), { threshold: 0.35 }) : null;
+  function watchSlides() { if (slideIO) for (const el of document.querySelectorAll(".frame.slides")) slideIO.observe(el); }
+  /* rows and cards slide in as they reach the screen */
+  const itemIO = !reduce && "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); itemIO.unobserve(e.target); }
+  }), { threshold: 0.12 }) : null;
+  function revealItems() {
+    const items = document.querySelectorAll("#featured .row, #more .card");
+    items.forEach((el, k) => { if (!itemIO) return; el.classList.add("rise"); el.style.setProperty("--i", k % 3); itemIO.observe(el); });
+  }
 
   /* looping previews play only while on screen, never with reduced motion */
   const loopIO = "IntersectionObserver" in window ? new IntersectionObserver(es => {
@@ -172,10 +194,24 @@
 
   /* ---------- skills & contact ---------- */
   $("skill-list").innerHTML = SK.map(g => `<article class="sk" style="--k:${esc(g.color || "#5f6773")}">
-      ${g.img ? `<div class="sk-fig" data-dg="${esc(g.img)}"></div>` : ""}
-      <div class="sk-body"><h3>${esc(g.group)}</h3>${g.caption ? `<p class="sk-cap">${esc(g.caption)}</p>` : ""}
+      ${g.img ? `<div class="sk-fig" data-dg="${esc(g.img)}" tabindex="0" aria-label="Play animation: ${esc(g.group)}"></div>` : ""}
+      <div class="sk-body"><h3>${esc(g.group)}</h3>
       <ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div></article>`).join("");
   mountDiagrams($("skill-list"));
+  const playSk = fig => {
+    const svg = fig.querySelector("svg"); if (!svg || reduce || svg.classList.contains("play")) return;
+    svg.classList.add("play", "played");
+    for (const a of svg.querySelectorAll("animateMotion")) { try { a.beginElement(); } catch (_) {} }
+    setTimeout(() => svg.classList.remove("play"), 4300);
+  };
+  for (const fig of document.querySelectorAll(".sk-fig")) {
+    ["mouseenter", "focus", "click"].forEach(ev => fig.addEventListener(ev, () => playSk(fig)));
+    fig.closest(".sk").addEventListener("mouseenter", () => playSk(fig));
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    const skIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => playSk(e.target), 250); skIO.unobserve(e.target); } }), { threshold: 0.6 });
+    document.querySelectorAll(".sk-fig").forEach(f => skIO.observe(f));
+  }
   const IC = {
     mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>`,
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3.5h3.5l1.7 4.3-2.2 1.5a11 11 0 0 0 6.7 6.7l1.5-2.2 4.3 1.7V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>`,
@@ -195,6 +231,34 @@
   if (!S.github) miss.push("GitHub (optional): set github in data/site.js.");
   $("contact-todo").innerHTML = todo(miss);
   $("foot").textContent = `© ${new Date().getFullYear()} ${S.name || ""}`;
+
+  /* ---------- step icons for "How it works" (24 × 24, stroke = currentColor) ---------- */
+  const STEP = {
+    track: `<path d="M4 20c5 0 3-8 8-8s3-8 8-8"/><path d="M4 20c5 0 3-8 8-8s3-8 8-8" stroke-dasharray="1 3.2" stroke-width="3" opacity=".35"/>`,
+    flag: `<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>`,
+    horizon: `<path d="M3 17l4-5 3 3 4-5"/><path d="M14 10l3-2 4 1" stroke-dasharray="2 2.5"/><path d="M14 4v16" opacity=".5"/>`,
+    sliders: `<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/>`,
+    torque: `<circle cx="12" cy="12" r="4"/><path d="M12 3a9 9 0 1 1-8.5 6"/><path d="M2.5 5.5L3.5 9l3.5-1"/>`,
+    car: `<path d="M3 15v-3l2-4h10l4 4h2v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6"/>`,
+    engine: `<rect x="5" y="9" width="12" height="9" rx="1.5"/><path d="M8 9V6h6v3M17 12h3v3h-3M5 13H3"/><path d="M9 13h4"/>`,
+    branch: `<path d="M12 3l4 4-4 4-4-4z"/><path d="M12 11v3M12 14H6v3M12 14h6v3"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/>`,
+    gear: `<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/><circle cx="12" cy="12" r="6.5"/>`,
+    thermo: `<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>`,
+    target: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>`,
+    camera: `<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>`,
+    steer: `<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 10.5L10 12M20.2 10.5L14 12M12 14v6.5"/>`,
+    stop: `<path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z"/><path d="M8 12h8"/>`,
+    linkage: `<circle cx="5" cy="18" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.2 16.4l4.6-6.8M13.2 9.6l4.6 6.8M7 18h10"/>`,
+    monitor: `<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M6 13l3-4 3 2 3-4 3 2"/>`,
+    chip: `<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>`,
+    drone: `<path d="M7 7l10 10M17 7L7 17"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><rect x="10" y="10" width="4" height="4" rx="1"/>`,
+    beam: `<path d="M3 10h18v4H3z"/><path d="M7 3v5M12 3v5M17 3v5"/><path d="M5.5 6.5L7 8l1.5-1.5M10.5 6.5L12 8l1.5-1.5M15.5 6.5L17 8l1.5-1.5"/><path d="M5 14v6M19 14v6"/>`,
+    battery: `<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/><path d="M11 9l-2 3h3l-2 3"/>`,
+    gps: `<path d="M12 21s-6-5.4-6-10a6 6 0 0 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/><path d="M17.5 3.5a7 7 0 0 1 2.5 3M6.5 3.5A7 7 0 0 0 4 6.5"/>`,
+    waves: `<path d="M3 10c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 16c2-4 4-4 6 0s4 4 6 0 4-4 6 0" opacity=".55"/>`,
+    bell: `<path d="M3 19c4 0 4-12 9-12s5 12 9 12"/><path d="M16 4v16" stroke-dasharray="2 2"/><path d="M3 19h18"/>`,
+    alert: `<path d="M12 4L2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".9" fill="currentColor"/>`
+  };
 
   /* ---------- project page ---------- */
   const page = $("page"), body = $("p-body");
@@ -223,7 +287,8 @@
       ${todo(p.todo)}
       <p class="lede">${esc(p.overview || p.summary)}</p>
       ${hero}
-      ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><div class="ideas">${p.highlights.map((h, k) => `<div><b><span>${k + 1}</span>${esc(h.title)}</b><p>${esc(h.text)}</p></div>`).join("")}</div></section>` : ""}
+      ${p.highlights && p.highlights.length ? `<section class="p-sec"><h3>How it works</h3><ol class="ideas" style="--a:${esc(area(p.area).color)}">${p.highlights.map((h, k) => `<li><span class="step-ic">${STEP[h.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${STEP[h.icon]}</svg>` : ""}<i>${k + 1}</i></span><b>${esc(h.title)}</b><p>${esc(h.text)}</p></li>`).join("")}</ol></section>` : ""}
+      ${p.tech && p.tech.length ? `<section class="p-sec"><h3>Under the hood</h3><dl class="tech">${p.tech.map(t => `<div><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join("")}</dl></section>` : ""}
       ${(p.figures && p.figures.length) || (p.results && p.results.length) ? `<section class="p-sec"><h3>Results</h3>
         ${p.figures && p.figures.length ? `<div class="stats">${p.figures.map(f => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>` : ""}
         ${p.results && p.results.length ? `<ul>${p.results.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}</section>` : ""}
@@ -236,6 +301,7 @@
         ${next ? `<a class="pill" href="#${esc(next.id)}">${esc(next.title)} →</a>` : ""}
       </nav>`;
     $("p-name").textContent = p.title;
+    body.style.setProperty("--a", area(p.area).color);
     mountDiagrams(body);
   };
   const open = id => {
@@ -284,6 +350,18 @@
     if (e.key === "Escape") location.hash = "projects";
     else if (e.key === "Tab") trap(page, e);
   });
+
+  /* ---------- night mode ---------- */
+  const tb = $("theme-btn"), root = document.documentElement;
+  const setTheme = (t, save) => {
+    root.dataset.theme = t;
+    tb.setAttribute("aria-label", t === "dark" ? "Switch to day mode" : "Switch to night mode");
+    tb.title = t === "dark" ? "Day mode" : "Night mode";
+    const m = $("theme-color"); if (m) m.content = t === "dark" ? "#0f1318" : "#ffffff";
+    if (save) { try { localStorage.setItem("theme", t); } catch (_) {} }
+  };
+  setTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+  tb.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
 
   /* ---------- gentle reveal on scroll ---------- */
   const rs = document.querySelectorAll(".reveal");

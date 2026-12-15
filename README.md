@@ -51,7 +51,8 @@ Edit `data/site.js`:
   `alt`). Photos live in `assets/img/life/`. Delete a line to hide a photo, or
   empty the list to hide the whole section.
 - `SKILLS`: the skill cards. Each has `group` (title), `items` (chips),
-  `color`, `img` (an SVG in `assets/skills/`) and a short `caption`.
+  `color` and `img` (an animated SVG in `assets/skills/`; it plays when the
+  card comes into view and again on hover or tap).
 - `interests`: the "Outside work" tiles under the About text. Each has a
   `label` and an `icon`: `soccer`, `racecar`, `football`, `plane` or `mountain`.
 - `emails`, `phones`, `instagram`, `facebook`: shown in the Contact section.
@@ -59,6 +60,9 @@ Edit `data/site.js`:
 - `JOURNEY` entries can also have `color` (the entry's accent colour), `tags`
   (small chips) and `logoDark: true` for a logo on a black background. An
   entry whose `when` contains "Present" or "expected" gets a filled dot.
+  `location` (city and country) appears next to the organisation, `gpa`
+  appears as a badge beside the title, and `extras` lists items under an
+  "Extra-curricular activities" heading when the entry is opened.
 
 ### Logos
 
@@ -73,6 +77,12 @@ hide it without deleting its text. Hidden entries are still readable in the
 page source, so delete anything that must stay private. The Deep Orange entries
 were removed from the site; a copy is saved in the Claude project
 "Portfolio website" (claude/website-drafts/deep-orange-entries.md).
+
+## Night mode
+
+The moon button in the header switches to night mode. The site starts in the
+visitor's system setting and remembers their choice. Colours for both modes
+are the variables at the top of `css/style.css`.
 
 ## Draft mode
 
@@ -102,6 +112,16 @@ The diagram then appears in the project list and at the top of the project
 page, and all `media` items go under "Figures". With a `modes` list (as on
 the hybrid project) the home page cycles through the modes and the project
 page shows a button for each one.
+
+A project card can cycle through a few pictures instead:
+`preview: { type: "slides", alt: "...", items: [{ src: "...", fit: "cover" }, { src: "..." }] }`.
+Use `fit: "cover"` for photos and leave it out for plots.
+
+Each step under "How it works" (`highlights`) can have an `icon`: track, flag,
+horizon, sliders, torque, car, engine, branch, gear, thermo, target, camera,
+steer, stop, linkage, monitor, chip, drone, beam, battery, gps, waves, bell or
+alert. An optional `tech` list of `[heading, text]` pairs adds an
+"Under the hood" section with the technical details.
 
 For movement on the project list, set `preview` to a short silent clip:
 `{ type: "video", src: "assets/video/name-preview.mp4", poster: "..." }`.

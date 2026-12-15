@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srujan Kulkarni</title>
 <meta name="description" content="Srujan Kulkarni: M.S. Automotive Engineering student at Clemson University (CU-ICAR) working on vehicle controls, optimal control and model-based system design.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" id="theme-color">
+<script>
+/* pick the theme before the page draws: saved choice, else the system setting */
+(function(){var t="light";try{t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}
+document.documentElement.dataset.theme=t;})();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://srujankul.github.io/">
 <meta property="og:type" content="website">
@@ -28,11 +33,15 @@
     <a class="brand" href="#about" id="brand">Srujan Kulkarni</a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
       <span id="nav-resume"></span>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to night mode" title="Night mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -50,11 +59,6 @@
     <figure class="portrait"><img id="photo" alt="Portrait of Srujan Kulkarni" width="600" height="720"></figure>
   </section>
 
-  <section class="wrap sec alt reveal" id="experience" aria-labelledby="exp-h">
-    <h2 id="exp-h">Experience &amp; Education</h2>
-    <ol class="tl-list" id="timeline"></ol>
-  </section>
-
   <section class="wrap sec reveal" id="projects" aria-labelledby="proj-h">
     <div class="sec-top">
       <h2 id="proj-h">Projects</h2>
@@ -65,18 +69,23 @@
     <div class="cards" id="more"></div>
   </section>
 
-  <section class="wrap sec alt reveal" id="skills" aria-labelledby="skills-h">
+  <section class="wrap sec alt reveal" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience &amp; Education</h2>
+    <ol class="tl-list" id="timeline"></ol>
+  </section>
+
+  <section class="wrap sec reveal" id="skills" aria-labelledby="skills-h">
     <h2 id="skills-h">Skills</h2>
     <div class="skills" id="skill-list"></div>
   </section>
 
-  <section class="wrap sec reveal" id="life" aria-labelledby="life-h">
+  <section class="wrap sec alt reveal" id="life" aria-labelledby="life-h">
     <h2 id="life-h">Beyond the lab</h2>
     <p class="muted sec-intro">Game days and city trips.</p>
     <div class="life-grid" id="life-grid"></div>
   </section>
 
-  <section class="wrap sec alt contact reveal" id="contact" aria-labelledby="contact-h">
+  <section class="wrap sec contact reveal" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Contact</h2>
     <p class="muted sec-intro">Feel free to reach out.</p>
     <div class="contact-grid" id="contact-grid"></div>
