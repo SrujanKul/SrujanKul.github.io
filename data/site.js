@@ -18,9 +18,18 @@ window.SITE = {
 
   // About me: one short paragraph per line. Emojis are fine.
   about: [
-    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR), where I work on vehicle dynamics and control. My research interests are vehicle controls, optimal control and model-based system design.",
-    "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology, where I was design head of the mechanical team at Project MANAS."
+    "I'm a master's student in Automotive Engineering at Clemson University (CU-ICAR) 🎓, where I work on vehicle dynamics and control 🚗. My research interests are vehicle controls, optimal control and model-based system design ⚙️",
+    "Before Clemson, I spent two years in E&E product development at TATA.ev in Pune ⚡, working on ECU development and vehicle integration for the Harrier.ev. I did my undergraduate degree in Mechatronics Engineering at Manipal Institute of Technology 🤖"
   ],
+
+  // Quick facts under the About text. Delete a line to hide it.
+  facts: [
+    { icon: "🎓", k: "Studying", v: "M.S. Automotive Engineering, Clemson CU-ICAR (Aug 2025 – Aug 2027)" },
+    { icon: "💼", k: "Industry", v: "2 years in E&E product development at TATA.ev" },
+    { icon: "🛠️", k: "Core tools", v: "MATLAB/Simulink · CarSim · GT-SUITE · Python" },
+    { icon: "📍", k: "Based in", v: "Greenville, SC, USA" }
+  ],
+  openTo: "Open to full-time opportunities in the US",
 
   // Photos for the "Beyond the lab" section (assets/img/life/). Remove a line to hide it.
   life: [
@@ -128,7 +137,7 @@ window.JOURNEY = [
   },
   {
     when: "Jun – Jul 2022",
-    title: "EYSIP-2022 Intern",
+    title: "Robotics Intern",
     org: "e-Yantra, IIT Bombay",
     location: "Mumbai, India",
     brief: "Bunnybot: a self-balancing robot with height-adjustable legs.",
@@ -173,5 +182,5 @@ window.SKILLS = [
   { group: "Software & simulation", color: "#0e8a7d", img: "assets/skills/software.svg",
     items: ["MATLAB", "Simulink", "Simscape", "Stateflow", "CarSim", "GT-SUITE", "Python", "C/C++", "ROS"] },
   { group: "Vehicle testing", color: "#7048e8", img: "assets/skills/testing.svg",
-    items: ["DTC analysis", "End-of-Line validation", "CANalyzer", "VBOX", "HIOKI"] }
+    items: ["CAN / LIN", "DTC analysis", "End-of-Line validation", "CANalyzer", "VBOX", "HIOKI"] }
 ];

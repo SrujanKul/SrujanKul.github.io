@@ -48,7 +48,7 @@
 .dg-sk.play .il-dot{animation:ilfade .5s var(--d) both}
 .dg-sk.play .il-track{animation:ildraw 4s linear both;opacity:.6}
 .dg-sk.play .il-wheel{animation:ilspin .6s linear 6}
-.dg-sk.play .il-roadline{animation:ilroad .6s linear 6}
+
 .dg-sk.play .il-bump{animation:ilbump 3.6s linear both}
 .dg-sk.play .il-body-bob{animation:ilbob 3.6s ease-in-out both}
 .dg-sk.play .il-code{transform-box:fill-box;transform-origin:left;animation:iltype .35s var(--d) both}
@@ -76,3 +76,8 @@
 [data-theme=dark] .il-base{fill:#4b5866}[data-theme=dark] .il-lid{fill:#5b6878}[data-theme=dark] .il-rim{fill:#6b7785}
 [data-theme=dark] .il-motor{fill:#28313b}[data-theme=dark] .il-batt{fill:#1b2b3d}[data-theme=dark] .il-wire2,[data-theme=dark] .il-cable{stroke:#9aa5b1}
 [data-theme=dark] .il-tyre{fill:#0b0e12;stroke:#7b8794;stroke-width:1.5}[data-theme=dark] .il-tablet{fill:#0f151b;stroke:#3a4450;stroke-width:1.5}
+.il-sline{stroke:var(--k,#1c7ed6);stroke-width:3;stroke-linecap:round;opacity:.45}
+.dg-sk.play .il-speed{animation:ilspeed .5s ease-in-out 8 alternate}
+@keyframes ilspeed{to{transform:translateX(-10px);opacity:.4}}
+.dg-sk.play .il-roadline{animation:ilroad2 .45s linear 9}
+@keyframes ilroad2{to{transform:translateX(-60px)}}

@@ -33,6 +33,7 @@ window.PROJECTS = [
     label: "Clemson University · Fall 2026",
     title: "Minimum-Lap-Time Racing with Nonlinear MPC",
     summary: "A nonlinear model predictive controller that plans the racing line and speed profile online. In closed loop with a separate Simulink vehicle model, it drove a full lap of Monza in 91.2 s.",
+    result: "91.2 s lap of Monza in closed loop, with a racing line that emerged from the optimization",
     preview: { type: "video", src: "assets/video/nmpc-preview.mp4", poster: "assets/video/nmpc-monza-lap-poster.jpg", alt: "Chase-camera animation of the simulated car at Monza" },
     tags: ["Nonlinear MPC", "CasADi + IPOPT", "Simulink"],
     meta: [
@@ -75,6 +76,7 @@ window.PROJECTS = [
     label: "Clemson University · Spring 2026",
     title: "Yaw Stability Control with MPC Torque Allocation",
     summary: "A two-layer stability controller for a four-wheel-independent-drive EV: a fuzzy controller sets the corrective yaw moment and a constrained MPC splits it across the four in-wheel motors.",
+    result: "About 75% lower peak sideslip in a 100 km/h sine steer; no spin-out on a low-grip lane change",
     preview: { type: "video", src: "assets/video/vsc-preview.mp4", poster: "assets/video/vsc-lowmu-dlc-poster.jpg", alt: "CarSim animation of the low-friction double lane change" },
     tags: ["Yaw-moment control", "MPC", "CarSim"],
     meta: [
@@ -116,6 +118,7 @@ window.PROJECTS = [
     label: "Clemson University · Fall 2026",
     title: "Supervisory Control for a Plug-in Hybrid Vehicle",
     summary: "A Simulink model of a P2 plug-in hybrid based on the BMW 330e, with a rule-based supervisory controller for engine start/stop, clutch, torque split, gear selection and regenerative braking, benchmarked against a battery-electric BMW i4.",
+    result: "848 km range on a full battery and tank and 42 mpg when charge-sustaining (FTP-75, simulated)",
     preview: {
       type: "diagram", src: "assets/diagrams/phev-supervisor.svg",
       alt: "P2 hybrid powertrain with the supervisory controller; power flow shown for each operating mode",
@@ -171,6 +174,7 @@ window.PROJECTS = [
     label: "Clemson University",
     title: "Urea Dosing Control for SCR Aftertreatment",
     summary: "A temperature-scheduled LPV model predictive controller for urea dosing, with a Kalman filter estimating ammonia storage on the catalyst, benchmarked in simulation against published controllers.",
+    result: "NOx conversion mostly 40–70%, with ammonia slip held near the 10 ppm limit",
     preview: {
       type: "diagram", src: "assets/diagrams/scr-system.svg",
       alt: "Urea-SCR aftertreatment system with the LPV-MPC dosing controller and the extended Kalman filter",
@@ -217,6 +221,7 @@ window.PROJECTS = [
     label: "Clemson University",
     title: "Vision-Based Autonomous RC Car",
     summary: "A scale RC car that keeps its lane from a roof camera, using Kalman-filtered lane estimates and a tuned Stanley controller, and reacts to STOP and school-zone signs detected by an R-CNN.",
+    result: "Stable laps on the indoor lane; slowed for school zones and held a 3 s stop at STOP signs",
     preview: { type: "video", src: "assets/video/rc-preview.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", alt: "The RC car following a taped lane" },
     tags: ["Lane detection", "Stanley control", "Kalman filter"],
     meta: [
@@ -238,7 +243,7 @@ window.PROJECTS = [
     role: "",
     next: "Next steps: a larger sign dataset, acknowledged messages for critical commands, and tighter timing between the two computers.",
     media: [
-      { type: "video", src: "assets/video/rc-lane-keeping-run.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", caption: "Track run on the indoor lane, played at 1.5× speed (with sound).", alt: "Video of the RC car driving the lane" },
+      { type: "video", src: "assets/video/rc-lane-keeping-run.mp4", poster: "assets/video/rc-lane-keeping-poster.jpg", caption: "Track run on the indoor lane, played at 2.25× speed (with sound).", alt: "Video of the RC car driving the lane" },
       { type: "image", src: "assets/img/adt-lane-overlay.webp", caption: "Lane detection with the estimated lane center and image center.", alt: "Camera frame with detected lane lines" },
       { type: "image", src: "assets/img/adt-architecture.webp", caption: "System architecture.", alt: "Block diagram of the autonomy stack" }
     ],
@@ -252,6 +257,7 @@ window.PROJECTS = [
     label: "e-Yantra, IIT Bombay · 2022",
     title: "Bunnybot: Self-Balancing Wheel-Legged Robot",
     summary: "A two-wheeled robot with five-bar-linkage legs that balances with LQR while changing its height, taken from CAD and simulation to working hardware.",
+    result: "Balanced on hardware while changing height, and recovered from 10° tilt disturbances",
     preview: { type: "slides", alt: "Bunnybot: the fabricated robot, the exhibition and the CAD model", items: [
       { src: "assets/img/bunnybot-hardware.webp", fit: "cover" },
       { src: "assets/img/eyantra-exhibition-demo.webp", fit: "cover" },
@@ -290,6 +296,7 @@ window.PROJECTS = [
     label: "Project MANAS, MIT Manipal · 2022",
     title: "Mechanical Design of an Autonomous UAV for AUVSI SUAS 2022",
     summary: "Airframe, structures and mechanisms of a carbon-fiber hexacopter built to fly autonomously, map an area and airdrop a small ground robot. I was design head of the mechanical team.",
+    result: "3D-printed carbon-fiber nylon arm mounts matched milled aluminum at 0.7 lb less weight",
     preview: { type: "slides", alt: "The team's hexacopter, its frame stress analysis and its camera gimbal", items: [
       { src: "assets/img/manas-uav-wide.webp", fit: "cover" },
       { src: "assets/img/manas-frame-stress.webp" },
@@ -330,6 +337,7 @@ window.PROJECTS = [
     label: "Stiger EV · 2023",
     title: "Powertrain Model and SOC Estimation for an Electric Cargo Three-Wheeler",
     summary: "A control-oriented Simulink powertrain model with EKF-based battery state-of-charge estimation, driven by a real Pune drive cycle and checked against on-road test data.",
+    result: "About 130 km predicted range at full load, within 8.15% of the field test",
     preview: { type: "slides", alt: "Model layout, measured and simulated motor current, and road gradient", items: [
       { src: "assets/img/ev3w-model-layout.webp" },
       { src: "assets/img/ev3w-current-correlation.webp" },
@@ -372,6 +380,7 @@ window.PROJECTS = [
     label: "Clemson University",
     title: "Observer-Based Battery Fault Diagnosis",
     summary: "Observer residuals with data-driven quantile thresholds that detect and isolate sensor and cooling-fan faults in an electro-thermal lithium-ion battery model.",
+    result: "All three observable faults detected and isolated, with no misses",
     preview: { type: "slides", alt: "Residuals with thresholds, fault logic and detection time", items: [
       { src: "assets/img/battery-faultfree-residuals.webp" },
       { src: "assets/img/battery-fan-fault-logic.webp" },

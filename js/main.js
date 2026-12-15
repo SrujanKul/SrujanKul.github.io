@@ -39,6 +39,8 @@
   const ICON_COL = { racecar: "#e03131", soccer: "#0e8a7d", football: "#b5651d", plane: "#1c7ed6", mountain: "#f08c00" };
   const ints = (S.interests || []).map(t => typeof t === "string" ? { label: t } : t);
   $("about-body").innerHTML = (S.about || []).map(t => `<p>${esc(t)}</p>`).join("")
+    + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>` : "")
+    + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
     + (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}">${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}</li>`).join("")}</ul></div>` : "");
   $("links").innerHTML = links.join("");
   if (S.headshot) $("photo").src = S.headshot; else $("photo").closest("figure").remove();
@@ -144,23 +146,26 @@
     return `<div class="frame ${cover ? "cover" : "plot"} ${extra || ""}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></div>`;
   };
   const tags = p => p.tags && p.tags.length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-  const row = p => `<div class="row" id="row-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
-      <a class="row-media" href="#${esc(p.id)}" aria-label="${esc(p.title)}" tabindex="-1">${frame(p.preview)}</a>
-      <div>${label(p)}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags(p)}
-        <a class="pill more-btn" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more <span aria-hidden="true">→</span></a></div>
-    </div>`;
-  const card = p => `<a class="card" href="#${esc(p.id)}" id="card-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
-      ${frame(p.preview)}${label(p)}<h4>${esc(p.title)}</h4><p>${esc(p.summary)}</p><span class="more">Read more →</span></a>`;
+  const result = p => p.result || (p.figures && p.figures.length ? `${p.figures[0].value} ${p.figures[0].label}` : "");
+  const card = p => `<article class="pcard" id="pc-${esc(p.id)}" style="--a:${esc(area(p.area).color)}">
+      <a class="pmedia" href="#${esc(p.id)}" tabindex="-1" aria-hidden="true">${frame(p.preview)}</a>
+      <div class="pbody">
+        ${label(p)}
+        <h3><a href="#${esc(p.id)}">${esc(p.title)}</a></h3>
+        <p class="psum">${esc(p.summary)}</p>
+        ${result(p) ? `<p class="result"><b>Result</b><span>${esc(result(p))}</span></p>` : ""}
+        ${tags(p)}
+        <a class="pill more-btn" href="#${esc(p.id)}" id="card-${esc(p.id)}">Read more <span aria-hidden="true">→</span></a>
+      </div>
+    </article>`;
   let filter = "all";
   const usedAreas = Object.keys(AREAS).filter(k => P.some(p => p.area === k));
   $("filters").innerHTML = [`<button type="button" class="chip" data-a="all">All</button>`]
     .concat(usedAreas.map(k => `<button type="button" class="chip" data-a="${esc(k)}"><span class="dot" style="--c:${esc(AREAS[k].color)}"></span>${esc(AREAS[k].name)}</button>`)).join("");
   const renderList = () => {
     const show = P.filter(p => filter === "all" || p.area === filter);
-    const f = show.filter(p => p.featured), m = show.filter(p => !p.featured);
-    $("featured").innerHTML = f.map(row).join("");
-    $("more").innerHTML = m.length ? m.map(card).join("") : "";
-    $("more-h").hidden = !m.length || !f.length;
+    $("featured").innerHTML = show.map(card).join("");
+    $("proj-count").textContent = `${show.length} project${show.length === 1 ? "" : "s"}`;
     if (!show.length) $("featured").innerHTML = `<p class="empty">No projects in this area yet.</p>`;
     for (const b of document.querySelectorAll("#filters .chip")) b.setAttribute("aria-pressed", String(b.dataset.a === filter));
     watchLoops(); mountDiagrams(document); watchSlides(); revealItems();
@@ -181,8 +186,8 @@
     if (e.isIntersecting) { e.target.classList.add("in"); itemIO.unobserve(e.target); }
   }), { threshold: 0.12 }) : null;
   function revealItems() {
-    const items = document.querySelectorAll("#featured .row, #more .card");
-    items.forEach((el, k) => { if (!itemIO) return; el.classList.add("rise"); el.style.setProperty("--i", k % 3); itemIO.observe(el); });
+    const items = document.querySelectorAll("#featured .pcard");
+    items.forEach((el, k) => { if (!itemIO) return; el.classList.add("rise"); el.style.setProperty("--i", k % 2); itemIO.observe(el); });
   }
 
   /* looping previews play only while on screen, never with reduced motion */
