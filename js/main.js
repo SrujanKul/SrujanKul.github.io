@@ -63,8 +63,9 @@
   const HL = S.highlights || [];
   $("highlights").innerHTML = HL.length ? `<p class="rs-h">${esc(S.highlightsTitle || "Selected results")}</p>${HL.map(x => `<a class="rs" href="#${esc(x.project)}" style="--rc:${esc(x.color || "var(--accent)")}"><b>${esc(x.value)}</b><span>${rich(x.label)}</span></a>`).join("")}` : "";
   if (!HL.length) $("highlights").hidden = true;
-  $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("")
-    + (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
+  $("about-body").innerHTML = (S.about || []).map(t => `<p>${rich(t).replace(/([^\s>]+)<\/strong>\u00a0\{go-tigers\}/, `<span class="nw">$1\u00a0${TIGERS}</span></strong>`).replace("{go-tigers}", TIGERS)}</p>`).join("");
+  // facts box and "open to" line sit in the second row, next to the achievements box
+  $("about-facts").innerHTML = (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
   ;
   $("interests").innerHTML = (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");

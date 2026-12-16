@@ -19,7 +19,8 @@
 
   function mount(host, opt) {
     const compact = !!opt.compact;
-    const svg = el("svg", { viewBox: `0 0 ${D.w} ${D.h}`, class: "rl" + (compact ? " compact" : ""), "aria-hidden": "true" });
+    // on cards the frame is 16:10 like every other card, so the scene fills it and trims the sides a little
+    const svg = el("svg", { viewBox: `0 0 ${D.w} ${D.h}`, class: "rl" + (compact ? " compact" : ""), "aria-hidden": "true", ...(compact ? { preserveAspectRatio: "xMidYMid slice" } : {}) });
     const road = line(0, n - 1, () => 0);
     el("path", { d: road, class: "rl-road", "stroke-width": D.half * 2 }, svg);
     el("path", { d: line(0, n - 1, () => D.half), class: "rl-edge" }, svg);

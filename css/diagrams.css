@@ -100,6 +100,7 @@
 
 /* racing-line animation (js/anim-racing.js) */
 .frame.anim{aspect-ratio:1000/562;overflow:hidden}
+.pcard .frame.anim{aspect-ratio:16/10}
 .rl{display:block;width:100%;height:100%;font-family:"Source Sans 3",system-ui,sans-serif;transition:opacity .2s}
 .rl path,.rl line{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rl-road{stroke:#dfe4ea;stroke-linecap:butt}

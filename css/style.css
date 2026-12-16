@@ -581,3 +581,33 @@ figcaption sub,figcaption sup{font-size:.75em}
   .portrait{justify-self:start;width:min(100%,200px);margin:0 0 6px}
   .results-strip{justify-self:stretch;width:auto}
 }
+
+/* ---------- intro: two aligned rows ----------
+   row 1: intro text | photo with the four links under it (same top and bottom)
+   row 2: facts, open-to and outside work | engineering achievements (same top and bottom) */
+.about{grid-template-columns:minmax(0,1fr) clamp(360px,32vw,430px);grid-template-areas:"text side" "info results";grid-template-rows:auto auto;column-gap:clamp(28px,4vw,56px);row-gap:28px;align-items:stretch}
+.about-text{grid-area:text;align-self:start}
+.about-body{margin-bottom:0}
+.about-body p:last-child{margin-bottom:0}
+.about-side{grid-area:side;display:flex;flex-direction:column;gap:12px;min-width:0}
+.about-side .portrait{position:relative;flex:1 1 0;width:min(100%,300px);min-height:260px;margin:0;justify-self:auto;align-self:center}
+.about-side .portrait img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);aspect-ratio:auto;object-fit:cover;object-position:50% 22%}
+.side-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.side-links .pill{justify-content:center;gap:6px;padding:0 8px;font-size:14.5px;white-space:nowrap;min-width:0}
+.side-links .pill .pi{width:17px;height:17px;margin-left:0}
+.about-info{grid-area:info;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+#about-facts{display:contents}
+.about-info .facts{margin:0}
+.about-info .open-to{margin:0;align-self:flex-start}
+.about-info .interests{margin-top:0}
+.results-strip{grid-area:results;width:auto;justify-self:stretch;align-self:stretch;margin:0;display:flex;flex-direction:column}
+.rs{flex:1 1 auto;grid-template-columns:5.2em minmax(0,1fr);align-items:center;padding:8px 18px 8px 10px}
+.rs b{text-align:center}
+.rs span{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:820px){
+  .about{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "text" "info" "results";grid-template-rows:auto}
+  .about-side .portrait{flex:none;width:min(100%,220px);min-height:0}
+  .about-side .portrait img{position:static;width:100%;height:auto;aspect-ratio:4/5}
+  .side-links{max-width:460px}
+  .about-info{justify-content:flex-start}
+}
