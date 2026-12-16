@@ -27,8 +27,18 @@
   const BRAND = {
     linkedin: `<svg class="pi pi-in" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
     github: `<svg class="pi pi-gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
-    mail: `<svg class="pi pi-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>`
+    mail: `<svg class="pi pi-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>`,
+    instagram: `<svg class="pi pi-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+    facebook: `<svg class="pi pi-fb" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`
   };
+  // small marks in front of each email and phone label (set with logo: in site.js)
+  const ENTRY_LOGO = {
+    paw: `<img src="assets/img/clemson-paw.png" alt="" width="18" height="17">`,
+    user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.8 7.5-5.8s6.3 2 7.5 5.8"/></svg>`,
+    "flag-us": `<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/>${[0, 2, 4, 6, 8, 10, 12].map(k => `<rect y="${(k * 16 / 13).toFixed(2)}" width="24" height="${(16 / 13).toFixed(2)}" fill="#b22234"/>`).join("")}<rect width="10.4" height="8.6" fill="#3c3b6e"/><rect width="24" height="16" fill="none" stroke="rgba(0,0,0,.18)"/></svg>`,
+    "flag-in": `<svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#ff9933"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" stroke-width=".8"/><rect width="24" height="16" fill="none" stroke="rgba(0,0,0,.18)"/></svg>`
+  };
+  const entry = (href, e) => `<a class="c-entry" href="${esc(href)}" style="--tc:${esc(e.color || "var(--cc)")}">${e.label ? `<small class="c-tag">${ENTRY_LOGO[e.logo] ? `<span class="c-logo">${ENTRY_LOGO[e.logo]}</span>` : ""}${esc(e.label)}</small>` : ""}<span class="c-val">${esc(e.value)}</span></a>`;
   if (S.linkedin) links.push(`<a class="pill" href="${esc(url(S.linkedin))}" target="_blank" rel="noopener">${BRAND.linkedin}LinkedIn ↗</a>`);
   if (S.github) links.push(`<a class="pill" href="${esc(url(S.github))}" target="_blank" rel="noopener">${BRAND.github}GitHub ↗</a>`);
   if (S.email) links.push(`<a class="pill" href="mailto:${esc(S.email)}">${BRAND.mail}${esc(S.email)}</a>`);
@@ -279,10 +289,10 @@
   };
   const cards = [];
   const emails = S.emails && S.emails.length ? S.emails : (S.email ? [{ label: "", value: S.email }] : []);
-  if (emails.length) cards.push(`<div class="c-card" style="--cc:#e8590c"><h3>${IC.mail}Email</h3>${emails.map(e => `<a href="mailto:${esc(e.value)}">${e.label ? `<small>${esc(e.label)}</small>` : ""}${esc(e.value)}</a>`).join("")}</div>`);
-  if (S.phones && S.phones.length) cards.push(`<div class="c-card" style="--cc:#0c8599"><h3>${IC.phone}Phone</h3>${S.phones.map(ph => `<a href="tel:${esc(ph.tel || ph.value)}">${ph.label ? `<small>${esc(ph.label)}</small>` : ""}${esc(ph.value)}</a>`).join("")}</div>`);
-  const socials = [["LinkedIn", S.linkedin], ["GitHub", S.github], ["Instagram", S.instagram], ["Facebook", S.facebook]].filter(x => x[1]);
-  if (socials.length) cards.push(`<div class="c-card" style="--cc:#4263eb"><h3>${IC.link}Social</h3><div class="pills">${socials.map(x => `<a class="pill" style="display:inline-flex;margin:0" href="${esc(url(x[1]))}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>`).join("")}</div></div>`);
+  if (emails.length) cards.push(`<div class="c-card" style="--cc:#e8590c"><h3>${IC.mail}Email</h3>${emails.map(e => entry("mailto:" + e.value, e)).join("")}</div>`);
+  if (S.phones && S.phones.length) cards.push(`<div class="c-card" style="--cc:#0c8599"><h3>${IC.phone}Phone</h3>${S.phones.map(ph => entry("tel:" + (ph.tel || ph.value), ph)).join("")}</div>`);
+  const socials = [["LinkedIn", S.linkedin, BRAND.linkedin], ["GitHub", S.github, BRAND.github], ["Instagram", S.instagram, BRAND.instagram], ["Facebook", S.facebook, BRAND.facebook]].filter(x => x[1]);
+  if (socials.length) cards.push(`<div class="c-card" style="--cc:#4263eb"><h3>${IC.link}Social</h3><div class="pills">${socials.map(x => `<a class="pill" style="display:inline-flex;margin:0" href="${esc(url(x[1]))}" target="_blank" rel="noopener">${x[2]}${esc(x[0])} ↗</a>`).join("")}</div></div>`);
   if (S.location || S.resume) cards.push(`<div class="c-card" style="--cc:#7048e8"><h3>${IC.pin}Based in</h3>${S.location ? `<span class="v">${esc(S.location)}</span>` : ""}${S.resume ? `<a class="pill solid" style="display:inline-flex;margin-top:6px" href="${esc(url(S.resume))}" target="_blank" rel="noopener">Résumé</a>` : ""}</div>`);
   $("contact-grid").innerHTML = cards.join("");
   const miss = [];

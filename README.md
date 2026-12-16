@@ -44,6 +44,7 @@ Edit `data/site.js`:
   for the number, and the `project` id it opens.
 - `AREAS`: the three project areas, their names and colours.
 - `JOURNEY` entries with `kind: "edu"` go in the Education column of the Timeline (right); all others go under Experience (left).
+- `emails` and `phones`: each entry can have a `color` (its label and left edge) and a `logo`: `paw`, `user`, `flag-us` or `flag-in`.
 - `closing`: the thank-you line at the very end of the page (leave it out to hide it).
 - `highlights` labels and `about` text accept `**bold**`.
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.

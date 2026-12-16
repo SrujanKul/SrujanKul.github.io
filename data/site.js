@@ -60,12 +60,12 @@ window.SITE = {
   // ---- Contact & links (empty = hidden) ----------------------------------
   email: "srujan@clemson.edu",                  // main email, shown at the top
   emails: [
-    { label: "Clemson", value: "srujan@clemson.edu" },
-    { label: "Personal", value: "kulkarnisrujan77@gmail.com" }
+    { label: "Clemson", value: "srujan@clemson.edu", color: "#f56600", logo: "paw" },
+    { label: "Personal", value: "kulkarnisrujan77@gmail.com", color: "#7048e8", logo: "user" }
   ],
   phones: [                                       // remove a line to hide that number
-    { label: "US", value: "+1 (821) 203-1238", tel: "+18212031238" },
-    { label: "India", value: "+91 91723 17085", tel: "+919172317085" }
+    { label: "US", value: "+1 (821) 203-1238", tel: "+18212031238", color: "#1c7ed6", logo: "flag-us" },
+    { label: "India", value: "+91 91723 17085", tel: "+919172317085", color: "#2f9e44", logo: "flag-in" }
   ],
   linkedin: "https://www.linkedin.com/in/srujan-kulkarni-3378351b2/",
   instagram: "https://www.instagram.com/srujan.kulkarni7/",

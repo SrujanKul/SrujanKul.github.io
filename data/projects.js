@@ -466,15 +466,8 @@ window.PROJECTS = [
     keywords: ["Field-test correlation", "VBOX and HIOKI data logging", "Simulink powertrain model", "EKF SOC estimation"],
     preview: {
       type: "diagram", src: "assets/diagrams/ev3w-system.svg",
-      alt: "Field test with VBOX and HIOKI loggers, the Simulink powertrain model, and the correlation between simulated and logged data",
-      caption: "Pick a step to follow the signals. On a computer, hover over a block for its details.",
-      modesLabel: "Step",
-      modes: [
-        { id: "loop", label: "Model loop", color: "#4263eb" },
-        { id: "test", label: "Field-test data", color: "#e8590c" },
-        { id: "energy", label: "Battery and modes", color: "#2f9e44" },
-        { id: "corr", label: "Correlation", color: "#0c8599" }
-      ]
+      alt: "Block diagram: VBOX and HIOKI sensors on the prototype, the Simulink powertrain model, and the comparison of simulated and measured data",
+      caption: "Sensors and data logging on the prototype (left), the Simulink model they feed (middle), and the comparison with the measured data (right)."
     },
     meta: [
       ["Type", "Simulation correlated with field-test data"],

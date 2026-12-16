@@ -22,8 +22,8 @@ document.documentElement.dataset.theme=t;})();
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261215l" data-v="css/style.css">
-<link rel="stylesheet" href="css/diagrams.css?v=20261215l" data-v="css/diagrams.css">
+<link rel="stylesheet" href="css/style.css?v=20261215m" data-v="css/style.css">
+<link rel="stylesheet" href="css/diagrams.css?v=20261215m" data-v="css/diagrams.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -119,7 +119,7 @@ document.documentElement.dataset.theme=t;})();
 /* Load the newest files even when the browser kept an old copy of this page:
    version.txt is always fetched fresh, and every file is requested with that version. */
 (function () {
-  var baked = "20261215l", files = ["data/site.js", "data/projects.js", "js/anim-racing.js", "js/main.js"];
+  var baked = "20261215m", files = ["data/site.js", "data/projects.js", "js/anim-racing.js", "js/main.js"];
   function go(v) {
     if (v !== baked) document.querySelectorAll("link[data-v]").forEach(function (l) { l.href = l.getAttribute("data-v") + "?v=" + v; });
     files.forEach(function (f) { var s = document.createElement("script"); s.src = f + "?v=" + v; s.async = false; document.body.appendChild(s); });
