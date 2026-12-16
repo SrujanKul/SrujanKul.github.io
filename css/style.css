@@ -59,6 +59,9 @@ nav a:hover{color:var(--ink);background:var(--bg2)}
 .pill.solid{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .pill.solid:hover{opacity:.88}
 .pill svg{width:16px;height:16px;flex:none}
+.pill .pi{width:18px;height:18px;margin-left:-3px}
+.pi-in{color:#0a66c2}.pi-gh{color:var(--ink)}.pi-mail{color:#e8590c}
+[data-theme=dark] .pi-in{color:#5aa3e8}
 
 /* about */
 .about{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;padding-block:clamp(28px,4.5vw,56px) clamp(28px,4vw,48px)}

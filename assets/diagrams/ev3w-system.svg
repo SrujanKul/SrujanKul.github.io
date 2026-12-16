@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 610" class="dg dg-e3" data-mode="loop" role="img" aria-labelledby="e3-t e3-d">
+<title id="e3-t">Electric three-wheeler powertrain model and field-test correlation</title>
+<desc id="e3-d">Left: the prototype with a VBOX GNSS-aided IMU that logs speed and road gradient, and a HIOKI logger that logs battery voltage and current. Middle: the Simulink model, a closed loop from the drive cycle through ECO/BOOST limits, a PI driver, a 6 kW PMSM motor fed by a 48 V LiFePO4 battery, an 8:1 drivetrain and tires to a 1-DOF vehicle body whose speed is fed back. Right: the simulated outputs are compared with the logged data; errors were 8.15% for range, 8.62% for speed, 10.12% for voltage drop and 22.76% for motor current.</desc>
+<defs><marker id="e3-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa5b1"/></marker></defs>
+<rect width="1100" height="610" fill="#fff"/>
+<rect class="pn pn-test" x="16" y="16" width="238" height="420" rx="16" fill="#fff8f2" stroke="#f5d9c3" stroke-width="1.5"/>
+<rect class="pn pn-model" x="270" y="16" width="566" height="420" rx="16" fill="#f8fafc" stroke="#dde3ea" stroke-width="1.5"/>
+<rect class="pn pn-corr" x="852" y="16" width="232" height="420" rx="16" fill="#f2f9fa" stroke="#cfe6e9" stroke-width="1.5"/>
+<text x="34" y="44" font-size="13" font-weight="700" fill="#c2570c" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">FIELD TEST</text>
+<text x="288" y="44" font-size="13" font-weight="700" fill="#52606d" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">SIMULINK MODEL</text>
+<text x="870" y="44" font-size="13" font-weight="700" fill="#0b7285" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">CORRELATION</text>
+<g class="veh">
+<rect x="122" y="62" width="104" height="58" rx="6" fill="#fff" stroke="#3e4c59" stroke-width="2.2"/>
+<path d="M122 120 V70 H96 Q78 70 70 92 L62 112 Q60 120 68 120 Z" fill="#fff" stroke="#3e4c59" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M114 76 H98 Q86 76 80 94 L78 100 H114 Z" fill="#d6e4f3"/>
+<path d="M60 121 H228" stroke="#3e4c59" stroke-width="3" stroke-linecap="round"/>
+<circle cx="84" cy="124" r="13" fill="#2b3440"/><circle cx="84" cy="124" r="5" fill="#cbd2d9"/>
+<circle cx="198" cy="124" r="13" fill="#2b3440"/><circle cx="198" cy="124" r="5" fill="#cbd2d9"/>
+<path d="M100 70 V58" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round"/><circle cx="100" cy="55" r="4.5" fill="#e8590c"/>
+<rect x="150" y="100" width="44" height="14" rx="3" fill="#ffe8d6" stroke="#e8590c" stroke-width="1.6"/>
+</g>
+<text x="135" y="158" font-size="12" font-weight="500" fill="#7b6a5d" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">Pune route · 2455 s (45 min)</text>
+<g class="blk b-test"><title>VBOX: GNSS-aided inertial navigation system with a high-grade IMU. Logged the speed trace (the drive cycle) and the vehicle pitch, filtered into road gradient.</title>
+<rect class="bx" x="34" y="170" width="200" height="104" rx="12" fill="#fff" stroke="#e8590c" stroke-width="2"/>
+<text x="50" y="196" font-size="18" font-weight="700" fill="#1f2933" text-anchor="start">VBOX</text>
+<text x="50" y="215" font-size="13" font-weight="400" fill="#52606d" text-anchor="start">GNSS-aided IMU</text>
+<circle cx="54" cy="230" r="4" fill="#e8590c"/><circle cx="54" cy="251" r="4" fill="#e8590c"/>
+<text x="66" y="235" font-size="14" font-weight="500" fill="#1f2933" text-anchor="start">speed</text>
+<text x="66" y="256" font-size="14" font-weight="500" fill="#1f2933" text-anchor="start">road gradient</text>
+</g>
+<g class="blk b-test"><title>HIOKI logger on the battery: logged battery voltage and current through the same drive. This is the measured side of the voltage and current comparison.</title>
+<rect class="bx" x="34" y="294" width="200" height="104" rx="12" fill="#fff" stroke="#e8590c" stroke-width="2"/>
+<text x="50" y="320" font-size="18" font-weight="700" fill="#1f2933" text-anchor="start">HIOKI logger</text>
+<text x="50" y="339" font-size="13" font-weight="400" fill="#52606d" text-anchor="start">on the battery</text>
+<circle cx="54" cy="362" r="4" fill="#e8590c"/><circle cx="54" cy="383" r="4" fill="#e8590c"/>
+<text x="66" y="367" font-size="14" font-weight="500" fill="#1f2933" text-anchor="start">battery voltage</text>
+<text x="66" y="388" font-size="14" font-weight="500" fill="#1f2933" text-anchor="start">battery current</text>
+</g>
+<path d="M234 230 H260 V103.0 H288" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M234 251 H288" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M404 103.0 H424" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M540 103.0 H560" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M676 117.0 H686 V198 H724.0 V220" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M774.0 134 V220" stroke="#cbd2d9" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M696 251.0 H676" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M560 251.0 H540" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M424 251.0 H404" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M346.0 220 V176 H618.0 V134" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M754.0 72 V54 H482.0 V72" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M346.0 282 V322" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M754.0 282 V322" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M812 103.0 H822 V334 H810" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M812 362 H852" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<path d="M134 398 V470 H968 V436" stroke="#cbd2d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#e3-ar)"/>
+<text x="680" y="160" font-size="12" font-weight="500" fill="#7b8794" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">pedal %</text>
+<text x="470" y="170" font-size="12" font-weight="500" fill="#7b8794" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">vehicle speed</text>
+<text x="618" y="48" font-size="12" font-weight="600" fill="#7b8794" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">SOC</text>
+<text x="782" y="196" font-size="12" font-weight="600" fill="#7b8794" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">V, I</text>
+<text x="560" y="462" font-size="13" font-weight="500" fill="#9a6a45" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">measured on the prototype: speed, voltage, current, range</text>
+<path class="fl f-loop" d="M404 103.0 H424" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-loop" d="M540 103.0 H560" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-loop" d="M676 117.0 H686 V198 H724.0 V220" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-loop" d="M696 251.0 H676" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-loop" d="M560 251.0 H540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-loop" d="M424 251.0 H404" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-loop" d="M346.0 220 V176 H618.0 V134" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-test" d="M234 230 H260 V103.0 H288" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-test" d="M234 251 H288" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-test f-corr" d="M134 398 V470 H968 V436" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-energy" d="M774.0 134 V220" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-energy" d="M754.0 72 V54 H482.0 V72" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-energy f-corr" d="M812 103.0 H822 V334 H810" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-corr" d="M346.0 282 V322" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-corr" d="M754.0 282 V322" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="fl f-corr" d="M812 362 H852" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="blk b-loop b-test"><title>Drive cycle: the speed trace logged by the VBOX on the Pune route, used as the reference speed and repeated until 5% SOC.</title>
+<rect class="bx" x="288" y="72" width="116" height="62" rx="12" fill="#fff" stroke="#3e4c59" stroke-width="2"/>
+
+<text x="346.0" y="99" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Drive cycle</text>
+<text x="346.0" y="119" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">logged speed</text>
+</g>
+<g class="blk b-loop b-energy"><title>ECO/BOOST block: switches to ECO below 30% SOC or on a downhill steeper than 10 degrees. BOOST: 65 km/h, 75 Nm, 250 A. ECO: 35 km/h, 30 Nm, 175 A.</title>
+<rect class="bx" x="424" y="72" width="116" height="62" rx="12" fill="#fff" stroke="#3e4c59" stroke-width="2"/>
+
+<text x="482.0" y="99" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">ECO / BOOST</text>
+<text x="482.0" y="119" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">mode limits</text>
+</g>
+<g class="blk b-loop"><title>Driver model: a PI controller turns the error between reference and vehicle speed into accelerator and brake pedal commands.</title>
+<rect class="bx" x="560" y="72" width="116" height="62" rx="12" fill="#fff" stroke="#3e4c59" stroke-width="2"/>
+
+<text x="618.0" y="99" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">PI driver</text>
+<text x="618.0" y="119" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">Kp 20 · Ki 1</text>
+</g>
+<g class="blk b-energy"><title>Battery: 48 V LiFePO4 pack with temperature-dependent internal resistance. An extended Kalman filter estimates the state of charge.</title>
+<rect class="bx" x="696" y="72" width="116" height="62" rx="12" fill="#ecf8ef" stroke="#2f9e44" stroke-width="2"/>
+
+<text x="754.0" y="99" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Battery</text>
+<text x="754.0" y="119" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">48 V LiFePO₄</text>
+</g>
+<g class="blk b-loop b-energy"><title>Motor: mapped 6 kW PMSM (75 Nm peak, 250 A) with speed-torque and efficiency lookup tables from the supplier data.</title>
+<rect class="bx" x="696" y="220" width="116" height="62" rx="12" fill="#eef2ff" stroke="#4263eb" stroke-width="2"/>
+
+<text x="754.0" y="247" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Motor</text>
+<text x="754.0" y="267" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">6 kW PMSM</text>
+</g>
+<g class="blk b-loop"><title>Drivetrain: 8:1 gear reduction with axle inertia, stiffness, damping and efficiency.</title>
+<rect class="bx" x="560" y="220" width="116" height="62" rx="12" fill="#fff" stroke="#3e4c59" stroke-width="2"/>
+
+<text x="618.0" y="247" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Drivetrain</text>
+<text x="618.0" y="267" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">8:1 reduction</text>
+</g>
+<g class="blk b-loop"><title>Tire model: magic-formula longitudinal forces, rolling resistance and brakes, front and rear.</title>
+<rect class="bx" x="424" y="220" width="116" height="62" rx="12" fill="#fff" stroke="#3e4c59" stroke-width="2"/>
+
+<text x="482.0" y="247" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Tires</text>
+<text x="482.0" y="267" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">magic formula</text>
+</g>
+<g class="blk b-loop b-test"><title>Vehicle body: 1-DOF longitudinal model with aerodynamic drag, rolling resistance and grade resistance from the logged road gradient. Mass falls from 400 to 300 kg as payload is dropped.</title>
+<rect class="bx" x="288" y="220" width="116" height="62" rx="12" fill="#fff" stroke="#3e4c59" stroke-width="2"/>
+
+<text x="346.0" y="247" font-size="16" font-weight="700" fill="#1f2933" text-anchor="middle">Vehicle body</text>
+<text x="346.0" y="267" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle">1-DOF longitudinal</text>
+</g>
+<g class="blk b-energy"><title>Extended Kalman filter: estimates battery state of charge online from voltage and current.</title><rect x="772" y="61" width="46" height="22" rx="11" fill="#2f9e44"/>
+<text x="795" y="77" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">EKF</text>
+</g>
+<g class="blk b-corr"><title>Simulated outputs compared with the field test: vehicle speed, motor current, battery voltage and range (drive cycle repeated until 5% SOC).</title>
+<rect class="bx" x="288" y="322" width="524" height="80" rx="12" fill="#fff" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="306" y="348" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Simulated outputs</text>
+<rect x="304" y="362" width="116" height="26" rx="13" fill="#f1f4f8"/>
+<text x="362" y="380" font-size="13" font-weight="600" fill="#3e4c59" text-anchor="middle">vehicle speed</text>
+<rect x="432" y="362" width="116" height="26" rx="13" fill="#f1f4f8"/>
+<text x="490" y="380" font-size="13" font-weight="600" fill="#3e4c59" text-anchor="middle">motor current</text>
+<rect x="560" y="362" width="116" height="26" rx="13" fill="#f1f4f8"/>
+<text x="618" y="380" font-size="13" font-weight="600" fill="#3e4c59" text-anchor="middle">battery voltage</text>
+<rect x="688" y="362" width="116" height="26" rx="13" fill="#f1f4f8"/>
+<text x="746" y="380" font-size="13" font-weight="600" fill="#3e4c59" text-anchor="middle">range</text>
+</g>
+<text x="870" y="64" font-size="12" font-weight="500" fill="#52606d" text-anchor="start" font-family="IBM Plex Mono, ui-monospace, Menlo, monospace">error against the field test</text>
+<g class="crow"><title>Range: 8.15% average error between the model and the logged data.</title>
+<text x="870" y="100" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Range</text>
+<text x="1066" y="100" font-size="20" font-weight="700" fill="#0b7285" text-anchor="end">8.15%</text>
+<rect x="870" y="112" width="196" height="8" rx="4" fill="#dcebee"/>
+<rect class="bar" x="870" y="112" width="63.9" height="8" rx="4" fill="#0c8599"/>
+<text x="870" y="140" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">full discharge on the drive</text>
+</g>
+<g class="crow"><title>Vehicle speed: 8.62% average error between the model and the logged data.</title>
+<text x="870" y="182" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Vehicle speed</text>
+<text x="1066" y="182" font-size="20" font-weight="700" fill="#0b7285" text-anchor="end">8.62%</text>
+<rect x="870" y="194" width="196" height="8" rx="4" fill="#dcebee"/>
+<rect class="bar" x="870" y="194" width="67.6" height="8" rx="4" fill="#0c8599"/>
+<text x="870" y="222" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">PI driver tracking</text>
+</g>
+<g class="crow"><title>Voltage drop: 10.12% average error between the model and the logged data.</title>
+<text x="870" y="264" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Voltage drop</text>
+<text x="1066" y="264" font-size="20" font-weight="700" fill="#0b7285" text-anchor="end">10.12%</text>
+<rect x="870" y="276" width="196" height="8" rx="4" fill="#dcebee"/>
+<rect class="bar" x="870" y="276" width="79.3" height="8" rx="4" fill="#0c8599"/>
+<text x="870" y="304" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">battery sag under load</text>
+</g>
+<g class="crow"><title>Motor current: 22.76% average error between the model and the logged data.</title>
+<text x="870" y="346" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">Motor current</text>
+<text x="1066" y="346" font-size="20" font-weight="700" fill="#c2570c" text-anchor="end">22.76%</text>
+<rect x="870" y="358" width="196" height="8" rx="4" fill="#dcebee"/>
+<rect class="bar" x="870" y="358" width="178.4" height="8" rx="4" fill="#e8590c"/>
+<text x="870" y="386" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">1000 random time points</text>
+</g>
+<g class="mtxt mt-loop">
+<rect x="16" y="496" width="7" height="28" rx="3" fill="#4263eb"/>
+<text x="34" y="518" font-size="21" font-weight="700" fill="#4263eb" text-anchor="start">Closed-loop vehicle model</text>
+<g class="detail">
+<text x="16" y="552" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">The PI driver turns the speed error into a pedal command. Motor torque goes through the 8:1 drivetrain and the tires</text>
+<text x="16" y="576" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">to a 1-DOF vehicle body with drag, rolling and grade resistance, and the resulting speed is fed back to the driver.</text>
+</g></g>
+<g class="mtxt mt-test">
+<rect x="16" y="496" width="7" height="28" rx="3" fill="#e8590c"/>
+<text x="34" y="518" font-size="21" font-weight="700" fill="#e8590c" text-anchor="start">Field-test data in</text>
+<g class="detail">
+<text x="16" y="552" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">On a 45-minute Pune drive, the VBOX logged speed and road gradient, and the HIOKI logger logged battery voltage and current.</text>
+<text x="16" y="576" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">The logged speed becomes the drive cycle and the filtered gradient sets the grade resistance, so the model drives the same route.</text>
+</g></g>
+<g class="mtxt mt-energy">
+<rect x="16" y="496" width="7" height="28" rx="3" fill="#2f9e44"/>
+<text x="34" y="518" font-size="21" font-weight="700" fill="#2f9e44" text-anchor="start">Battery, SOC and drive modes</text>
+<g class="detail">
+<text x="16" y="552" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">The 48 V LiFePO₄ pack supplies the motor current, and an extended Kalman filter estimates the state of charge.</text>
+<text x="16" y="576" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Below 30% SOC, or on a downhill steeper than 10°, ECO mode cuts the limits from 65 km/h, 75 Nm, 250 A to 35 km/h, 30 Nm, 175 A.</text>
+</g></g>
+<g class="mtxt mt-corr">
+<rect x="16" y="496" width="7" height="28" rx="3" fill="#0c8599"/>
+<text x="34" y="518" font-size="21" font-weight="700" fill="#0c8599" text-anchor="start">Correlation</text>
+<g class="detail">
+<text x="16" y="552" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Simulated speed, motor current, voltage drop and range are compared with the logged data from the same drive.</text>
+<text x="16" y="576" font-size="16" font-weight="400" fill="#1f2933" text-anchor="start">Range came within 8.15%. Motor current is the weakest match (22.76%) because of logger noise and no regenerative-braking model.</text>
+</g></g>
+</svg>

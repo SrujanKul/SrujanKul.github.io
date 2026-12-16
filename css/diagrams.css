@@ -21,6 +21,25 @@
 .dg-hx[data-mode=ev] .ml-ev circle,.dg-hx[data-mode=chg] .ml-chg circle,.dg-hx[data-mode=eng] .ml-eng circle,.dg-hx[data-mode=boost] .ml-boost circle,.dg-hx[data-mode=brake] .ml-brake circle{fill:var(--c);stroke:var(--c)}
 .dg-hx[data-mode=ev] .ml-ev text,.dg-hx[data-mode=chg] .ml-chg text,.dg-hx[data-mode=eng] .ml-eng text,.dg-hx[data-mode=boost] .ml-boost text,.dg-hx[data-mode=brake] .ml-brake text{fill:#1f2933;font-weight:700}
 
+/* three-wheeler model and correlation: modes loop / test / energy / corr */
+.dg-e3{--m:#4263eb}
+.dg-e3[data-mode=test]{--m:#e8590c}.dg-e3[data-mode=energy]{--m:#2f9e44}.dg-e3[data-mode=corr]{--m:#0c8599}
+.dg-e3 .fl{opacity:0;stroke:var(--m);stroke-dasharray:12 9;transition:opacity .35s}
+.dg-e3[data-mode=loop] .f-loop,.dg-e3[data-mode=test] .f-test,.dg-e3[data-mode=energy] .f-energy,.dg-e3[data-mode=corr] .f-corr{opacity:1;animation:dgflow .8s linear infinite}
+.dg-e3 .blk{transition:opacity .35s}
+.dg-e3 .blk .bx{transition:stroke .35s,stroke-width .35s}
+.dg-e3[data-mode=loop] .blk:not(.b-loop),.dg-e3[data-mode=test] .blk:not(.b-test),.dg-e3[data-mode=energy] .blk:not(.b-energy),.dg-e3[data-mode=corr] .blk:not(.b-corr){opacity:.42}
+.dg-e3[data-mode=loop] .b-loop .bx,.dg-e3[data-mode=test] .b-test .bx,.dg-e3[data-mode=energy] .b-energy .bx,.dg-e3[data-mode=corr] .b-corr .bx{stroke:var(--m);stroke-width:3}
+.dg-e3 .blk:hover{opacity:1!important}
+.dg-e3 .crow{transition:opacity .35s}
+.dg-e3[data-mode=loop] .crow,.dg-e3[data-mode=energy] .crow{opacity:.5}
+.dg-e3 .bar{transform-box:fill-box;transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dg-e3[data-mode=loop] .bar,.dg-e3[data-mode=energy] .bar{transform:scaleX(.15)}
+.dg-e3 .veh{transition:opacity .35s}.dg-e3[data-mode=loop] .veh,.dg-e3[data-mode=energy] .veh{opacity:.5}
+.dg-e3 .mtxt{display:none}
+.dg-e3[data-mode=loop] .mt-loop,.dg-e3[data-mode=test] .mt-test,.dg-e3[data-mode=energy] .mt-energy,.dg-e3[data-mode=corr] .mt-corr{display:inline}
+@media(prefers-reduced-motion:reduce){.dg-e3 .fl{animation:none!important;stroke-dasharray:none}.dg-e3 .bar{transition:none}}
+
 /* ---------- skill illustrations (assets/skills) ---------- */
 
 .dg-sk text{fill:currentColor}

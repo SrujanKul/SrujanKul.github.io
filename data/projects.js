@@ -242,6 +242,68 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------------------- */
   {
+    id: "urea-scr-dosing",
+    group: "sim",
+    area: "powertrain",
+    label: "Fall 2025",
+    title: "Urea Dosing Control for SCR Aftertreatment",
+    summary: "40–70% NOx conversion with ammonia slip held at the 10 ppm limit, and the most robust of four controllers in a 50-run Monte Carlo study. A temperature-scheduled LPV-MPC doses urea using a Kalman-filter estimate of stored ammonia.",
+    keywords: ["LPV-MPC", "Extended Kalman filter", "Diesel SCR aftertreatment", "MATLAB/Simulink"],
+    preview: {
+      type: "diagram", src: "assets/diagrams/scr-system.svg",
+      alt: "Urea-SCR aftertreatment system with the LPV-MPC dosing controller and the extended Kalman filter",
+      caption: "The Kalman filter estimates the ammonia stored on the catalyst, and the MPC doses urea against that estimate."
+    },
+    meta: [
+      ["Type", "Simulation study"],
+      ["Team", "Srujan Kulkarni, Ricardo Vaz, Ram Shankar, Scotty Silver"],
+      ["Tools", "MATLAB, Simulink, GT-POWER"]
+    ],
+    report: "assets/docs/urea-scr-dosing-report.pdf",
+    overview: [
+      "Urea dosing in a diesel SCR catalyst is a balance: **too little lets NOx through, too much lets ammonia slip out of the tailpipe**. The right dose depends on how much ammonia is already stored on the catalyst, which no sensor measures and whose ideal level changes with exhaust temperature.",
+      "This project doses urea with a temperature-scheduled model predictive controller that works from a Kalman-filter estimate of that stored ammonia."
+    ],
+    highlights: [
+      { icon: "thermo", title: "Temperature-scheduled model", text: "A three-state catalyst model with Arrhenius kinetics, linearized at 180, 300 and 500 °C and scheduled on exhaust temperature as an LPV model." },
+      { icon: "target", title: "Estimate the hidden state", text: "An extended Kalman filter estimates the ammonia coverage from the downstream sensors, including the NOx sensor's cross-sensitivity to ammonia." },
+      { icon: "horizon", title: "Predictive dosing", text: "The MPC tracks a temperature-dependent storage target, penalizes dosing effort, and strongly penalizes ammonia slip above 10 ppm." }
+    ],
+    tech: [
+      ["Catalyst model", "Three states x = [C_{NOx}, θ, C_{NH3}], where θ is the fraction of catalyst sites holding ammonia. Arrhenius rate terms for ammonia adsorption and desorption, the SCR reaction and ammonia oxidation."],
+      ["LPV prediction model", "θ(k+1) = A(T) θ(k) + B(T) u(k), linearized at 180, 300 and 500 °C and scheduled on exhaust temperature T."],
+      ["MPC cost and limits", "Tracks the temperature-dependent target θ_{ref}(T), penalizes dosing effort, and adds an asymmetric penalty when ammonia slip exceeds 10 ppm. Dose limited to 0.03 ≤ u ≤ 0.07."],
+      ["Measurements", "y = C x + v with C = [1 0 0.05; 0 0 1]: the downstream NOx sensor also reads 5% of the ammonia, and a second sensor reads ammonia."],
+      ["Estimator", "An extended Kalman filter propagates the nonlinear model and corrects it with y, giving the coverage estimate θ̂ used by the MPC."]
+    ],
+    figures: [
+      { value: "40–70%", label: "real-time NOx conversion over the test profile" },
+      { value: "≈10 ppm", label: "ammonia slip held at the safety limit" },
+      { value: "0.025–0.055 g/s", label: "urea dosing range during the test" }
+    ],
+    resultMedia: { type: "image", src: "assets/img/scr-nox-conversion.webp", caption: "NOx entering and leaving the catalyst (left) and the resulting real-time conversion (right).", alt: "NOx concentration in and out of the catalyst, and NOx conversion over time" },
+    results: [
+      "**NOx conversion** stayed mostly between 40% and 70% with engine-out NOx peaking near 450 ppm; when conversion dipped below that range, the controller adjusted the dose and it recovered.",
+      "**Ammonia slip** was regulated at the 10 ppm limit, with dosing kept between about 0.025 and 0.055 g/s.",
+      "**Against three published controllers** under noise, delay, temperature steps, ±20% parameter error and a 50-run Monte Carlo study, the LPV-MPC had the highest combined robustness score, the smoothest dosing and the fastest recovery of ammonia storage, with similar conversion (about 48–50%) in hot, low-storage conditions."
+    ],
+    role: "I did the control modeling for the project.",
+    roleBullets: [
+      "**Catalyst model**: derived the nonlinear state equations of the three-state SCR model (gas-phase NOx, ammonia coverage θ and gas-phase ammonia) from mass balances, with Arrhenius rate terms for each reaction.",
+      "**LPV model**: linearized the model at 180, 300 and 500 °C, checked that it is stable at each point, and scheduled the prediction model on exhaust temperature.",
+      "**LPV-MPC**: formulated the dosing problem: storage tracking against a temperature-dependent target, a dosing-effort term, the asymmetric slip penalty above 10 ppm, and the dose limits.",
+      "**Extended Kalman filter**: designed the estimator for the unmeasured ammonia coverage, with the NOx sensor's ammonia cross-sensitivity in the measurement model."
+    ],
+    next: "Storage tracking still shows an offset from the reference, and the weights and slip penalty are fixed. Next: adapt the weights to driving mode and catalyst temperature, and update the reaction-rate and storage parameters online, for example with recursive least squares or a dual EKF.",
+    media: [
+      { type: "image", src: "assets/img/scr-architecture.webp", caption: "Controller and estimator structure in Simulink.", alt: "Block diagram of the SCR control system" },
+      { type: "image", src: "assets/img/scr-nh3-slip.webp", caption: "Ammonia slip against the 10 ppm limit.", alt: "Ammonia slip over time" }
+    ],
+    todo: []
+  },
+
+  /* ---------------------------------------------------------------------- */
+  {
     id: "hybrid-supervisory-control",
     group: "sim",
     area: "powertrain",
@@ -347,68 +409,6 @@ window.PROJECTS = [
 
   /* ---------------------------------------------------------------------- */
   {
-    id: "urea-scr-dosing",
-    group: "sim",
-    area: "powertrain",
-    label: "Fall 2025",
-    title: "Urea Dosing Control for SCR Aftertreatment",
-    summary: "40–70% NOx conversion with ammonia slip held at the 10 ppm limit, and the most robust of four controllers in a 50-run Monte Carlo study. A temperature-scheduled LPV-MPC doses urea using a Kalman-filter estimate of stored ammonia.",
-    keywords: ["LPV-MPC", "Extended Kalman filter", "Diesel SCR aftertreatment", "MATLAB/Simulink"],
-    preview: {
-      type: "diagram", src: "assets/diagrams/scr-system.svg",
-      alt: "Urea-SCR aftertreatment system with the LPV-MPC dosing controller and the extended Kalman filter",
-      caption: "The Kalman filter estimates the ammonia stored on the catalyst, and the MPC doses urea against that estimate."
-    },
-    meta: [
-      ["Type", "Simulation study"],
-      ["Team", "Srujan Kulkarni, Ricardo Vaz, Ram Shankar, Scotty Silver"],
-      ["Tools", "MATLAB, Simulink, GT-POWER"]
-    ],
-    report: "assets/docs/urea-scr-dosing-report.pdf",
-    overview: [
-      "Urea dosing in a diesel SCR catalyst is a balance: **too little lets NOx through, too much lets ammonia slip out of the tailpipe**. The right dose depends on how much ammonia is already stored on the catalyst, which no sensor measures and whose ideal level changes with exhaust temperature.",
-      "This project doses urea with a temperature-scheduled model predictive controller that works from a Kalman-filter estimate of that stored ammonia."
-    ],
-    highlights: [
-      { icon: "thermo", title: "Temperature-scheduled model", text: "A three-state catalyst model with Arrhenius kinetics, linearized at 180, 300 and 500 °C and scheduled on exhaust temperature as an LPV model." },
-      { icon: "target", title: "Estimate the hidden state", text: "An extended Kalman filter estimates the ammonia coverage from the downstream sensors, including the NOx sensor's cross-sensitivity to ammonia." },
-      { icon: "horizon", title: "Predictive dosing", text: "The MPC tracks a temperature-dependent storage target, penalizes dosing effort, and strongly penalizes ammonia slip above 10 ppm." }
-    ],
-    tech: [
-      ["Catalyst model", "Three states x = [C_{NOx}, θ, C_{NH3}], where θ is the fraction of catalyst sites holding ammonia. Arrhenius rate terms for ammonia adsorption and desorption, the SCR reaction and ammonia oxidation."],
-      ["LPV prediction model", "θ(k+1) = A(T) θ(k) + B(T) u(k), linearized at 180, 300 and 500 °C and scheduled on exhaust temperature T."],
-      ["MPC cost and limits", "Tracks the temperature-dependent target θ_{ref}(T), penalizes dosing effort, and adds an asymmetric penalty when ammonia slip exceeds 10 ppm. Dose limited to 0.03 ≤ u ≤ 0.07."],
-      ["Measurements", "y = C x + v with C = [1 0 0.05; 0 0 1]: the downstream NOx sensor also reads 5% of the ammonia, and a second sensor reads ammonia."],
-      ["Estimator", "An extended Kalman filter propagates the nonlinear model and corrects it with y, giving the coverage estimate θ̂ used by the MPC."]
-    ],
-    figures: [
-      { value: "40–70%", label: "real-time NOx conversion over the test profile" },
-      { value: "≈10 ppm", label: "ammonia slip held at the safety limit" },
-      { value: "0.025–0.055 g/s", label: "urea dosing range during the test" }
-    ],
-    resultMedia: { type: "image", src: "assets/img/scr-nox-conversion.webp", caption: "NOx entering and leaving the catalyst (left) and the resulting real-time conversion (right).", alt: "NOx concentration in and out of the catalyst, and NOx conversion over time" },
-    results: [
-      "**NOx conversion** stayed mostly between 40% and 70% with engine-out NOx peaking near 450 ppm; when conversion dipped below that range, the controller adjusted the dose and it recovered.",
-      "**Ammonia slip** was regulated at the 10 ppm limit, with dosing kept between about 0.025 and 0.055 g/s.",
-      "**Against three published controllers** under noise, delay, temperature steps, ±20% parameter error and a 50-run Monte Carlo study, the LPV-MPC had the highest combined robustness score, the smoothest dosing and the fastest recovery of ammonia storage, with similar conversion (about 48–50%) in hot, low-storage conditions."
-    ],
-    role: "I did the control modeling for the project.",
-    roleBullets: [
-      "**Catalyst model**: derived the nonlinear state equations of the three-state SCR model (gas-phase NOx, ammonia coverage θ and gas-phase ammonia) from mass balances, with Arrhenius rate terms for each reaction.",
-      "**LPV model**: linearized the model at 180, 300 and 500 °C, checked that it is stable at each point, and scheduled the prediction model on exhaust temperature.",
-      "**LPV-MPC**: formulated the dosing problem: storage tracking against a temperature-dependent target, a dosing-effort term, the asymmetric slip penalty above 10 ppm, and the dose limits.",
-      "**Extended Kalman filter**: designed the estimator for the unmeasured ammonia coverage, with the NOx sensor's ammonia cross-sensitivity in the measurement model."
-    ],
-    next: "Storage tracking still shows an offset from the reference, and the weights and slip penalty are fixed. Next: adapt the weights to driving mode and catalyst temperature, and update the reaction-rate and storage parameters online, for example with recursive least squares or a dual EKF.",
-    media: [
-      { type: "image", src: "assets/img/scr-architecture.webp", caption: "Controller and estimator structure in Simulink.", alt: "Block diagram of the SCR control system" },
-      { type: "image", src: "assets/img/scr-nh3-slip.webp", caption: "Ammonia slip against the 10 ppm limit.", alt: "Ammonia slip over time" }
-    ],
-    todo: []
-  },
-
-  /* ---------------------------------------------------------------------- */
-  {
     id: "battery-fault-diagnosis",
     group: "sim",
     area: "powertrain",
@@ -464,11 +464,18 @@ window.PROJECTS = [
     title: "Powertrain Model and Field-Test Correlation for an Electric Three\u2011Wheeler",
     summary: "Range predicted within 8.15% of on-road test data. A Simulink powertrain model of an electric cargo three-wheeler, correlated against a field-test program on the prototype logged with a VBOX GNSS/IMU unit and a HIOKI battery logger.",
     keywords: ["Field-test correlation", "VBOX and HIOKI data logging", "Simulink powertrain model", "EKF SOC estimation"],
-    preview: { type: "slides", alt: "Measured and simulated motor current, the VBOX drive cycle and road gradient", items: [
-      { src: "assets/img/ev3w-current-correlation.webp" },
-      { src: "assets/img/ev3w-drive-cycle.webp" },
-      { src: "assets/img/ev3w-gradient.webp" }
-    ] },
+    preview: {
+      type: "diagram", src: "assets/diagrams/ev3w-system.svg",
+      alt: "Field test with VBOX and HIOKI loggers, the Simulink powertrain model, and the correlation between simulated and logged data",
+      caption: "Pick a step to follow the signals. On a computer, hover over a block for its details.",
+      modesLabel: "Step",
+      modes: [
+        { id: "loop", label: "Model loop", color: "#4263eb" },
+        { id: "test", label: "Field-test data", color: "#e8590c" },
+        { id: "energy", label: "Battery and modes", color: "#2f9e44" },
+        { id: "corr", label: "Correlation", color: "#0c8599" }
+      ]
+    },
     meta: [
       ["Type", "Simulation correlated with field-test data"],
       ["Where", "Undergraduate thesis at Stiger EV (Speedloop Auto), Pune"],
@@ -514,7 +521,7 @@ window.PROJECTS = [
       },
       {
         title: "Delivery scenarios and drive modes",
-        text: "With the model correlated, it was used to predict range for delivery work. Payload drops were modeled as the vehicle mass falling from 400 kg to 300 kg, 20 kg every 25 minutes, and the drive cycle was repeated until the battery reached 5% SOC. An ECO/BOOST mode block switches to ECO (35 km/h, 30 Nm, 175 A limits instead of 65 km/h, 75 Nm, 250 A) when the SOC falls below 30% or the road gradient falls below −10°.",
+        text: "With the model correlated, it was used to predict range for delivery work. Payload drops were modeled as the vehicle mass falling from 400 kg to 300 kg, 20 kg every 25 minutes, and the drive cycle was repeated until the battery reached 5% SOC. An ECO/BOOST mode block switches to ECO (35 km/h, 30 Nm, 175 A limits instead of 65 km/h, 75 Nm, 250 A) when the SOC falls below 30% or the road goes downhill steeper than 10°.",
         media: { type: "image", src: "assets/img/ev3w-speed-tracking.webp", caption: "Reference speed from the VBOX (yellow) and simulated vehicle speed (blue).", alt: "Reference and simulated speed over the drive cycle" },
         side: true
       }
