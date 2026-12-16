@@ -467,7 +467,7 @@ window.PROJECTS = [
     preview: {
       type: "diagram", src: "assets/diagrams/ev3w-system.svg",
       alt: "Block diagram: VBOX and HIOKI sensors on the prototype, the Simulink powertrain model, and the comparison of simulated and measured data",
-      caption: "Sensors and data logging on the prototype (left), the Simulink model they feed (middle), and the comparison with the measured data (right)."
+      caption: "Sensors and data logging on the prototype (top), the Simulink model they feed (middle), and the comparison with the measured data (bottom)."
     },
     meta: [
       ["Type", "Simulation correlated with field-test data"],
