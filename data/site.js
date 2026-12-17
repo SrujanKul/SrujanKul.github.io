@@ -10,8 +10,17 @@ window.SITE = {
   headshot: "assets/img/headshot.webp",
 
   // "Outside work" tiles under the About text. icon: soccer | racecar | football | plane | mountain
-  // "Toolbox" row in the intro, above Outside work: the main tools, in order
-  toolbox: ["Python", "C", "MATLAB / Simulink", "Stateflow", "Rust", "CarSim", "GT-SUITE"],
+  // "Toolbox" row in the intro, above Outside work: the main tools, in order.
+  // icon: python, c, matlab, stateflow, rust, carsim or gtsuite (simple symbols drawn in js/main.js)
+  toolbox: [
+    { label: "Python", icon: "python" },
+    { label: "C", icon: "c" },
+    { label: "MATLAB / Simulink", icon: "matlab" },
+    { label: "Stateflow", icon: "stateflow" },
+    { label: "Rust", icon: "rust" },
+    { label: "CarSim", icon: "carsim" },
+    { label: "GT-SUITE", icon: "gtsuite" }
+  ],
 
   interests: [
     { label: "Soccer", icon: "soccer" },
