@@ -9,6 +9,9 @@ window.SITE = {
   location: "Greenville, South Carolina",
   headshot: "assets/img/headshot.webp",
 
+  // Visitor counter: your GoatCounter code, the "xxx" in xxx.goatcounter.com. "" turns it off.
+  goatcounter: "srujankul",
+
   // "Outside work" tiles under the About text. icon: soccer | racecar | football | plane | mountain
   // "Toolbox" row in the intro, above Outside work: the main tools, in order.
   // icon: python, matlab, rust, carsim or gtsuite (official logos in assets/img/tools), or c (drawn in js/main.js)

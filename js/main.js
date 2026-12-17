@@ -11,6 +11,22 @@
   const draft = !!S.showDrafts;
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
+
+  // Visitor counter (GoatCounter, no cookies). Counts the home page on load and
+  // each project page as /project/<id>. Off when S.goatcounter is "".
+  const gcWait = [];
+  const track = (path, title) => {
+    const g = window.goatcounter;
+    if (g && g.count) g.count({ path, title }); else if (S.goatcounter) gcWait.push({ path, title });
+  };
+  if (S.goatcounter) {
+    const gs = document.createElement("script");
+    gs.async = true; gs.src = "https://gc.zgo.at/count.js";
+    gs.dataset.goatcounter = `https://${S.goatcounter}.goatcounter.com/count`;
+    gs.dataset.goatcounterSettings = JSON.stringify({ title: S.siteTitle || S.name || "Portfolio" });
+    gs.onload = () => { const g = window.goatcounter; if (g && g.count) gcWait.splice(0).forEach(v => g.count(v)); };
+    document.head.appendChild(gs);
+  }
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // **bold**, !!bold in accent colour!!  (applied after escaping)
   const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/!!(.+?)!!/g, '<strong class="hl">$1</strong>')
@@ -414,6 +430,7 @@
     const i = P.findIndex(p => p.id === id); if (i < 0) return false;
     if (page.hidden) back = document.activeElement;
     for (const v of page.querySelectorAll("video")) v.pause();
+    if (cur !== i) track("/project/" + P[i].id, P[i].title);
     cur = i; render(i);
     page.hidden = false; document.documentElement.style.overflow = "hidden";
     page.scrollTop = 0; document.title = `${P[i].title} · ${S.name || ""}`;

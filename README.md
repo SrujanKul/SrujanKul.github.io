@@ -47,6 +47,12 @@ Edit `data/site.js`:
 - `emails` and `phones`: each entry can have a `color` (its label and left edge) and a `logo`: `paw`, `user`, `flag-us` or `flag-in`.
 - `toolbox`: the tools in the intro's "Toolbox" row, above Outside work: `{ label, icon }`. icon is python, matlab, rust, carsim or gtsuite (official logos in `assets/img/tools/`), or c (drawn in js/main.js). To add a tool, put its logo in that folder and add it to the TOOL list in js/main.js.
 - `closing`: the thank-you line at the very end of the page (leave it out to hide it).
+- `goatcounter`: the visitor counter. Put your GoatCounter code here (the `xxx`
+  in `xxx.goatcounter.com`); `""` turns it off. It counts the home page and each
+  project page (as `/project/<id>`), uses no cookies, and ignores visits from
+  your own computer while testing (localhost). To stop counting your own visits
+  on the live site, open `https://srujankul.github.io/#toggle-goatcounter` once
+  in each browser you use.
 - `highlights` labels and `about` text accept `**bold**`.
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.
 - `facts`: the "current info" box under About me, shown as three cells side by
