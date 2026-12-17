@@ -11,7 +11,7 @@ window.SITE = {
 
   // "Outside work" tiles under the About text. icon: soccer | racecar | football | plane | mountain
   // "Toolbox" row in the intro, above Outside work: the main tools, in order
-  toolbox: ["MATLAB / Simulink", "CarSim", "CasADi + IPOPT", "Python", "CANoe / CANalyzer"],
+  toolbox: ["Python", "C", "MATLAB / Simulink", "Stateflow", "Rust", "CarSim", "GT-SUITE"],
 
   interests: [
     { label: "Soccer", icon: "soccer" },
