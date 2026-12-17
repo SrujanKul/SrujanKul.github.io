@@ -10,6 +10,9 @@ window.SITE = {
   headshot: "assets/img/headshot.webp",
 
   // "Outside work" tiles under the About text. icon: soccer | racecar | football | plane | mountain
+  // "Toolbox" row in the intro, above Outside work: the main tools, in order
+  toolbox: ["MATLAB / Simulink", "CarSim", "CasADi + IPOPT", "Python", "CANoe / CANalyzer"],
+
   interests: [
     { label: "Soccer", icon: "soccer" },
     { label: "Formula 1", icon: "racecar" },
