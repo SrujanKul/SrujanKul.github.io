@@ -68,19 +68,19 @@
   $("about-facts").innerHTML = (S.facts && S.facts.length ? `<dl class="facts">${S.facts.map(f => `<div><dt><span aria-hidden="true">${esc(f.icon || "")}</span>${esc(f.k)}</dt><dd>${esc(f.v)}${f.sub ? `<small>${esc(f.sub)}</small>` : ""}</dd></div>`).join("")}</dl>` : "")
     + (S.openTo ? `<p class="open-to"><span class="pulse" aria-hidden="true"></span>${esc(S.openTo)}</p>` : "")
   ;
-  // small symbols for the Toolbox row, drawn in each tool's colours (not the official logos)
+  // Toolbox logos: the official marks in assets/img/tools (C has no official logo, so it gets a drawn hexagon)
   const TOOL = {
-    python: ["#3776ab", `<path fill="#3776ab" d="M11.9 2.5c-4.6 0-4.3 2-4.3 2v2.1h4.4v.6H5.8S3 6.9 3 11.6s2.4 4.5 2.4 4.5h1.5v-2.2s-.1-2.4 2.4-2.4h4.2s2.3 0 2.3-2.2V5.2s.4-2.7-3.9-2.7zm-2.4 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/><path fill="#f2b705" d="M12.1 21.5c4.6 0 4.3-2 4.3-2v-2.1H12v-.6h6.2s2.8.3 2.8-4.4-2.4-4.5-2.4-4.5h-1.5v2.2s.1 2.4-2.4 2.4H10.5s-2.3 0-2.3 2.2v3.6s-.4 2.7 3.9 2.7zm2.4-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/>`],
-    c: ["#3949ab", `<path fill="#3949ab" d="M12 2.3l8.4 4.85v9.7L12 21.7l-8.4-4.85v-9.7z"/><text x="12" y="16.2" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" font-family="Source Sans 3,sans-serif">C</text>`],
-    matlab: ["#e16737", `<path fill="#f4a13a" d="M2.5 15.6l5.6-3.1 2.6 1.6-2.7 3z"/><path fill="#e16737" d="M8.1 12.5l2.6 1.6 4.1-9.7c1.1 2.6 3.6 9.2 6.7 10.7-2.5.5-4.4 2.6-5.4 5.6-1.9-1.4-3.4-3.3-4.6-5.7z"/><path fill="#b8461c" d="M14.8 4.4c1.1 2.6 3.6 9.2 6.7 10.7-2.5.5-4.4 2.6-5.4 5.6.4-4.6-.2-11.4-1.3-16.3z"/>`],
-    stateflow: ["#1c7ed6", `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.5" width="7" height="7" rx="2.2"/><rect x="14.5" y="8.5" width="7" height="7" rx="2.2"/><path d="M7 8.3c1.3-3 8.7-3 10 0M15.6 6.6l1.4 1.7 1.7-1.4"/><path d="M17 15.7c-1.3 3-8.7 3-10 0M8.4 17.4L7 15.7l-1.7 1.4"/></g>`],
-    rust: ["#b7410e", `<g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.3" stroke-width="2.8" stroke-dasharray="2.1 2.25"/><circle cx="12" cy="12" r="6.4" stroke-width="1.6"/></g><text x="12" y="15.6" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" font-family="Source Sans 3,sans-serif">R</text>`],
-    carsim: ["#1971c2", `<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5v-2.9l2.4-.7 2.4-3.6h7.4l3.1 3.6 2.4.6c.6.2 1 .7 1 1.4v1.6h-1.6M9.8 15.5h4.4M3 15.5h1.4"/><circle cx="7.2" cy="15.8" r="2.2"/><circle cx="16.8" cy="15.8" r="2.2"/><path d="M11 8.3v3.4"/></g>`],
-    gtsuite: ["#c92a2a", `<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="7.2" rx="1.6"/><path d="M7 5.6h10"/><circle cx="12" cy="6.4" r="0" /><path d="M12 10l-1.8 5.4"/><circle cx="11.6" cy="17.8" r="3.2"/><circle cx="11.6" cy="17.8" r=".9" fill="currentColor"/></g>`]
+    python:  { c: "#3776ab", img: "assets/img/tools/python.svg" },
+    matlab:  { c: "#e16737", img: "assets/img/tools/matlab.png" },
+    rust:    { c: "#b7410e", img: "assets/img/tools/rust.svg", cls: "ti-mono" },
+    carsim:  { c: "#c00000", img: "assets/img/tools/carsim.webp" },
+    gtsuite: { c: "#c32229", img: "assets/img/tools/gtsuite.svg" },
+    c:       { c: "#3949ab", svg: `<path fill="#3949ab" d="M12 2.3l8.4 4.85v9.7L12 21.7l-8.4-4.85v-9.7z"/><text x="12" y="16.2" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" font-family="Source Sans 3,sans-serif">C</text>` }
   };
   const tools = (S.toolbox || []).map(t => typeof t === "string" ? { label: t } : t);
   $("toolbox").innerHTML = tools.length ? `<div class="toolbox"><span>Toolbox</span><ul>${tools.map(t => { const ic = TOOL[t.icon];
-    return `<li${ic ? ` style="--tc:${ic[0]}"` : ""}>${ic ? `<span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[1]}</svg></span>` : ""}${esc(t.label)}</li>`; }).join("")}</ul></div>` : "";
+    const mark = !ic ? "" : ic.img ? `<img src="${ic.img}" alt="" width="20" height="20"${ic.cls ? ` class="${ic.cls}"` : ""}>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${ic.svg}</svg>`;
+    return `<li${ic ? ` style="--tc:${ic.c}"` : ""}>${ic ? `<span class="ti">${mark}</span>` : ""}${esc(t.label)}</li>`; }).join("")}</ul></div>` : "";
   $("interests").innerHTML = (ints.length ? `<div class="interests"><span>Outside work</span><ul>${ints.map(t => `<li style="--ic:${ICON_COL[t.icon] || "#9aa3af"}"${t.tip ? ` tabindex="0" aria-label="${esc(t.label)}: ${esc(t.tip)}"` : ""}>${ICONS[t.icon] ? `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon]}</svg></span>` : ""}${esc(t.label)}${t.tip ? `<span class="tip" role="tooltip"><img src="assets/img/clemson-paw.png" alt="" width="22" height="21">${esc(t.tip)}</span>` : ""}</li>`).join("")}</ul></div>` : "");
   $("links").innerHTML = links.join("");
   if (S.headshot) $("photo").src = S.headshot; else $("photo").closest("figure").remove();

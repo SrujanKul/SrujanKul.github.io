@@ -622,11 +622,12 @@ figcaption sub,figcaption sup{font-size:.75em}
 /* Toolbox row: plain tool names, styled like the Outside work label */
 .toolbox>span{display:block;font:500 12.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
 .toolbox ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.about-info .toolbox ul{display:grid;grid-template-columns:repeat(4,max-content);gap:8px}
+.about-info .toolbox ul{display:grid;grid-template-columns:repeat(3,max-content);gap:8px}
 @media(max-width:620px){.about-info .toolbox ul{grid-template-columns:repeat(2,max-content)}}
 .toolbox li{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--rule);border-radius:10px;background:var(--card);font-size:15px;font-weight:600;color:var(--ink);box-shadow:var(--shadow)}
 .toolbox .ti{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--tc,#888) 12%,var(--card))}
 .toolbox .ti svg{width:20px;height:20px;color:var(--tc,#888)}
-[data-theme=dark] .toolbox .ti{background:color-mix(in srgb,var(--tc,#888) 22%,var(--card))}
+.toolbox .ti img{width:20px;height:20px;object-fit:contain;display:block}
+[data-theme=dark] .toolbox .ti{background:var(--plate)}
 [data-theme=dark] .toolbox .ti svg{color:color-mix(in srgb,var(--tc,#888) 65%,#fff)}
 @media(max-width:620px){.about-info .facts{padding:4px 0}.about-info .facts div{padding:10px 16px}}

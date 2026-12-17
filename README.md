@@ -45,7 +45,7 @@ Edit `data/site.js`:
 - `AREAS`: the three project areas, their names and colours.
 - `JOURNEY` entries with `kind: "edu"` go in the Education column of the Timeline (right); all others go under Experience (left).
 - `emails` and `phones`: each entry can have a `color` (its label and left edge) and a `logo`: `paw`, `user`, `flag-us` or `flag-in`.
-- `toolbox`: the tools in the intro's "Toolbox" row, above Outside work: `{ label, icon }`, where icon is one of python, c, matlab, stateflow, rust, carsim, gtsuite (symbols drawn in js/main.js, in each tool's colours).
+- `toolbox`: the tools in the intro's "Toolbox" row, above Outside work: `{ label, icon }`. icon is python, matlab, rust, carsim or gtsuite (official logos in `assets/img/tools/`), or c (drawn in js/main.js). To add a tool, put its logo in that folder and add it to the TOOL list in js/main.js.
 - `closing`: the thank-you line at the very end of the page (leave it out to hide it).
 - `highlights` labels and `about` text accept `**bold**`.
   In this text, `**words**` are bold and `!!words!!` are bold in Clemson orange.

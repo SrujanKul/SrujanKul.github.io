@@ -11,12 +11,11 @@ window.SITE = {
 
   // "Outside work" tiles under the About text. icon: soccer | racecar | football | plane | mountain
   // "Toolbox" row in the intro, above Outside work: the main tools, in order.
-  // icon: python, c, matlab, stateflow, rust, carsim or gtsuite (simple symbols drawn in js/main.js)
+  // icon: python, matlab, rust, carsim or gtsuite (official logos in assets/img/tools), or c (drawn in js/main.js)
   toolbox: [
     { label: "Python", icon: "python" },
     { label: "C", icon: "c" },
-    { label: "MATLAB / Simulink", icon: "matlab" },
-    { label: "Stateflow", icon: "stateflow" },
+    { label: "MATLAB / Simulink / Stateflow", icon: "matlab" },
     { label: "Rust", icon: "rust" },
     { label: "CarSim", icon: "carsim" },
     { label: "GT-SUITE", icon: "gtsuite" }
